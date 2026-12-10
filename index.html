@@ -711,14 +711,13 @@
 </section>
 
 <script>
+<script>
 (function() {
-  // Rakamları hızlıdan yavaşa (ease-out) akıtan animasyon fonksiyonu
-  function rakamAkit(element, hedef, ek = "", sure = 1600) {
+  function rakamAkit(element, hedef, ek = "", sure = 1500) {
     let baslangic = null;
     function adim(zaman) {
       if (!baslangic) baslangic = zaman;
       const ilerleme = Math.min((zaman - baslangic) / sure, 1);
-      // Sonlara doğru yumuşayan hızlı akış eğrisi
       const yumusakIlerleme = 1 - Math.pow(1 - ilerleme, 3);
       const anlikDeger = Math.floor(yumusakIlerleme * hedef);
       element.textContent = anlikDeger.toLocaleString('tr-TR') + ek;
@@ -734,31 +733,33 @@
   let calistiMi = false;
   const sayacBolumu = document.getElementById('auk-sayac-bolumu');
 
-  // Sayfa aşağı kaydırılıp sayaç göründüğünde animasyonu tetikler
   const gozlemci = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting && !calistiMi) {
       calistiMi = true;
 
-      // 1. Sabit istatistik kartlarını akıt
+      // Sabit istatistik kartları
       document.querySelectorAll('.auk-akan-rakam').forEach(el => {
         const hedef = parseInt(el.getAttribute('data-hedef'), 10) || 0;
         const ek = el.getAttribute('data-ek') || "";
-        rakamAkit(el, hedef, ek, 1500);
+        rakamAkit(el, hedef, ek, 1400);
       });
 
-      // 2. Gerçek ziyaretçi sayacını çek ve akıt (Ücretsiz CountAPI / CounterAPI)
+      // Gerçek Ziyaretçi Sayacı (1'den başlar ve her girişte 1 artar)
       const ziyaretEl = document.getElementById('auk-ziyaret-sayisi');
-      fetch('https://api.counterapi.dev/v1/aliulvikahraman-portal/ziyaret/up')
+      fetch('https://api.countapi.xyz/hit/aliulvikahraman.com.tr/ziyaret')
         .then(res => res.json())
         .then(data => {
-          const toplam = (data && data.count) ? data.count : 120;
-          rakamAkit(ziyaretEl, toplam, "", 1800);
+          if (data && typeof data.value === 'number') {
+            rakamAkit(ziyaretEl, data.value, "", 1600);
+          } else {
+            throw new Error('Veri yok');
+          }
         })
         .catch(() => {
-          // İnternet/API engeline karşı yedek yerel sayaç
-          let yerel = parseInt(localStorage.getItem('auk_ziyaret') || '100', 10) + 1;
-          localStorage.setItem('auk_ziyaret', yerel);
-          rakamAkit(ziyaretEl, yerel, "", 1800);
+          // Servis yanıt vermezse tarayıcı hafızasından 1'den başlatıp sayar
+          let yerel = parseInt(localStorage.getItem('auk_gercek_ziyaret') || '0', 10) + 1;
+          localStorage.setItem('auk_gercek_ziyaret', yerel);
+          rakamAkit(ziyaretEl, yerel, "", 1600);
         });
     }
   }, { threshold: 0.25 });
@@ -767,6 +768,7 @@
     gozlemci.observe(sayacBolumu);
   }
 })();
+</script>
 </script>
 </body>
 </html>
