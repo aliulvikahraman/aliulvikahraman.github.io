@@ -1,774 +1,385 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ali Ulvi Kahraman | Arapça Eğitim Portalı</title>
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Ulvi Kahraman | Arapça Eğitim ve Etkinlik Portalı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blue: #1649D8;
-      --blue-soft: #EEF3FF;
-      --coral: #F25C38;
-      --coral-soft: #FFF1ED;
-      --gold: #F59E0B;
-      --gold-soft: #FFF8EB;
-      --cyan: #06B6D4;
-      --cyan-soft: #ECFAFD;
-      --bg: #FFFFFF;
-      --surface: #F8FAFC;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
-      --radius: 16px;
+      --primary: #0d4a58;
+      --primary-light: #16697a;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--text-main);
       line-height: 1.6;
-      overflow-x: hidden;
     }
 
-    .top-ribbon {
-      height: 5px;
-      background: linear-gradient(90deg, var(--blue) 0%, var(--coral) 35%, var(--gold) 68%, var(--cyan) 100%);
+    .arabic-font {
+      font-family: 'Amiri', serif;
+      direction: rtl;
     }
 
+    /* Üst Menü / Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #093540 0%, #0d4a58 60%, #146375 100%);
+      color: #fff;
+      padding: 28px 20px 36px;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 20px rgba(13, 74, 88, 0.15);
     }
 
-    .container {
-      max-width: 1160px;
+    .header-container {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
-      gap: 16px;
+      gap: 20px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .brand img {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-
-    .brand-text strong {
-      display: block;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--coral);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--blue);
-    }
-
-    .hero {
-      position: relative;
-      padding: 64px 0 56px;
-      background:
-        radial-gradient(circle at 92% 18%, rgba(6, 182, 212, 0.09) 0%, transparent 36%),
-        radial-gradient(circle at 82% 75%, rgba(242, 92, 56, 0.08) 0%, transparent 38%),
-        var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      align-items: center;
-      gap: 36px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--blue-soft);
-      color: var(--blue);
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 span {
-      color: var(--blue);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 580px;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--blue);
-      color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(22, 73, 216, 0.22);
-    }
-
-    .btn-primary:hover {
-      background: #123BB3;
-    }
-
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--cyan);
-      background: var(--cyan-soft);
-    }
-
-    .hero-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      text-align: center;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.05);
-    }
-
-    .hero-card img {
-      width: 148px;
-      height: 148px;
-      object-fit: contain;
-      margin-bottom: 14px;
-    }
-
-    .hero-card h2 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .hero-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 0;
-    }
-
-    section {
-      padding: 56px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 36px;
-    }
-
-    .section-head h2 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .grade-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-bottom: 40px;
-    }
-
-    .grade-card {
-      background: #FFFFFF;
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 18px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .grade-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
-    }
-
-    .grade-card.active[data-grade="5"] { border-color: var(--cyan); background: var(--cyan-soft); }
-    .grade-card.active[data-grade="6"] { border-color: var(--coral); background: var(--coral-soft); }
-    .grade-card.active[data-grade="7"] { border-color: var(--blue); background: var(--blue-soft); }
-    .grade-card.active[data-grade="8"] { border-color: var(--gold); background: var(--gold-soft); }
-
-    .grade-num {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-bottom: 12px;
-    }
-
-    .bg-cyan { background: var(--cyan); }
-    .bg-coral { background: var(--coral); }
-    .bg-blue { background: var(--blue); }
-    .bg-gold { background: var(--gold); }
-
-    .grade-card h3 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .grade-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .activity-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-    }
-
-    .panel-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .panel-top h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .pill.active {
-      background: var(--text);
-      color: #FFFFFF;
-      border-color: var(--text);
-    }
-
-    .activity-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 16px;
     }
 
-    .activity-item {
-      background: #FFFFFF;
+    .auk-logo-box {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #0f5c6e, #08333d);
+      border: 2.5px solid var(--accent);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #fff;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .auk-logo-box span { color: var(--accent); }
+
+    .brand-text h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-text p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: all 0.2s;
+    }
+
+    .nav-pills a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Ana Konteyner */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    /* Sınıf Filtre Butonları */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 74, 88, 0.25);
+    }
+
+    /* Etkinlik Kartları Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .activity-card {
+      background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.2s, transform 0.15s;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .activity-item:hover {
-      border-color: var(--blue);
-      transform: translateY(-2px);
+    .activity-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(13, 74, 88, 0.1);
     }
 
-    .tag-row {
+    .card-badges {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
-    .tag {
-      font-size: 0.75rem;
+    .badge-grade {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .badge-type {
+      background: #ffedd5;
+      color: #c2410c;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 8px;
     }
 
-    .tag-game { background: var(--cyan-soft); color: #0E7490; }
-    .tag-pdf { background: var(--coral-soft); color: #C2410C; }
-    .tag-video { background: var(--gold-soft); color: #B45309; }
-
-    .unit-label {
-      font-size: 0.78rem;
+    .activity-card h3 {
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--muted);
+      margin-bottom: 8px;
+      color: var(--text-main);
     }
 
-    .activity-item h4 {
-      font-size: 1.02rem;
+    .activity-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .card-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
       font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .card-btn:hover { background: var(--accent); }
+
+    /* İki Sütunlu Etkileşimli Araçlar Alanı */
+    .tools-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .tool-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .tool-box.orange-top { border-top-color: var(--accent); }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input-group input:focus { border-color: var(--primary); }
+
+    .action-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover { background: var(--accent-hover); }
+    .action-btn.teal { background: var(--primary); }
+    .action-btn.teal:hover { background: var(--primary-light); }
+
+    /* İsim Çeviri Sonuç Kutusu */
+    .name-result-box {
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      border: 1px dashed #94a3b8;
+    }
+
+    .arabic-output {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.4;
       margin-bottom: 6px;
     }
 
-    .activity-item p {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .item-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--blue-soft);
-      color: var(--blue);
+    .letters-breakdown {
+      font-size: 1.45rem;
+      color: var(--accent-hover);
       font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-      transition: background 0.15s, color 0.15s;
+      letter-spacing: 3px;
+      margin-top: 6px;
     }
 
-    .item-link:hover {
-      background: var(--blue);
-      color: #FFFFFF;
+    /* Boyanabilir Kitap Ayracı Önizleme */
+    .bookmark-preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 14px;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
+    .bookmark-card {
+      width: 190px;
+      height: 360px;
+      border: 3px dashed #334155;
+      border-radius: 14px;
+      padding: 14px 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
       text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
+      position: relative;
     }
 
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero p { margin-left: auto; margin-right: auto; }
-      .hero-actions { justify-content: center; }
-      .grade-grid { grid-template-columns: repeat(2, 1fr); }
+    .bm-top-ornament {
+      font-size: 1.2rem;
+      color: #0f172a;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 6px;
+      width: 100%;
+      font-weight: 700;
     }
 
-    @media (max-width: 540px) {
-      .nav-links { display: none; }
-      .grade-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="top-ribbon"></div>
-
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <img src="logo.png" alt="AUK Arapça Eğitim Portalı Logosu" onerror="this.style.display='none'" />
-        <div class="brand-text">
-          <strong>ALİ ULVİ KAHRAMAN</strong>
-          <span>ARAPÇA EĞİTİM PORTALI</span>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#siniflar">Sınıflar</a></li>
-        <li><a href="#etkinlikler">Etkileşimli Oyunlar</a></li>
-        <li><a href="#etkinlikler">Ders Materyalleri</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="badge">Türkiye Yüzyılı Maarif Modeli Uyumlu</div>
-          <h1>5–8. Sınıf <span>Arapça</span> Oyunları ve Dijital Materyaller</h1>
-          <p>
-            Ortaokul Arapça dersleri için hazırlanan etkileşimli kelime oyunları, konu kavrama etkinlikleri, çalışma kağıtları ve video anlatımlar tek çatı altında.
-          </p>
-          <div class="hero-actions">
-            <a href="#siniflar" class="btn btn-primary">Sınıfını Seç ve Başla</a>
-            <a href="#etkinlikler" class="btn btn-outline">Tüm Etkinlikleri Gör</a>
-          </div>
-        </div>
-        <div class="hero-card">
-          <img src="logo.png" alt="AUK Monogram" onerror="this.style.display='none'" />
-          <h2>AUK Eğitim Portalı</h2>
-          <p>Eğlenceli, sade ve akıllı tahta uyumlu dijital Arapça içerikleri</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="siniflar">
-      <div class="container">
-        <div class="section-head">
-          <h2>Sınıf Düzeyi Seçin</h2>
-          <p>İlgili sınıf kartına tıklayarak o sınıfa ait Wordwall oyunlarını ve çalışma materyallerini listeleyebilirsiniz.</p>
-        </div>
-
-        <div class="grade-grid">
-          <div class="grade-card active" data-grade="5" onclick="selectGrade('5', this)">
-            <div class="grade-num bg-cyan">5</div>
-            <h3>5. Sınıf Arapça</h3>
-            <p>Harfler, tanışma, selamlaşma ve temel kelime oyunları</p>
-          </div>
-
-          <div class="grade-card" data-grade="6" onclick="selectGrade('6', this)">
-            <div class="grade-num bg-coral">6</div>
-            <h3>6. Sınıf Arapça</h3>
-            <p>İşaret zamirleri (Hâzâ / Hâzihî), okul ve günlük diyaloglar</p>
-          </div>
-
-          <div class="grade-card" data-grade="7" onclick="selectGrade('7', this)">
-            <div class="grade-num bg-blue">7</div>
-            <h3>7. Sınıf Arapça</h3>
-            <p>Meslekler, yönler, okuma parçaları ve pekiştirme testleri</p>
-          </div>
-
-          <div class="grade-card" data-grade="8" onclick="selectGrade('8', this)">
-            <div class="grade-num bg-gold">8</div>
-            <h3>8. Sınıf Arapça</h3>
-            <p>Metin çözümleme, dilbilgisi ve genel tekrar etkinlikleri</p>
-          </div>
-        </div>
-
-        <div id="etkinlikler" class="activity-panel">
-          <div class="panel-top">
-            <h3 id="panelTitle">5. Sınıf Etkinlikleri ve Materyalleri</h3>
-            <div class="filter-pills">
-              <button class="pill active" onclick="filterType('all', this)">Tümü</button>
-              <button class="pill" onclick="filterType('game', this)">Wordwall Oyunları</button>
-              <button class="pill" onclick="filterType('pdf', this)">Çalışma Kağıtları</button>
-              <button class="pill" onclick="filterType('video', this)">Video / Ses</button>
-            </div>
-          </div>
-
-          <div id="activityList" class="activity-list"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      © 2026 Ali Ulvi Kahraman · Arapça Eğitim Portalı (aliulvikahraman.com.tr)
-    </div>
-  </footer>
-
-  <script>
-    const activities = [
-      {
-        grade: '5',
-        type: 'game',
-        unit: '1. Ünite',
-        title: 'Arapça Harfler ve Harekeler Eşleştirme',
-        desc: 'Harflerin başta, ortada ve sonda yazılışlarını pekiştiren etkileşimli oyun.',
-        url: '#'
-      },
-      {
-        grade: '5',
-        type: 'pdf',
-        unit: '1. Ünite',
-        title: 'Selamlaşma ve Tanışma Çalışma Kağıdı',
-        desc: 'Yazdırılabilir ve akıllı tahtada çözülebilir PDF etkinlik yaprağı.',
-        url: '#'
-      },
-      {
-        grade: '6',
-        type: 'game',
-        unit: '2. Ünite',
-        title: 'Hâzâ ve Hâzihî Grup Sıralama Oyunu',
-        desc: 'Defter, kitap, çanta, sıra gibi sınıf eşyalarını müzekker-müennes olarak ayırma.',
-        url: '#'
-      },
-      {
-        grade: '6',
-        type: 'video',
-        unit: '2. Ünite',
-        title: 'Sınıf Eşyaları Telaffuz ve Dinleme Etkinliği',
-        desc: 'Kelimelerin doğru sesletimi ve örnek cümle kalıpları.',
-        url: '#'
-      },
-      {
-        grade: '7',
-        type: 'game',
-        unit: '1. Ünite',
-        title: 'Meslekler Kelime Avı ve Eşleştirme',
-        desc: 'Ünite kelimelerini hızlı hatırlamaya yönelik etkileşimli Wordwall oyunu.',
-        url: '#'
-      },
-      {
-        grade: '8',
-        type: 'pdf',
-        unit: 'Genel Tekrar',
-        title: 'Dönem İçi Kelime ve Kalıp Özeti',
-        desc: 'Sınav öncesi hızlı tekrar için hazırlanmış özet bilgi kartı.',
-        url: '#'
-      }
-    ];
-
-    let currentGrade = '5';
-    let currentType = 'all';
-
-    function selectGrade(grade, el) {
-      currentGrade = grade;
-      document.querySelectorAll('.grade-card').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('panelTitle').textContent = `${grade}. Sınıf Etkinlikleri ve Materyalleri`;
-      renderActivities();
+    .bm-name-outline {
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: #ffffff;
+      -webkit-text-stroke: 2px #0f172a;
+      text-shadow: 0 0 1px #0f172a;
+      line-height: 1.35;
+      padding: 10px 4px;
+      word-break: break-word;
     }
 
-    function filterType(type, el) {
-      currentType = type;
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      el.classList.add('active');
-      renderActivities();
+    .bm-footer {
+      border-top: 2px solid #0f172a;
+      padding-top: 6px;
+      width: 100%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0f172a;
     }
 
-    function renderActivities() {
-      const list = document.getElementById('activityList');
-      const filtered = activities.filter(item =>
-        item.grade === currentGrade && (currentType === 'all' || item.type === currentType)
-      );
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<p style="color:#64748B; font-size:0.95rem;">Bu kategori için yakında yeni içerikler eklenecektir.</p>`;
-        return;
-      }
-
-      const typeMeta = {
-        game: { label: 'Wordwall Oyunu', cls: 'tag-game', btn: 'Oyunu Aç' },
-        pdf: { label: 'Çalışma Kağıdı', cls: 'tag-pdf', btn: 'Materyali İncele' },
-        video: { label: 'Video / Ses', cls: 'tag-video', btn: 'İçeriği Aç' }
-      };
-
-      list.innerHTML = filtered.map(item => {
-        const meta = typeMeta[item.type];
-        return `
-          <article class="activity-item">
-            <div>
-              <div class="tag-row">
-                <span class="tag ${meta.cls}">${meta.label}</span>
-                <span class="unit-label">${item.unit}</span>
-              </div>
-              <h4>${item.title}</h4>
-              <p>${item.desc}</p>
-            </div>
-            <a href="${item.url}" target="_blank" rel="noopener" class="item-link">${meta.btn} →</a>
-          </article>
-        `;
-      }).join('');
-    }
-
-    renderActivities();
-  </script>
-  <!-- AUK Eğitim Portalı - Animasyonlu İstatistik ve Ziyaretçi Sayacı -->
-<section id="auk-sayac-bolumu" style="background: linear-gradient(135deg, #0d3b46 0%, #145363 100%); color: #ffffff; padding: 48px 20px; margin-top: 50px; border-top: 4px solid #f97316; font-family: 'Segoe UI', Tahoma, sans-serif;">
-  <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
-    <h2 style="font-size: 1.6rem; margin-bottom: 8px; font-weight: 700; letter-spacing: 0.5px;">
-      Portal İstatistikleri
-    </h2>
-    <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 32px;">
-      Ali Ulvi Kahraman • Arapça Eğitim ve Etkinlik Portalı
-    </p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;">
-      
-      <!-- Kart 1: Ziyaretçi Sayacı (Gerçek Sayım + Hızlı Akış) -->
-      <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 24px 16px; backdrop-filter: blur(6px); transition: transform 0.3s ease;">
-        <div style="font-size: 2rem; margin-bottom: 6px;">👁️</div>
-        <div id="auk-ziyaret-sayisi" style="font-size: 2.4rem; font-weight: 800; color: #fb923c; font-variant-numeric: tabular-nums;">0</div>
-        <div style="font-size: 0.95rem; color: #e2e8f0; margin-top: 6px; font-weight: 500;">Toplam Ziyaret</div>
-      </div>
-
-      <!-- Kart 2: Aktif Sınıf -->
-      <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 24px 16px; backdrop-filter: blur(6px);">
-        <div style="font-size: 2rem; margin-bottom: 6px;">🎓</div>
-        <div class="auk-akan-rakam" data-hedef="15" style="font-size: 2.4rem; font-weight: 800; color: #38bdf8; font-variant-numeric: tabular-nums;">0</div>
-        <div style="font-size: 0.95rem; color: #e2e8f0; margin-top: 6px; font-weight: 500;">Aktif Şube (5-8. Sınıf)</div>
-      </div>
-
-      <!-- Kart 3: Etkileşimli Oyun & Etkinlik -->
-      <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 24px 16px; backdrop-filter: blur(6px);">
-        <div style="font-size: 2rem; margin-bottom: 6px;">🎮</div>
-        <div class="auk-akan-rakam" data-hedef="45" data-ek="+" style="font-size: 2.4rem; font-weight: 800; color: #fb923c; font-variant-numeric: tabular-nums;">0</div>
-        <div style="font-size: 0.95rem; color: #e2e8f0; margin-top: 6px; font-weight: 500;">Etkileşimli Oyun & Kart</div>
-      </div>
-
-      <!-- Kart 4: Çalışma Kağıdı & Kaynak -->
-      <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 24px 16px; backdrop-filter: blur(6px);">
-        <div style="font-size: 2rem; margin-bottom: 6px;">📄</div>
-        <div class="auk-akan-rakam" data-hedef="30" data-ek="+" style="font-size: 2.4rem; font-weight: 800; color: #38bdf8; font-variant-numeric: tabular-nums;">0</div>
-        <div style="font-size: 0.95rem; color: #e2e8f0; margin-top: 6px; font-weight: 500;">Çalışma Kağıdı & PDF</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<script>
-<script>
-(function() {
-  function rakamAkit(element, hedef, ek = "", sure = 1500) {
-    let baslangic = null;
-    function adim(zaman) {
-      if (!baslangic) baslangic = zaman;
-      const ilerleme = Math.min((zaman - baslangic) / sure, 1);
-      const yumusakIlerleme = 1 - Math.pow(1 - ilerleme, 3);
-      const anlikDeger = Math.floor(yumusakIlerleme * hedef);
-      element.textContent = anlikDeger.toLocaleString('tr-TR') + ek;
-      if (ilerleme < 1) {
-        requestAnimationFrame(adim);
-      } else {
-        element.textContent = hedef.toLocaleString('tr-TR') + ek;
-      }
-    }
-    requestAnimationFrame(adim);
-  }
-
-  let calistiMi = false;
-  const sayacBolumu = document.getElementById('auk-sayac-bolumu');
-
-  const gozlemci = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && !calistiMi) {
-      calistiMi = true;
-
-      // Sabit istatistik kartları
-      document.querySelectorAll('.auk-akan-rakam').forEach(el => {
-        const hedef = parseInt(el.getAttribute('data-hedef'), 10) || 0;
-        const ek = el.getAttribute('data-ek') || "";
-        rakamAkit(el, hedef, ek, 1400);
-      });
-
-      // Gerçek Ziyaretçi Sayacı (1'den başlar ve her girişte 1 artar)
-      const ziyaretEl = document.getElementById('auk-ziyaret-sayisi');
-      fetch('https://api.countapi.xyz/hit/aliulvikahraman.com.tr/ziyaret')
-        .then(res => res.json())
-        .then(data => {
-          if (data && typeof data.value === 'number') {
-            rakamAkit(ziyaretEl, data.value, "", 1600);
-          } else {
-            throw new Error('Veri yok');
-          }
-        })
-        .catch(() => {
-          // Servis yanıt vermezse tarayıcı hafızasından 1'den başlatıp sayar
-          let yerel = parseInt(localStorage.getItem('auk_gercek_ziyaret') || '0', 10) + 1;
-          localStorage.setItem('auk_gercek_ziyaret', yerel);
-          rakamAkit(ziyaretEl, yerel, "", 1600);
-        });
-    }
-  }, { threshold: 0.25 });
-
-  if (sayacBolumu) {
-    gozlemci.observe(sayacBolumu);
-  }
-})();
-</script>
-</script>
-</body>
-</html>
+    /* Sayaç Bölümü */
+    .stats-section {
+      background: linear-gradient(135deg, #093540 0%, #145363 100%);
+      color: #ffffff;
+      padding: 46px 20px;
+      margin-top: 30px;
+      border-top: 4px solid var(--accent
