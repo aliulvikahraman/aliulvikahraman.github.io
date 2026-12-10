@@ -666,5 +666,107 @@
 
     renderActivities();
   </script>
+  <!-- AUK Eğitim Portalı - Animasyonlu İstatistik ve Ziyaretçi Sayacı -->
+<section id="auk-sayac-bolumu" style="background: linear-gradient(135deg, #0d3b46 0%, #145363 100%); color: #ffffff; padding: 48px 20px; margin-top: 50px; border-top: 4px solid #f97316; font-family: 'Segoe UI', Tahoma, sans-serif;">
+  <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
+    <h2 style="font-size: 1.6rem; margin-bottom: 8px; font-weight: 700; letter-spacing: 0.5px;">
+      Portal İstatistikleri
+    </h2>
+    <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 32px;">
+      Ali Ulvi Kahraman • Arapça Eğitim ve Etkinlik Portalı
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;">
+      
+      <!-- Kart 1: Ziyaretçi Sayacı (Gerçek Sayım + Hızlı Akış) -->
+      <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 24px 16px; backdrop-filter: blur(6px); transition: transform 0.3s ease;">
+        <div style="font-size: 2rem; margin-bottom: 6px;">👁️</div>
+        <div id="auk-ziyaret-sayisi" style="font-size: 2.4rem; font-weight: 800; color: #fb923c; font-variant-numeric: tabular-nums;">0</div>
+        <div style="font-size: 0.95rem; color: #e2e8f0; margin-top: 6px; font-weight: 500;">Toplam Ziyaret</div>
+      </div>
+
+      <!-- Kart 2: Aktif Sınıf -->
+      <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 24px 16px; backdrop-filter: blur(6px);">
+        <div style="font-size: 2rem; margin-bottom: 6px;">🎓</div>
+        <div class="auk-akan-rakam" data-hedef="15" style="font-size: 2.4rem; font-weight: 800; color: #38bdf8; font-variant-numeric: tabular-nums;">0</div>
+        <div style="font-size: 0.95rem; color: #e2e8f0; margin-top: 6px; font-weight: 500;">Aktif Şube (5-8. Sınıf)</div>
+      </div>
+
+      <!-- Kart 3: Etkileşimli Oyun & Etkinlik -->
+      <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 24px 16px; backdrop-filter: blur(6px);">
+        <div style="font-size: 2rem; margin-bottom: 6px;">🎮</div>
+        <div class="auk-akan-rakam" data-hedef="45" data-ek="+" style="font-size: 2.4rem; font-weight: 800; color: #fb923c; font-variant-numeric: tabular-nums;">0</div>
+        <div style="font-size: 0.95rem; color: #e2e8f0; margin-top: 6px; font-weight: 500;">Etkileşimli Oyun & Kart</div>
+      </div>
+
+      <!-- Kart 4: Çalışma Kağıdı & Kaynak -->
+      <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 24px 16px; backdrop-filter: blur(6px);">
+        <div style="font-size: 2rem; margin-bottom: 6px;">📄</div>
+        <div class="auk-akan-rakam" data-hedef="30" data-ek="+" style="font-size: 2.4rem; font-weight: 800; color: #38bdf8; font-variant-numeric: tabular-nums;">0</div>
+        <div style="font-size: 0.95rem; color: #e2e8f0; margin-top: 6px; font-weight: 500;">Çalışma Kağıdı & PDF</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  // Rakamları hızlıdan yavaşa (ease-out) akıtan animasyon fonksiyonu
+  function rakamAkit(element, hedef, ek = "", sure = 1600) {
+    let baslangic = null;
+    function adim(zaman) {
+      if (!baslangic) baslangic = zaman;
+      const ilerleme = Math.min((zaman - baslangic) / sure, 1);
+      // Sonlara doğru yumuşayan hızlı akış eğrisi
+      const yumusakIlerleme = 1 - Math.pow(1 - ilerleme, 3);
+      const anlikDeger = Math.floor(yumusakIlerleme * hedef);
+      element.textContent = anlikDeger.toLocaleString('tr-TR') + ek;
+      if (ilerleme < 1) {
+        requestAnimationFrame(adim);
+      } else {
+        element.textContent = hedef.toLocaleString('tr-TR') + ek;
+      }
+    }
+    requestAnimationFrame(adim);
+  }
+
+  let calistiMi = false;
+  const sayacBolumu = document.getElementById('auk-sayac-bolumu');
+
+  // Sayfa aşağı kaydırılıp sayaç göründüğünde animasyonu tetikler
+  const gozlemci = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !calistiMi) {
+      calistiMi = true;
+
+      // 1. Sabit istatistik kartlarını akıt
+      document.querySelectorAll('.auk-akan-rakam').forEach(el => {
+        const hedef = parseInt(el.getAttribute('data-hedef'), 10) || 0;
+        const ek = el.getAttribute('data-ek') || "";
+        rakamAkit(el, hedef, ek, 1500);
+      });
+
+      // 2. Gerçek ziyaretçi sayacını çek ve akıt (Ücretsiz CountAPI / CounterAPI)
+      const ziyaretEl = document.getElementById('auk-ziyaret-sayisi');
+      fetch('https://api.counterapi.dev/v1/aliulvikahraman-portal/ziyaret/up')
+        .then(res => res.json())
+        .then(data => {
+          const toplam = (data && data.count) ? data.count : 120;
+          rakamAkit(ziyaretEl, toplam, "", 1800);
+        })
+        .catch(() => {
+          // İnternet/API engeline karşı yedek yerel sayaç
+          let yerel = parseInt(localStorage.getItem('auk_ziyaret') || '100', 10) + 1;
+          localStorage.setItem('auk_ziyaret', yerel);
+          rakamAkit(ziyaretEl, yerel, "", 1800);
+        });
+    }
+  }, { threshold: 0.25 });
+
+  if (sayacBolumu) {
+    gozlemci.observe(sayacBolumu);
+  }
+})();
+</script>
 </body>
 </html>
