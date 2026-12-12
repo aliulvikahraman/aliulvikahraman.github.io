@@ -689,7 +689,7 @@
 
   <footer>
     <div class="container">
-      © 2026 Ali Ulvi Kahraman · Hattat Hamdullah İmam Hatip Ortaokulu (aliulvikahraman.com.tr)
+      © 2026 Ali Ulvi Kahraman · Arapça Eğitim Portalı (aliulvikahraman.com.tr)
     </div>
   </footer>
 
@@ -817,8 +817,8 @@
     function playOnlineArabicAudio(cleanText, btnEl, speakId) {
       if (speakId !== activeSpeakId) return;
 
-      // Youdao Sözlük Arapça TTS (tüm kelimelerde stabil, rate-limit yok, tek ses)
-      const url = 'https://dict.youdao.com/dictvoice?le=ar&audio=' + encodeURIComponent(cleanText);
+      // Amazon Polly (Zeina - Arapça) çevrimiçi ses servisi (harekeli tüm Arapça kelimeleri doğal okur)
+      const url = 'https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=' + encodeURIComponent(cleanText);
       const audio = new Audio(url);
       currentAudio = audio;
       if (btnEl) btnEl.classList.add('speaking');
@@ -829,9 +829,9 @@
 
       audio.onerror = () => {
         if (speakId !== activeSpeakId) return;
-        // Harekeli metin hata verirse harekesiz saf Arapça metinle tek sefer dene
+        // Yedek olarak harekesiz metinle tekrar dene
         const plainAr = cleanText.replace(/[ً-ٰٟ]/g, '');
-        const audio2 = new Audio('https://dict.youdao.com/dictvoice?le=ar&audio=' + encodeURIComponent(plainAr));
+        const audio2 = new Audio('https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=' + encodeURIComponent(plainAr));
         currentAudio = audio2;
         audio2.onended = () => { if (btnEl) btnEl.classList.remove('speaking'); };
         audio2.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
@@ -849,14 +849,16 @@
       const mySpeakId = activeSpeakId;
       const cleanText = cleanForSpeech(text);
 
-      // Tarayıcıda Arapça ses paketi varsa (Windows Chrome/Edge vb.) SADECE onu kullan
+      // 1. Öncelik: Tarayıcının yerleşik Arapça ses motoru (Chrome/Edge Google العربية veya Microsoft Hoda/Naayf)
       if ('speechSynthesis' in window) {
         const voices = window.speechSynthesis.getVoices();
         const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
-        if (arVoice) {
+        const isChromium = /Chrome|Edg/.test(navigator.userAgent) && !/Linux/.test(navigator.userAgent);
+
+        if (arVoice || isChromium) {
           const utter = new SpeechSynthesisUtterance(cleanText);
-          utter.voice = arVoice;
-          utter.lang = arVoice.lang || 'ar-SA';
+          if (arVoice) utter.voice = arVoice;
+          utter.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-SA';
           utter.rate = 0.85;
           if (btnEl) btnEl.classList.add('speaking');
 
@@ -873,7 +875,7 @@
         }
       }
 
-      // Yerel Arapça ses paketi olmayan cihazlarda (Pardus akıllı tahta vb.) doğrudan çevrimiçi sözlük sesini çal
+      // 2. Öncelik: Pardus Linux akıllı tahta veya Arapça ses paketi olmayan cihazlar için Amazon Polly Zeina
       playOnlineArabicAudio(cleanText, btnEl, mySpeakId);
     }
 
