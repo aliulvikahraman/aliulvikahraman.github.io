@@ -792,19 +792,19 @@
       <div class="container">
         <div class="stats-grid">
           <div class="stat-box">
-            <div id="auk-ziyaret-rakam" class="stat-num" style="color: var(--blue);">...</div>
+            <div id="auk-ziyaret-rakam" class="stat-num" style="color: var(--blue);">0</div>
             <div class="stat-label">Toplam Ziyaret</div>
           </div>
           <div class="stat-box">
-            <div id="auk-sinif-rakam" class="stat-num" style="color: var(--coral);">15</div>
+            <div id="auk-sinif-rakam" class="stat-num" style="color: var(--coral);">0</div>
             <div class="stat-label">Aktif Şube (5–8. Sınıf)</div>
           </div>
           <div class="stat-box">
-            <div id="auk-oyun-rakam" class="stat-num" style="color: var(--cyan);">45+</div>
+            <div id="auk-oyun-rakam" class="stat-num" style="color: var(--cyan);">0+</div>
             <div class="stat-label">Etkileşimli Oyun & Kart</div>
           </div>
           <div class="stat-box">
-            <div id="auk-dosya-rakam" class="stat-num" style="color: var(--gold);">30+</div>
+            <div id="auk-dosya-rakam" class="stat-num" style="color: var(--gold);">0+</div>
             <div class="stat-label">Çalışma Kağıdı & PDF</div>
           </div>
         </div>
@@ -990,27 +990,26 @@
       turkceEl.textContent = girdi.toLocaleUpperCase('tr-TR');
     }
 
-    // GERÇEK ZAMANLI ORTAK ZİYARETÇİ SAYACI (F5 Korumalı, Herkeste Aynı Rakam)
+    // GERÇEK ZAMANLI ORTAK ZİYARETÇİ SAYACI (Her Zaman Akıcı Animasyonlu + F5 Korumalı)
     (function() {
       function hizliAkit(id, hedef, ek) {
         const el = document.getElementById(id);
         if (!el) return;
-        const bitis = Number(hedef) || 1;
-        if (bitis <= 3) {
-          el.textContent = bitis.toLocaleString('tr-TR') + ek;
-          return;
-        }
-        let mevcut = 0;
-        const artis = bitis / 30;
+        const bitis = Math.max(1, Number(hedef) || 1);
+        const adimSayisi = Math.min(35, Math.max(bitis, 1));
+        const hiz = bitis <= 10 ? 120 : 28;
+        let adim = 0;
+
         const sayac = setInterval(() => {
-          mevcut += artis;
-          if (mevcut >= bitis) {
+          adim++;
+          const anlik = Math.round((bitis * adim) / adimSayisi);
+          if (adim >= adimSayisi || anlik >= bitis) {
             el.textContent = bitis.toLocaleString('tr-TR') + ek;
             clearInterval(sayac);
           } else {
-            el.textContent = Math.floor(mevcut).toLocaleString('tr-TR') + ek;
+            el.textContent = anlik.toLocaleString('tr-TR') + ek;
           }
-        }, 28);
+        }, hiz);
       }
 
       hizliAkit('auk-sinif-rakam', 15, '');
@@ -1044,8 +1043,7 @@
           }
         })
         .catch(() => {
-          const el = document.getElementById('auk-ziyaret-rakam');
-          if (el && el.textContent === '...') el.textContent = '1';
+          hizliAkit('auk-ziyaret-rakam', 1, '');
         });
     })();
   </script>
