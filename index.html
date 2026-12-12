@@ -570,7 +570,7 @@
       font-weight: 800;
     }
 
-    /* HIZLI AKAN SAYAÇ BÖLÜMÜ */
+    /* PORTAL İSTATİSTİKLERİ */
     .stats-bar {
       padding: 44px 0;
       background: #FFFFFF;
@@ -787,12 +787,12 @@
       </div>
     </section>
 
-    <!-- HIZLI AKAN PORTAL İSTATİSTİKLERİ -->
+    <!-- PORTAL İSTATİSTİKLERİ -->
     <section class="stats-bar">
       <div class="container">
         <div class="stats-grid">
           <div class="stat-box">
-            <div id="auk-ziyaret-rakam" class="stat-num" style="color: var(--blue);">1</div>
+            <div id="auk-ziyaret-rakam" class="stat-num" style="color: var(--blue);">...</div>
             <div class="stat-label">Toplam Ziyaret</div>
           </div>
           <div class="stat-box">
@@ -959,7 +959,7 @@
     }
 
     function harflereAyir(arapcaMetin) {
-      const sade = arapcaMetin.replace(/[\u064B-\u0652]/g, "");
+      const sade = arapcaMetin.replace(/[ً-ْ]/g, "");
       return sade.split("").map(c => c === " " ? " / " : c).join(" - ").replace(/ -  \/  - /g, "   ");
     }
 
@@ -990,42 +990,59 @@
       turkceEl.textContent = girdi.toLocaleUpperCase('tr-TR');
     }
 
+    // GERÇEK ZAMANLI ORTAK ZİYARETÇİ SAYACI (F5 Korumalı, Herkeste Aynı Rakam)
     (function() {
       function hizliAkit(id, hedef, ek) {
         const el = document.getElementById(id);
         if (!el) return;
+        const bitis = Number(hedef) || 1;
+        if (bitis <= 3) {
+          el.textContent = bitis.toLocaleString('tr-TR') + ek;
+          return;
+        }
         let mevcut = 0;
-        const artis = hedef / 35;
+        const artis = bitis / 30;
         const sayac = setInterval(() => {
           mevcut += artis;
-          if (mevcut >= hedef) {
-            el.textContent = hedef + ek;
+          if (mevcut >= bitis) {
+            el.textContent = bitis.toLocaleString('tr-TR') + ek;
             clearInterval(sayac);
           } else {
-            el.textContent = Math.floor(mevcut) + ek;
+            el.textContent = Math.floor(mevcut).toLocaleString('tr-TR') + ek;
           }
-        }, 30);
+        }, 28);
       }
 
-      let ziyaret = 1;
-      try {
-        ziyaret = parseInt(localStorage.getItem('auk_portal_ziyaret') || '0', 10) + 1;
-        localStorage.setItem('auk_portal_ziyaret', ziyaret);
-      } catch (e) {}
-
-      hizliAkit('auk-ziyaret-rakam', ziyaret, '');
       hizliAkit('auk-sinif-rakam', 15, '');
       hizliAkit('auk-oyun-rakam', 45, '+');
       hizliAkit('auk-dosya-rakam', 30, '+');
 
-      fetch('https://api.counterapi.dev/v1/aliulvikahraman/portal/up')
+      const namespace = 'aliulvikahraman-tr';
+      const key = 'portal-gercek-ziyaret';
+      let oturumSayildi = false;
+      try {
+        oturumSayildi = sessionStorage.getItem('auk_oturum_sayildi') === '1';
+      } catch (e) {}
+
+      // Aynı oturumda F5 yapılırsa artırma (sadece oku), yeni oturumda +1 artır
+      const endpoint = oturumSayildi
+        ? `https://api.counterapi.dev/v1/${namespace}/${key}/`
+        : `https://api.counterapi.dev/v1/${namespace}/${key}/up`;
+
+      fetch(endpoint)
         .then(r => r.json())
         .then(d => {
-          if (d && d.count && d.count > ziyaret) {
+          if (d && typeof d.count === 'number') {
+            if (!oturumSayildi) {
+              try { sessionStorage.setItem('auk_oturum_sayildi', '1'); } catch (e) {}
+            }
             hizliAkit('auk-ziyaret-rakam', d.count, '');
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          const el = document.getElementById('auk-ziyaret-rakam');
+          if (el) el.textContent = '1';
+        });
     })();
   </script>
 </body>
