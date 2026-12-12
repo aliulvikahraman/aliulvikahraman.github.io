@@ -792,50 +792,47 @@
     let currentAudio = null;
 
     function cleanForSpeech(text) {
-      // "قَصِيرٌ / قَصِيرَةٌ" gibi çift kelimelerde ilk formu al veya slash yerine virgül koy
+      // "قَصِيرٌ / قَصِيرَةٌ" gibi çift kelimelerde slash yerine duraklama koy
       return text.replace(/\s*\/\s*/g, ' ، ').trim();
     }
 
-    function playGoogleTtsFallback(cleanText, btnEl) {
-      try {
-        if (currentAudio) {
-          currentAudio.pause();
-          currentAudio = null;
-        }
-        // Use hidden iframe or audio with no-referrer to prevent Google TTS 403 Referer block on GitHub Pages
-        const url = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q=' + encodeURIComponent(cleanText);
-        const audio = new Audio();
-        audio.referrerPolicy = 'no-referrer';
-        audio.src = url;
-        currentAudio = audio;
-        if (btnEl) btnEl.classList.add('speaking');
-        audio.onended = () => {
-          if (btnEl) btnEl.classList.remove('speaking');
-        };
-        audio.onerror = () => {
-          // Secondary fallback: tw-ob endpoint
-          const audio2 = new Audio();
-          audio2.referrerPolicy = 'no-referrer';
-          audio2.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=' + encodeURIComponent(cleanText);
-          currentAudio = audio2;
-          audio2.onended = () => { if (btnEl) btnEl.classList.remove('speaking'); };
-          audio2.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
-          audio2.play().catch(() => { if (btnEl) btnEl.classList.remove('speaking'); });
-        };
-        audio.play().catch(() => {
-          if (btnEl) btnEl.classList.remove('speaking');
-        });
-      } catch (e) {
-        if (btnEl) btnEl.classList.remove('speaking');
+    function playOnlineArabicAudio(cleanText, btnEl) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
       }
+
+      // 1. Çevrimiçi Arapça Ses Motoru (Amazon Polly - Zeina Arapça Kadın Sesi, CORS destekli)
+      const pollyUrl = 'https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=' + encodeURIComponent(cleanText);
+      // 2. Yedek Çevrimiçi Arapça Ses Motoru (Youdao / Sözlük TTS)
+      const backupUrl = 'https://dict.youdao.com/dictvoice?le=ar&audio=' + encodeURIComponent(cleanText);
+
+      const audio = new Audio(pollyUrl);
+      currentAudio = audio;
+      if (btnEl) btnEl.classList.add('speaking');
+
+      audio.onended = () => {
+        if (btnEl) btnEl.classList.remove('speaking');
+      };
+
+      audio.onerror = () => {
+        const audio2 = new Audio(backupUrl);
+        currentAudio = audio2;
+        audio2.onended = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+        audio2.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+        audio2.play().catch(() => { if (btnEl) btnEl.classList.remove('speaking'); });
+      };
+
+      audio.play().catch(() => {
+        audio.onerror();
+      });
     }
 
     function speakArabic(text, btnEl) {
       document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
       const cleanText = cleanForSpeech(text);
 
-      // Pardus / Linux akıllı tahtalarda yerel Arapça TTS paketi (espeak/speech-dispatcher) yoksa
-      // browser speechSynthesis sessiz kalabilir; bu yüzden Arapça ses yüklü mü kontrol et, yoksa doğrudan çevrimiçi Arapça sese geç!
+      // Önce tarayıcıda gerçek bir Arapça ses (Google العربية / Microsoft Hoda vb.) varsa onu kullan
       if ('speechSynthesis' in window) {
         const voices = window.speechSynthesis.getVoices();
         const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
@@ -846,21 +843,33 @@
           utter.lang = arVoice.lang || 'ar-SA';
           utter.rate = 0.85;
           if (btnEl) btnEl.classList.add('speaking');
+
+          let started = false;
+          utter.onstart = () => { started = true; };
           utter.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
           utter.onerror = () => {
             if (btnEl) btnEl.classList.remove('speaking');
-            playGoogleTtsFallback(cleanText, btnEl);
+            playOnlineArabicAudio(cleanText, btnEl);
           };
+
           window.speechSynthesis.speak(utter);
+
+          // Eğer tarayıcı 450ms içinde konuşmayı başlatmazsa (Pardus / sessiz TTS hatası), otomatik çevrimiçi sese geç
+          setTimeout(() => {
+            if (!started && !window.speechSynthesis.speaking) {
+              playOnlineArabicAudio(cleanText, btnEl);
+            }
+          }, 450);
           return;
         }
       }
 
-      // Yerel Arapça ses paketi bulunmayan cihazlar (Pardus akıllı tahta, çoğu Windows/Linux tarayıcı) için net Arapça telaffuz:
-      playGoogleTtsFallback(cleanText, btnEl);
+      // Cihazda yerel Arapça ses paketi yoksa doğrudan çevrimiçi yüksek kaliteli Arapça sesi çal
+      playOnlineArabicAudio(cleanText, btnEl);
     }
 
     if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
     }
 
