@@ -470,236 +470,252 @@
   </footer>
 
   <script>
+    function letterAnchor(w, h) {
+      const cx = w * 0.50;
+      const cy = h * 0.60;
+      const s = Math.min(w, h) * 0.56;
+      return { cx, cy, s };
+    }
+
     const MUSTAKIL_HARFLER = [
-      { id: "elif", glyph: "ا", name: "Elif", order: 1, kalinlik: "İnce", kopuk: true, groups: ["kopuk"],
+      {
+        id: "elif", glyph: "ا", name: "Elif", order: 1, kalinlik: "İnce", kopuk: true, groups: ["kopuk"],
         hareke: [{ ar: "أَ", tr: "e / a" }, { ar: "إِ", tr: "i / ı" }, { ar: "أُ", tr: "ö / u" }, { ar: "ا", tr: "uzatma" }],
-        steps: ["Satır çizgisinin (kesikli çizgi) hemen üzerinden yukarı çıkılır ve üstten satır çizgisine dik inilir.", "Müstakil elifte nokta veya kavis yoktur; alt ucu referans satırında oturur."],
-        // Normallestirilmis koordinatlar: satır çizgisi y = 0.62, harf merkezi x = 0.50
+        steps: ["Yukarıdan aşağıya satır çizgisine dik ve düz bir çizgi çekilir.", "Müstakil elifte nokta veya alt kavis yoktur; alt ucu satır çizgisinde biter."],
         strokes: [
-          { type: "line", pts: [[0.50, 0.24], [0.50, 0.62]] }
+          { type: "path", d: "M 0.00,-0.66 L 0.00,0.00" }
         ]
       },
-      { id: "be", glyph: "ب", name: "Be", order: 2, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+      {
+        id: "be", glyph: "ب", name: "Be", order: 2, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "بَ", tr: "be / ba" }, { ar: "بِ", tr: "bi / bı" }, { ar: "بُ", tr: "bö / bu" }, { ar: "بْ", tr: "b" }],
-        steps: ["Sağ üstten satır çizgisine inilip sağdan sola yatay tekne tabanı çekilir ve sol uçta hafif yukarı kıvrılır.", "Satır çizgisinin altındaki orta noktaya tek nokta konulur."],
+        steps: ["Sağ üstten satır çizgisine inilip sağdan sola yatay tekne tabanı çekilir ve solda hafif yukarı kıvrılır.", "Satır çizgisinin altına tek nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.69, 0.45], [0.68, 0.62], [0.50, 0.62], [0.32, 0.62], [0.31, 0.45]] },
-          { type: "dot", pts: [[0.50, 0.72]] }
+          { type: "path", d: "M 0.34,-0.28 C 0.34,-0.08 0.32,0.00 0.24,0.00 L -0.24,0.00 C -0.32,0.00 -0.34,-0.08 -0.34,-0.28" },
+          { type: "dot", x: 0.00, y: 0.16, r: 0.036 }
         ]
       },
-      { id: "te", glyph: "ت", name: "Te", order: 3, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+      {
+        id: "te", glyph: "ت", name: "Te", order: 3, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "تَ", tr: "te / ta" }, { ar: "تِ", tr: "ti / tı" }, { ar: "تُ", tr: "tö / tu" }, { ar: "تْ", tr: "t" }],
-        steps: ["Sağdan sola yatay tekne gövdesi çizilip uçları yukarı kıvrılır.", "Üst kısmına yatay olarak iki nokta yerleştirilir."],
+        steps: ["Sağdan sola yatay tekne gövdesi çizilir ve uçları yukarı kıvrılır.", "Üst kısmına yan yana iki nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.69, 0.45], [0.68, 0.62], [0.50, 0.62], [0.32, 0.62], [0.31, 0.45]] },
-          { type: "dot", pts: [[0.54, 0.50]] },
-          { type: "dot", pts: [[0.46, 0.50]] }
+          { type: "path", d: "M 0.34,-0.28 C 0.34,-0.08 0.32,0.00 0.24,0.00 L -0.24,0.00 C -0.32,0.00 -0.34,-0.08 -0.34,-0.28" },
+          { type: "dot", x: 0.07, y: -0.21, r: 0.033 },
+          { type: "dot", x: -0.07, y: -0.21, r: 0.033 }
         ]
       },
-      { id: "se", glyph: "ث", name: "Se", order: 4, kalinlik: "Peltek / İnce", kopuk: false, groups: ["ikiz", "bogaz"],
+      {
+        id: "se", glyph: "ث", name: "Se", order: 4, kalinlik: "Peltek / İnce", kopuk: false, groups: ["ikiz", "bogaz"],
         hareke: [{ ar: "ثَ", tr: "se / sa" }, { ar: "ثِ", tr: "si / sı" }, { ar: "ثُ", tr: "sö / su" }, { ar: "ثْ", tr: "s" }],
-        steps: ["Sağdan sola tekne tabanı çizilir ve iki ucu hafif yukarı kaldırılır.", "Üst kısma üçgen oluşturacak şekilde üç nokta konulur."],
+        steps: ["Sağdan sola yatay tekne tabanı çizilir ve iki ucu hafif yukarı kaldırılır.", "Üst kısma üçgen şeklinde üç nokta yerleştirilir."],
         strokes: [
-          { type: "curve", pts: [[0.69, 0.45], [0.68, 0.62], [0.50, 0.62], [0.32, 0.62], [0.31, 0.45]] },
-          { type: "dot", pts: [[0.55, 0.51]] },
-          { type: "dot", pts: [[0.45, 0.51]] },
-          { type: "dot", pts: [[0.50, 0.42]] }
+          { type: "path", d: "M 0.34,-0.28 C 0.34,-0.08 0.32,0.00 0.24,0.00 L -0.24,0.00 C -0.32,0.00 -0.34,-0.08 -0.34,-0.28" },
+          { type: "dot", x: 0.08, y: -0.19, r: 0.031 },
+          { type: "dot", x: -0.08, y: -0.19, r: 0.031 },
+          { type: "dot", x: 0.00, y: -0.34, r: 0.031 }
         ]
       },
-      { id: "cim", glyph: "ج", name: "Cim", order: 5, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+      {
+        id: "cim", glyph: "ج", name: "Cim", order: 5, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "جَ", tr: "ce / ca" }, { ar: "جِ", tr: "ci / cı" }, { ar: "جُ", tr: "cö / cu" }, { ar: "جْ", tr: "c" }],
-        steps: ["Satır üzerinde sağdan sola yatay üst çizgi çekilir.", "Ortadan aşağı satır çizgisini geçen geniş yarım daire çanak çizilip içine bir nokta konulur."],
+        steps: ["Satır üzerinde sağdan sola yatay üst çizgi çekilir.", "Ortadan satır çizgisini geçen geniş yarım daire çanak çizilip içine bir nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.63, 0.42], [0.43, 0.42], [0.39, 0.55], [0.41, 0.71], [0.52, 0.79], [0.64, 0.72], [0.67, 0.60]] },
-          { type: "dot", pts: [[0.54, 0.56]] }
+          { type: "path", d: "M 0.23,-0.35 L -0.13,-0.35 C -0.20,-0.15 -0.18,0.16 0.02,0.29 C 0.20,0.34 0.29,0.16 0.31,-0.02" },
+          { type: "dot", x: 0.07, y: -0.11, r: 0.034 }
         ]
       },
-      { id: "ha", glyph: "ح", name: "Ha", order: 6, kalinlik: "Boğaz / İnce", kopuk: false, groups: ["ikiz", "bogaz"],
+      {
+        id: "ha", glyph: "ح", name: "Ha", order: 6, kalinlik: "Boğaz / İnce", kopuk: false, groups: ["ikiz", "bogaz"],
         hareke: [{ ar: "حَ", tr: "ha / he" }, { ar: "حِ", tr: "hı / hi" }, { ar: "حُ", tr: "hu / hü" }, { ar: "حْ", tr: "h" }],
-        steps: ["Satır üzerinde sağdan sola yatay çizgi çekilir.", "Ortadan aşağı satır altına inen geniş kavisli çanak çizilir; noktasızdır."],
+        steps: ["Satır üzerinde sağdan sola yatay çizgi çekilir.", "Ortadan satır altına inen geniş kavisli çanak çizilir; noktasızdır."],
         strokes: [
-          { type: "curve", pts: [[0.63, 0.42], [0.43, 0.42], [0.39, 0.55], [0.41, 0.71], [0.52, 0.79], [0.64, 0.72], [0.67, 0.60]] }
+          { type: "path", d: "M 0.23,-0.35 L -0.13,-0.35 C -0.20,-0.15 -0.18,0.16 0.02,0.29 C 0.20,0.34 0.29,0.16 0.31,-0.02" }
         ]
       },
-      { id: "hı", glyph: "خ", name: "Hı", order: 7, kalinlik: "Kalın (Boğaz)", kopuk: false, groups: ["ikiz", "bogaz"],
+      {
+        id: "hı", glyph: "خ", name: "Hı", order: 7, kalinlik: "Kalın (Boğaz)", kopuk: false, groups: ["ikiz", "bogaz"],
         hareke: [{ ar: "خَ", tr: "ha (kalın)" }, { ar: "خِ", tr: "hı (kalın)" }, { ar: "خُ", tr: "hu (kalın)" }, { ar: "خْ", tr: "h (kalın)" }],
         steps: ["Üst yatay çizgi ve satır altına inen geniş kavisli çanak çizilir.", "Üst çizginin hemen üzerine tek bir nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.63, 0.43], [0.43, 0.43], [0.39, 0.56], [0.41, 0.71], [0.52, 0.79], [0.64, 0.72], [0.67, 0.60]] },
-          { type: "dot", pts: [[0.52, 0.28]] }
+          { type: "path", d: "M 0.23,-0.35 L -0.13,-0.35 C -0.20,-0.15 -0.18,0.16 0.02,0.29 C 0.20,0.34 0.29,0.16 0.31,-0.02" },
+          { type: "dot", x: 0.04, y: -0.58, r: 0.034 }
         ]
       },
-      { id: "dal", glyph: "د", name: "Dal", order: 8, kalinlik: "İnce", kopuk: true, groups: ["kopuk", "ikiz"],
+      {
+        id: "dal", glyph: "د", name: "Dal", order: 8, kalinlik: "İnce", kopuk: true, groups: ["kopuk", "ikiz"],
         hareke: [{ ar: "دَ", tr: "de / da" }, { ar: "دِ", tr: "di / dı" }, { ar: "دُ", tr: "dö / du" }, { ar: "دْ", tr: "d" }],
-        steps: ["Satır çizgisinin biraz üzerinden aşağı-sola eğimli inilir.", "Satır çizgisinde keskin kırılım ile sola yatay uzatılır."],
+        steps: ["Satır çizgisinin üzerinden aşağı-sola eğimli inilir.", "Satır çizgisinde kırılım ile sola yatay uzatılır."],
         strokes: [
-          { type: "curve", pts: [[0.52, 0.43], [0.58, 0.58], [0.55, 0.62], [0.39, 0.62]] }
+          { type: "path", d: "M 0.04,-0.33 C 0.12,-0.16 0.16,-0.05 0.12,0.00 L -0.18,0.00" }
         ]
       },
-      { id: "zel", glyph: "ذ", name: "Zel", order: 9, kalinlik: "Peltek / İnce", kopuk: true, groups: ["kopuk", "ikiz", "bogaz"],
+      {
+        id: "zel", glyph: "ذ", name: "Zel", order: 9, kalinlik: "Peltek / İnce", kopuk: true, groups: ["kopuk", "ikiz", "bogaz"],
         hareke: [{ ar: "ذَ", tr: "ze / za" }, { ar: "ذِ", tr: "zi / zı" }, { ar: "ذُ", tr: "zö / zu" }, { ar: "ذْ", tr: "z" }],
         steps: ["Dal harfinin kırık çizgisi tek seferde çizilir.", "Üst kısmın üzerine bir nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.52, 0.44], [0.58, 0.58], [0.55, 0.62], [0.39, 0.62]] },
-          { type: "dot", pts: [[0.53, 0.30]] }
+          { type: "path", d: "M 0.04,-0.33 C 0.12,-0.16 0.16,-0.05 0.12,0.00 L -0.18,0.00" },
+          { type: "dot", x: 0.05, y: -0.55, r: 0.033 }
         ]
       },
-      { id: "ra", glyph: "ر", name: "Ra", order: 10, kalinlik: "Duruma Göre Kalın/İnce", kopuk: true, groups: ["kopuk", "ikiz"],
+      {
+        id: "ra", glyph: "ر", name: "Ra", order: 10, kalinlik: "Duruma Göre Kalın/İnce", kopuk: true, groups: ["kopuk", "ikiz"],
         hareke: [{ ar: "رَ", tr: "ra / re" }, { ar: "رِ", tr: "ri / rı" }, { ar: "رُ", tr: "ru / rü" }, { ar: "رْ", tr: "r" }],
         steps: ["Satır çizgisinin hemen üzerinden başlanır.", "Satırın altına inen yumuşak, sola kıvrımlı bir kavis çizilir."],
         strokes: [
-          { type: "curve", pts: [[0.54, 0.49], [0.52, 0.64], [0.45, 0.75], [0.39, 0.79]] }
+          { type: "path", d: "M 0.08,-0.20 C 0.06,0.06 -0.05,0.24 -0.18,0.32" }
         ]
       },
       { id: "ze", glyph: "ز", name: "Ze", order: 11, kalinlik: "İnce", kopuk: true, groups: ["kopuk", "ikiz"],
         hareke: [{ ar: "زَ", tr: "ze / za" }, { ar: "زِ", tr: "zi / zı" }, { ar: "زُ", tr: "zö / zu" }, { ar: "زْ", tr: "z" }],
         steps: ["Satırdan aşağı sola kıvrımlı ra kavisi çizilir.", "Üst kısmın üzerine tek bir nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.54, 0.50], [0.52, 0.65], [0.45, 0.76], [0.39, 0.80]] },
-          { type: "dot", pts: [[0.54, 0.35]] }
+          { type: "path", d: "M 0.08,-0.20 C 0.06,0.06 -0.05,0.24 -0.18,0.32" },
+          { type: "dot", x: 0.07, y: -0.45, r: 0.033 }
         ]
       },
       { id: "sin", glyph: "س", name: "Sin", order: 12, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "سَ", tr: "se / sa" }, { ar: "سِ", tr: "si / sı" }, { ar: "سُ", tr: "sö / su" }, { ar: "سْ", tr: "s" }],
         steps: ["Sağdan sola satır üzerinde iki küçük diş çizilir.", "İkinci dişten sonra satır çizgisinin altına inen geniş çanak tamamlanır."],
         strokes: [
-          { type: "curve", pts: [[0.69, 0.51], [0.68, 0.61], [0.62, 0.52], [0.61, 0.61], [0.55, 0.53], [0.54, 0.62], [0.52, 0.76], [0.40, 0.76], [0.33, 0.58]] }
+          { type: "path", d: "M 0.34,-0.16 C 0.34,-0.02 0.32,0.00 0.27,0.00 C 0.22,0.00 0.21,-0.15 0.21,-0.15 C 0.21,-0.02 0.19,0.00 0.14,0.00 C 0.09,0.00 0.08,-0.13 0.08,-0.13 L 0.06,0.16 C 0.04,0.28 -0.16,0.29 -0.25,0.15 C -0.30,0.06 -0.30,-0.03 -0.29,-0.08" }
         ]
       },
       { id: "şin", glyph: "ش", name: "Şın", order: 13, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "شَ", tr: "şe / şa" }, { ar: "شِ", tr: "şi / şı" }, { ar: "شُ", tr: "şö / şu" }, { ar: "شْ", tr: "ş" }],
         steps: ["Sin harfindeki iki diş ve satır altı çanak çizilir.", "Dişlerin üzerine üçgen şeklinde üç nokta yerleştirilir."],
         strokes: [
-          { type: "curve", pts: [[0.69, 0.53], [0.68, 0.61], [0.62, 0.53], [0.61, 0.61], [0.55, 0.61], [0.53, 0.76], [0.41, 0.77], [0.34, 0.60]] },
-          { type: "dot", pts: [[0.67, 0.43]] },
-          { type: "dot", pts: [[0.59, 0.43]] },
-          { type: "dot", pts: [[0.63, 0.35]] }
+          { type: "path", d: "M 0.34,-0.16 C 0.34,-0.02 0.32,0.00 0.27,0.00 C 0.22,0.00 0.21,-0.15 0.21,-0.15 C 0.21,-0.02 0.19,0.00 0.14,0.00 C 0.09,0.00 0.08,-0.13 0.08,-0.13 L 0.06,0.16 C 0.04,0.28 -0.16,0.29 -0.25,0.15 C -0.30,0.06 -0.30,-0.03 -0.29,-0.08" },
+          { type: "dot", x: 0.28, y: -0.31, r: 0.030 },
+          { type: "dot", x: 0.14, y: -0.31, r: 0.030 },
+          { type: "dot", x: 0.21, y: -0.45, r: 0.030 }
         ]
       },
       { id: "sad", glyph: "ص", name: "Sad", order: 14, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "صَ", tr: "sa (kalın)" }, { ar: "صِ", tr: "sı (kalın)" }, { ar: "صُ", tr: "su (kalın)" }, { ar: "صْ", tr: "s (kalın)" }],
         steps: ["Satır çizgisi üzerinde yatay kapalı bir göz oluşturulur.", "Göz tamamlandıktan sonra satır altına inen geniş çanak çizilir."],
         strokes: [
-          { type: "curve", pts: [[0.56, 0.58], [0.62, 0.47], [0.71, 0.49], [0.70, 0.59], [0.55, 0.60], [0.53, 0.76], [0.39, 0.77], [0.32, 0.59]] }
+          { type: "path", d: "M 0.10,-0.04 C 0.18,-0.23 0.35,-0.21 0.35,-0.06 C 0.35,0.01 0.24,0.01 0.08,0.01 L 0.06,0.17 C 0.04,0.29 -0.17,0.30 -0.27,0.15 C -0.32,0.06 -0.32,-0.03 -0.31,-0.08" }
         ]
       },
       { id: "dad", glyph: "ض", name: "Dad", order: 15, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "ضَ", tr: "da (kalın)" }, { ar: "ضِ", tr: "dı (kalın)" }, { ar: "ضُ", tr: "du (kalın)" }, { ar: "ضْ", tr: "d (kalın)" }],
         steps: ["Sad harfindeki yatay göz ve geniş alt çanak çizilir.", "Gözün hemen üzerine tek bir nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.56, 0.58], [0.62, 0.47], [0.71, 0.49], [0.70, 0.59], [0.55, 0.60], [0.53, 0.76], [0.39, 0.77], [0.32, 0.59]] },
-          { type: "dot", pts: [[0.64, 0.35]] }
+          { type: "path", d: "M 0.10,-0.04 C 0.18,-0.23 0.35,-0.21 0.35,-0.06 C 0.35,0.01 0.24,0.01 0.08,0.01 L 0.06,0.17 C 0.04,0.29 -0.17,0.30 -0.27,0.15 C -0.32,0.06 -0.32,-0.03 -0.31,-0.08" },
+          { type: "dot", x: 0.24, y: -0.45, r: 0.033 }
         ]
       },
       { id: "tı", glyph: "ط", name: "Tı", order: 16, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "طَ", tr: "ta (kalın)" }, { ar: "طِ", tr: "tı (kalın)" }, { ar: "طُ", tr: "tu (kalın)" }, { ar: "طْ", tr: "t (kalın)" }],
-        steps: ["Satır çizgisinin üzerinde yatay kapalı bir göz çizilir.", "Gözün sağ yanından satır altına/üstüne uzanan dikey çizgi çekilir."],
+        steps: ["Satır çizgisinin üzerinde yatay kapalı bir göz çizilir.", "Gözün sağ yanından yukarı uzanan dikey çizgi çekilir."],
         strokes: [
-          { type: "curve", pts: [[0.42, 0.62], [0.55, 0.51], [0.67, 0.52], [0.66, 0.62], [0.42, 0.62]] },
-          { type: "line", pts: [[0.62, 0.62], [0.62, 0.26]] }
+          { type: "path", d: "M -0.14,0.00 C -0.02,-0.17 0.28,-0.17 0.28,-0.03 C 0.28,0.01 0.04,0.01 -0.14,0.01" },
+          { type: "path", d: "M 0.21,0.00 L 0.21,-0.62" }
         ]
       },
       { id: "zı", glyph: "ظ", name: "Zı", order: 17, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "ظَ", tr: "za (kalın)" }, { ar: "ظِ", tr: "zı (kalın)" }, { ar: "ظُ", tr: "zu (kalın)" }, { ar: "ظْ", tr: "z (kalın)" }],
         steps: ["Tı harfindeki yatay göz ve dikey çizgi çizilir.", "Dikey çizginin sol üst yanına bir nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.42, 0.62], [0.55, 0.51], [0.67, 0.52], [0.66, 0.62], [0.42, 0.62]] },
-          { type: "line", pts: [[0.62, 0.62], [0.62, 0.28]] },
-          { type: "dot", pts: [[0.54, 0.34]] }
+          { type: "path", d: "M -0.14,0.00 C -0.02,-0.17 0.28,-0.17 0.28,-0.03 C 0.28,0.01 0.04,0.01 -0.14,0.01" },
+          { type: "path", d: "M 0.21,0.00 L 0.21,-0.62" },
+          { type: "dot", x: 0.08, y: -0.47, r: 0.033 }
         ]
       },
       { id: "ayn", glyph: "ع", name: "Ayn", order: 18, kalinlik: "Boğaz / İnce", kopuk: false, groups: ["ikiz", "bogaz"],
         hareke: [{ ar: "عَ", tr: "a / e" }, { ar: "عِ", tr: "ı / i" }, { ar: "عُ", tr: "u / ü" }, { ar: "عْ", tr: "ayn" }],
-        steps: ["Satır üzerinde sağa küçük bir kavis yapıp sola kıvrılır.", "Satır çizgisinin altına inen geniş ve yuvarlak çanak çizilir."],
+        steps: ["Satır üzerinde sağa kavis yapıp sola kıvrılır.", "Satır çizgisinin altına inen geniş ve yuvarlak çanak çizilir."],
         strokes: [
-          { type: "curve", pts: [[0.52, 0.38], [0.62, 0.40], [0.60, 0.48], [0.46, 0.52], [0.39, 0.62], [0.45, 0.77], [0.61, 0.77], [0.68, 0.65]] }
+          { type: "path", d: "M 0.04,-0.38 C 0.22,-0.36 0.21,-0.22 0.04,-0.16 C -0.14,-0.10 -0.22,0.04 -0.15,0.20 C -0.06,0.32 0.16,0.31 0.26,0.14 C 0.30,0.07 0.31,0.02 0.31,0.00" }
         ]
       },
       { id: "ğayn", glyph: "غ", name: "Ğayn", order: 19, kalinlik: "Kalın (Boğaz)", kopuk: false, groups: ["ikiz", "bogaz"],
         hareke: [{ ar: "غَ", tr: "ğa / ğö" }, { ar: "غِ", tr: "ğı / ği" }, { ar: "غُ", tr: "ğu / ğü" }, { ar: "غْ", tr: "ğ" }],
         steps: ["Ayn harfindeki üst kavis ve geniş alt çanak çizilir.", "Üst kısmın üzerine tek bir nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.52, 0.40], [0.62, 0.42], [0.60, 0.50], [0.46, 0.53], [0.39, 0.63], [0.45, 0.78], [0.61, 0.78], [0.68, 0.66]] },
-          { type: "dot", pts: [[0.56, 0.27]] }
+          { type: "path", d: "M 0.04,-0.38 C 0.22,-0.36 0.21,-0.22 0.04,-0.16 C -0.14,-0.10 -0.22,0.04 -0.15,0.20 C -0.06,0.32 0.16,0.31 0.26,0.14 C 0.30,0.07 0.31,0.02 0.31,0.00" },
+          { type: "dot", x: 0.11, y: -0.58, r: 0.034 }
         ]
       },
       { id: "fe", glyph: "ف", name: "Fe", order: 20, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "فَ", tr: "fe / fa" }, { ar: "فِ", tr: "fi / fı" }, { ar: "فُ", tr: "fö / fu" }, { ar: "فْ", tr: "f" }],
         steps: ["Satır üzerinde yuvarlak küçük bir göz çizilip satır çizgisine inilir.", "Satır boyunca sağdan sola uzanıp sonda hafif kıvrılır ve üstüne nokta konur."],
         strokes: [
-          { type: "curve", pts: [[0.64, 0.46], [0.69, 0.51], [0.64, 0.57], [0.59, 0.52], [0.64, 0.46], [0.65, 0.62], [0.31, 0.62], [0.28, 0.49]] },
-          { type: "dot", pts: [[0.64, 0.34]] }
+          { type: "path", d: "M 0.24,-0.26 C 0.33,-0.26 0.34,-0.12 0.24,-0.11 C 0.15,-0.11 0.16,-0.26 0.24,-0.26 L 0.26,0.00 L -0.32,0.00 C -0.36,0.00 -0.37,-0.12 -0.36,-0.20" },
+          { type: "dot", x: 0.24, y: -0.45, r: 0.033 }
         ]
       },
       { id: "kaf", glyph: "ق", name: "Kaf", order: 21, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
         hareke: [{ ar: "قَ", tr: "ka (kalın)" }, { ar: "قِ", tr: "kı (kalın)" }, { ar: "قُ", tr: "ku (kalın)" }, { ar: "قْ", tr: "k (kalın)" }],
         steps: ["Satır üzerinde yuvarlak göz ve satır altına inen derin çanak çizilir.", "Gözün üzerine yan yana iki nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.64, 0.46], [0.69, 0.51], [0.64, 0.57], [0.59, 0.52], [0.64, 0.46], [0.65, 0.64], [0.53, 0.77], [0.37, 0.76], [0.30, 0.59]] },
-          { type: "dot", pts: [[0.61, 0.34]] },
-          { type: "dot", pts: [[0.68, 0.34]] }
+          { type: "path", d: "M 0.24,-0.26 C 0.33,-0.26 0.34,-0.12 0.24,-0.11 C 0.15,-0.11 0.16,-0.26 0.24,-0.26 L 0.26,0.08 C 0.24,0.26 0.02,0.30 -0.21,0.23 C -0.32,0.16 -0.35,0.00 -0.33,-0.10" },
+          { type: "dot", x: 0.19, y: -0.45, r: 0.031 },
+          { type: "dot", x: 0.29, y: -0.45, r: 0.031 }
         ]
       },
       { id: "kef", glyph: "ك", name: "Kef", order: 22, kalinlik: "İnce", kopuk: false, groups: [],
         hareke: [{ ar: "كَ", tr: "ke / ka" }, { ar: "كِ", tr: "ki / kı" }, { ar: "كُ", tr: "kö / ku" }, { ar: "كْ", tr: "k" }],
         steps: ["Dikey gövde ve satır çizgisi boyunca yatay taban çizilir.", "İçine küçük eğik hemze/şedde işareti eklenir."],
         strokes: [
-          { type: "curve", pts: [[0.64, 0.28], [0.64, 0.62], [0.33, 0.62], [0.30, 0.49]] },
-          { type: "curve", pts: [[0.53, 0.46], [0.47, 0.40], [0.53, 0.34]] }
+          { type: "path", d: "M 0.24,-0.58 L 0.24,0.00 L -0.30,0.00 C -0.35,0.00 -0.36,-0.13 -0.35,-0.21" },
+          { type: "path", d: "M 0.06,-0.24 L -0.02,-0.32 L 0.06,-0.40" }
         ]
       },
       { id: "lam", glyph: "ل", name: "Lam", order: 23, kalinlik: "İnce", kopuk: false, groups: [],
         hareke: [{ ar: "لَ", tr: "le / la" }, { ar: "لِ", tr: "li / lı" }, { ar: "لُ", tr: "lö / lu" }, { ar: "لْ", tr: "l" }],
         steps: ["Üstten aşağı dikey çizgi satır çizgisini geçerek inilir.", "Satır altında sola kıvrımlı yuvarlak çanakla tamamlanır."],
         strokes: [
-          { type: "curve", pts: [[0.61, 0.24], [0.61, 0.66], [0.53, 0.77], [0.40, 0.75], [0.35, 0.62]] }
+          { type: "path", d: "M 0.19,-0.66 L 0.19,0.08 C 0.17,0.25 -0.06,0.28 -0.22,0.18 C -0.29,0.11 -0.31,0.00 -0.30,-0.08" }
         ]
       },
       { id: "mim", glyph: "م", name: "Mim", order: 24, kalinlik: "İnce", kopuk: false, groups: [],
         hareke: [{ ar: "مَ", tr: "me / ma" }, { ar: "مِ", tr: "mi / mı" }, { ar: "مُ", tr: "mö / mu" }, { ar: "مْ", tr: "m" }],
         steps: ["Satır çizgisinin üzerinde küçük kapalı bir halka çizilir.", "Halkadan satır altına inen dikey kuyruk çekilir."],
         strokes: [
-          { type: "curve", pts: [[0.53, 0.53], [0.59, 0.48], [0.62, 0.55], [0.56, 0.60], [0.51, 0.55], [0.51, 0.80]] }
+          { type: "path", d: "M 0.06,-0.12 C 0.15,-0.24 0.24,-0.13 0.17,-0.03 C 0.10,0.04 0.01,-0.05 0.06,-0.12 L 0.06,0.34" }
         ]
       },
       { id: "nun", glyph: "ن", name: "Nun", order: 25, kalinlik: "İnce", kopuk: false, groups: [],
         hareke: [{ ar: "نَ", tr: "ne / na" }, { ar: "نِ", tr: "ni / nı" }, { ar: "نُ", tr: "nö / nu" }, { ar: "نْ", tr: "n" }],
         steps: ["Satır çizgisinden aşağı inen geniş ve derin bir çanak çizilir.", "Çanağın ortasının üstüne tek bir nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.66, 0.51], [0.63, 0.72], [0.50, 0.79], [0.37, 0.72], [0.34, 0.51]] },
-          { type: "dot", pts: [[0.50, 0.45]] }
+          { type: "path", d: "M 0.28,-0.15 C 0.27,0.16 0.13,0.30 0.00,0.30 C -0.13,0.30 -0.27,0.16 -0.28,-0.15" },
+          { type: "dot", x: 0.00, y: -0.26, r: 0.034 }
         ]
       },
       { id: "vav", glyph: "و", name: "Vav", order: 26, kalinlik: "İnce", kopuk: true, groups: ["kopuk"],
         hareke: [{ ar: "وَ", tr: "ve / va" }, { ar: "وِ", tr: "vi / vı" }, { ar: "وُ", tr: "vö / vu" }, { ar: "و", tr: "uzatma" }],
         steps: ["Satır üzerinde küçük yuvarlak baş çizilir.", "Altından satır altına inen sola kıvrımlı kuyruk eklenir."],
         strokes: [
-          { type: "curve", pts: [[0.53, 0.48], [0.59, 0.53], [0.54, 0.60], [0.48, 0.55], [0.53, 0.48], [0.53, 0.65], [0.45, 0.76], [0.38, 0.80]] }
+          { type: "path", d: "M 0.06,-0.22 C 0.16,-0.23 0.17,-0.08 0.07,-0.07 C -0.02,-0.07 -0.02,-0.22 0.06,-0.22 C 0.08,0.06 -0.04,0.24 -0.18,0.33" }
         ]
       },
       { id: "he", glyph: "ه", name: "He", order: 27, kalinlik: "Boğaz / İnce", kopuk: false, groups: ["bogaz"],
         hareke: [{ ar: "هَ", tr: "he / ha" }, { ar: "هِ", tr: "hi / hı" }, { ar: "هُ", tr: "hö / hu" }, { ar: "هْ", tr: "h" }],
         steps: ["Satır üzerinde yuvarlak dış halka çizilir.", "İçinde küçük bir iç göz tamamlanır."],
         strokes: [
-          { type: "curve", pts: [[0.53, 0.50], [0.64, 0.51], [0.62, 0.64], [0.46, 0.64], [0.45, 0.51], [0.56, 0.53], [0.55, 0.59], [0.49, 0.57]] }
+          { type: "path", d: "M 0.06,-0.18 C 0.23,-0.18 0.24,0.03 0.07,0.04 C -0.09,0.04 -0.10,-0.17 0.06,-0.18 C 0.14,-0.13 0.13,-0.03 0.05,-0.04 C -0.01,-0.05 -0.01,-0.13 0.06,-0.18" }
         ]
       },
       { id: "ye", glyph: "ي", name: "Ye", order: 28, kalinlik: "İnce", kopuk: false, groups: [],
         hareke: [{ ar: "يَ", tr: "ye / ya" }, { ar: "يِ", tr: "yi / yı" }, { ar: "يُ", tr: "yö / yu" }, { ar: "ي", tr: "uzatma" }],
         steps: ["Satır üzerinde sola küçük kavis yapıp satır altına geniş kıvrımlı çanak çizilir.", "Çanağın alt kısmının hemen altına yan yana iki nokta konulur."],
         strokes: [
-          { type: "curve", pts: [[0.63, 0.51], [0.53, 0.51], [0.52, 0.59], [0.64, 0.62], [0.61, 0.77], [0.43, 0.79], [0.32, 0.67]] },
-          { type: "dot", pts: [[0.53, 0.85]] },
-          { type: "dot", pts: [[0.45, 0.85]] }
+          { type: "path", d: "M 0.22,-0.18 L 0.05,-0.18 C 0.01,-0.12 0.05,-0.04 0.16,-0.01 C 0.28,0.03 0.26,0.25 0.07,0.31 C -0.14,0.34 -0.29,0.22 -0.32,0.06" },
+          { type: "dot", x: 0.07, y: 0.43, r: 0.032 },
+          { type: "dot", x: -0.05, y: 0.43, r: 0.032 }
         ]
       }
     ];
 
     const PEN_STYLES = {
-      kamis: { label: "Kamış / Kaligrafi", color: "#1649D8", width: 8, cap: "butt", join: "miter", shadow: "rgba(22,73,216,0.16)", blur: 2 },
-      dolma: { label: "Dolma Kalem", color: "#0F172A", width: 6.5, cap: "round", join: "round", shadow: "rgba(15,23,42,0.12)", blur: 1 },
-      firca: { label: "Fırça / Yumuşak", color: "#0E7490", width: 9.5, cap: "round", join: "round", shadow: "rgba(14,116,144,0.22)", blur: 5 },
-      ince:  { label: "İnce Tükenmez", color: "#334155", width: 3.5, cap: "round", join: "round", shadow: "none", blur: 0 }
+      kamis: { label: "Kamış / Kaligrafi", color: "#1649D8", width: 7.5, cap: "butt", join: "miter", shadow: "rgba(22,73,216,0.14)", blur: 1.5 },
+      dolma: { label: "Dolma Kalem", color: "#0F172A", width: 6.0, cap: "round", join: "round", shadow: "rgba(15,23,42,0.12)", blur: 1 },
+      firca: { label: "Fırça / Yumuşak", color: "#0E7490", width: 9.0, cap: "round", join: "round", shadow: "rgba(14,116,144,0.22)", blur: 5 },
+      ince:  { label: "İnce Tükenmez", color: "#334155", width: 3.2, cap: "round", join: "round", shadow: "none", blur: 0 }
     };
 
     let currentLetterIndex = 0;
@@ -847,35 +863,75 @@
       }
     }
 
-    function drawSmoothPolyline(ctx, pts, w, h, ratio = 1) {
-      if (!pts || pts.length < 2) return;
-      const totalSegs = pts.length - 1;
-      const exactPos = totalSegs * ratio;
-      const fullSegs = Math.floor(exactPos);
-      const frac = exactPos - fullSegs;
+    function parseAndSamplePath(d, cx, cy, s) {
+      const tokens = d.trim().split(/\s+/);
+      const segments = [];
+      let i = 0;
+      let curX = 0, curY = 0;
+      while (i < tokens.length) {
+        const cmd = tokens[i++];
+        if (cmd === 'M') {
+          curX = cx + parseFloat(tokens[i++]) * s;
+          curY = cy + parseFloat(tokens[i++]) * s;
+        } else if (cmd === 'L') {
+          const x2 = cx + parseFloat(tokens[i++]) * s;
+          const y2 = cy + parseFloat(tokens[i++]) * s;
+          segments.push({ kind: 'L', x0: curX, y0: curY, x2, y2 });
+          curX = x2; curY = y2;
+        } else if (cmd === 'C') {
+          const x1 = cx + parseFloat(tokens[i++]) * s;
+          const y1 = cy + parseFloat(tokens[i++]) * s;
+          const x2 = cx + parseFloat(tokens[i++]) * s;
+          const y2 = cy + parseFloat(tokens[i++]) * s;
+          const x3 = cx + parseFloat(tokens[i++]) * s;
+          const y3 = cy + parseFloat(tokens[i++]) * s;
+          segments.push({ kind: 'C', x0: curX, y0: curY, x1, y1, x2, y2, x3, y3 });
+          curX = x3; curY = y3;
+        }
+      }
+      return segments;
+    }
 
-      const mapped = [];
-      for (let i = 0; i <= Math.min(totalSegs, fullSegs); i++) {
-        mapped.push({ x: pts[i][0] * w, y: pts[i][1] * h });
-      }
-      if (fullSegs < totalSegs) {
-        const p1 = pts[fullSegs], p2 = pts[fullSegs + 1];
-        mapped.push({
-          x: (p1[0] + (p2[0] - p1[0]) * frac) * w,
-          y: (p1[1] + (p2[1] - p1[1]) * frac) * h
-        });
-      }
-      if (mapped.length < 2) return;
+    function drawPathProgress(ctx, d, cx, cy, s, ratio = 1) {
+      const segs = parseAndSamplePath(d, cx, cy, s);
+      if (!segs.length) return;
+      const total = segs.length;
+      const exact = total * ratio;
+      const fullCount = Math.floor(exact);
+      const frac = exact - fullCount;
 
       ctx.beginPath();
-      ctx.moveTo(mapped[0].x, mapped[0].y);
-      for (let i = 1; i < mapped.length - 1; i++) {
-        const xc = (mapped[i].x + mapped[i + 1].x) / 2;
-        const yc = (mapped[i].y + mapped[i + 1].y) / 2;
-        ctx.quadraticCurveTo(mapped[i].x, mapped[i].y, xc, yc);
+      const first = segs[0];
+      ctx.moveTo(first.x0, first.y0);
+
+      for (let k = 0; k < Math.min(total, fullCount); k++) {
+        const seg = segs[k];
+        if (seg.kind === 'L') {
+          ctx.lineTo(seg.x2, seg.y2);
+        } else {
+          ctx.bezierCurveTo(seg.x1, seg.y1, seg.x2, seg.y2, seg.x3, seg.y3);
+        }
       }
-      const last = mapped[mapped.length - 1];
-      ctx.lineTo(last.x, last.y);
+
+      if (fullCount < total && frac > 0) {
+        const seg = segs[fullCount];
+        if (seg.kind === 'L') {
+          ctx.lineTo(
+            seg.x0 + (seg.x2 - seg.x0) * frac,
+            seg.y0 + (seg.y2 - seg.y0) * frac
+          );
+        } else {
+          const t = frac;
+          const lerp = (a, b) => a + (b - a) * t;
+          const q0x = lerp(seg.x0, seg.x1), q0y = lerp(seg.y0, seg.y1);
+          const q1x = lerp(seg.x1, seg.x2), q1y = lerp(seg.y1, seg.y2);
+          const q2x = lerp(seg.x2, seg.x3), q2y = lerp(seg.y2, seg.y3);
+          const r0x = lerp(q0x, q1x), r0y = lerp(q0y, q1y);
+          const r1x = lerp(q1x, q2x), r1y = lerp(q1y, q2y);
+          const px  = lerp(r0x, r1x), py  = lerp(r0y, r1y);
+          ctx.bezierCurveTo(q0x, q0y, r0x, r0y, px, py);
+        }
+      }
       ctx.stroke();
     }
 
@@ -889,38 +945,35 @@
       const letter = MUSTAKIL_HARFLER[currentLetterIndex];
       const showGuide = document.getElementById('guideToggle')?.checked ?? true;
       const showRefLine = document.getElementById('refLineToggle')?.checked ?? true;
+      const { cx, cy, s } = letterAnchor(w, h);
 
       ctx.clearRect(0, 0, w, h);
 
-      // 1. Çok hafif referans çizgisi (harfin satırla ilişkisini gösterir)
       if (showRefLine) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 6]);
         ctx.beginPath();
-        ctx.moveTo(28, h * 0.62);
-        ctx.lineTo(w - 28, h * 0.62);
+        ctx.moveTo(28, cy);
+        ctx.lineTo(w - 28, cy);
         ctx.stroke();
         ctx.restore();
       }
 
-      // 2. Silik kılavuz harf (satır çizgisini y = 0.62'de kesecek şekilde hizalı)
       if (showGuide) {
         ctx.save();
-        const fontSize = Math.min(w, h) * 0.56;
-        ctx.font = `700 ${fontSize}px 'Noto Naskh Arabic', 'Amiri', serif`;
+        ctx.font = `700 ${s}px 'Noto Naskh Arabic', 'Amiri', serif`;
         ctx.fillStyle = 'rgba(22, 73, 216, 0.11)';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillText(letter.glyph, w / 2, h * 0.62);
+        ctx.fillText(letter.glyph, cx, cy);
         ctx.restore();
       }
 
-      // 3. Animasyonlu harf çizimi (seçili kalem stiliyle tam harfin üzerinden akar)
       if (animState && letter.strokes && letter.strokes.length) {
         ctx.save();
-        applyPenToCtx(ctx, Math.min(w, h) / 360);
+        applyPenToCtx(ctx, s / 210);
         const total = letter.strokes.length;
         const p = animState.progress * total;
         const activeIdx = Math.min(total - 1, Math.floor(p));
@@ -928,22 +981,20 @@
 
         for (let i = 0; i <= activeIdx; i++) {
           const st = letter.strokes[i];
-          const ratio = i < activeIdx ? 1 : Math.max(0.04, Math.min(1, localT));
+          const ratio = i < activeIdx ? 1 : Math.max(0.03, Math.min(1, localT));
           if (st.type === 'dot') {
             if (i < activeIdx || localT > 0.25) {
-              const dotR = Math.max(4.5, (PEN_STYLES[currentPenStyle]?.width || 6) * 0.55);
               ctx.beginPath();
-              ctx.arc(st.pts[0][0] * w, st.pts[0][1] * h, dotR, 0, Math.PI * 2);
+              ctx.arc(cx + st.x * s, cy + st.y * s, Math.max(3.5, st.r * s), 0, Math.PI * 2);
               ctx.fill();
             }
           } else {
-            drawSmoothPolyline(ctx, st.pts, w, h, ratio);
+            drawPathProgress(ctx, st.d, cx, cy, s, ratio);
           }
         }
         ctx.restore();
       }
 
-      // 4. Kullanıcının serbest el çizimleri (seçili kalem stiliyle)
       ctx.save();
       applyPenToCtx(ctx, 1, '#0F172A');
       userStrokes.forEach(stroke => {
@@ -970,7 +1021,7 @@
 
     function playLetterAnimation() {
       if (animFrameId) cancelAnimationFrame(animFrameId);
-      const duration = 1550, startTime = performance.now();
+      const duration = 1600, startTime = performance.now();
       function tick(now) {
         const progress = Math.min(1, (now - startTime) / duration);
         redrawStudioCanvas({ progress });
