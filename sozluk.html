@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --blue: #1649D8;
@@ -51,7 +51,7 @@
     }
 
     .arabic-font {
-      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
+      font-family: 'Noto Sans Arabic', 'Readex Pro', sans-serif;
       direction: rtl;
     }
 
@@ -208,7 +208,7 @@
       border: 2px solid var(--border);
       border-radius: 14px;
       font-size: 1.08rem;
-      font-family: 'Plus Jakarta Sans', 'Readex Pro', 'Noto Sans Arabic', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', 'Readex Pro', sans-serif;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -328,7 +328,7 @@
       border: 1px solid #CBD5E1;
       background: var(--gold-soft);
       color: #92400E;
-      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
+      font-family: 'Noto Sans Arabic', 'Readex Pro', sans-serif;
       font-size: 1.25rem;
       font-weight: 700;
       cursor: pointer;
@@ -355,9 +355,9 @@
       border-radius: 10px;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
-      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 700;
+      font-family: 'Noto Sans Arabic', 'Readex Pro', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 500;
       color: var(--text);
       cursor: pointer;
       box-shadow: 0 2px 0 #CBD5E1;
@@ -500,10 +500,11 @@
     }
 
     .word-ar {
-      font-size: 2.2rem;
-      font-weight: 700;
+      font-size: 2.25rem;
+      font-weight: 500;
       color: var(--blue);
-      line-height: 1.55;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
     }
 
     .speak-btn {
@@ -692,7 +693,7 @@
     </div>
   </footer>
 
-  <script src="sozluk.js"></script>
+  <script src="sozluk.js?v=20261212"></script>
   <script>
     const alphaLetters = [
       'ا','أ','إ','آ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي','ى','ة','ء','ئ','ؤ'
@@ -801,15 +802,25 @@
           currentAudio.pause();
           currentAudio = null;
         }
-        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=' + encodeURIComponent(cleanText);
-        const audio = new Audio(url);
+        // Use hidden iframe or audio with no-referrer to prevent Google TTS 403 Referer block on GitHub Pages
+        const url = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q=' + encodeURIComponent(cleanText);
+        const audio = new Audio();
+        audio.referrerPolicy = 'no-referrer';
+        audio.src = url;
         currentAudio = audio;
         if (btnEl) btnEl.classList.add('speaking');
         audio.onended = () => {
           if (btnEl) btnEl.classList.remove('speaking');
         };
         audio.onerror = () => {
-          if (btnEl) btnEl.classList.remove('speaking');
+          // Secondary fallback: tw-ob endpoint
+          const audio2 = new Audio();
+          audio2.referrerPolicy = 'no-referrer';
+          audio2.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=' + encodeURIComponent(cleanText);
+          currentAudio = audio2;
+          audio2.onended = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+          audio2.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+          audio2.play().catch(() => { if (btnEl) btnEl.classList.remove('speaking'); });
         };
         audio.play().catch(() => {
           if (btnEl) btnEl.classList.remove('speaking');
