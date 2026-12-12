@@ -637,6 +637,191 @@
       .nav-links { display: none; }
       .grade-grid { grid-template-columns: 1fr; }
     }
+
+    .nav-dict-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--coral) 0%, #E04823 100%);
+      color: #FFFFFF !important;
+      font-weight: 800 !important;
+      font-size: 0.88rem !important;
+      box-shadow: 0 6px 16px rgba(242, 92, 56, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nav-dict-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(242, 92, 56, 0.36);
+      color: #FFFFFF !important;
+    }
+
+    .mobile-dict-btn {
+      display: none;
+    }
+
+    @media (max-width: 540px) {
+      .mobile-dict-btn {
+        display: inline-flex;
+        padding: 7px 12px;
+        font-size: 0.82rem;
+      }
+    }
+
+    /* HERO HIZLI SÖZLÜK ARAMA KUTUSU */
+    .hero-dict-search {
+      margin-top: 22px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 8px 8px 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 560px;
+      box-shadow: 0 10px 26px rgba(22, 73, 216, 0.08);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-dict-search:focus-within {
+      border-color: var(--coral);
+      box-shadow: 0 12px 28px rgba(242, 92, 56, 0.14);
+    }
+
+    .hero-dict-search input {
+      border: none;
+      outline: none;
+      flex: 1;
+      min-width: 140px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .hero-dict-search button {
+      background: var(--coral);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .hero-dict-search button:hover {
+      background: #D94724;
+    }
+
+    /* DİJİTAL SÖZLÜK ÖNE ÇIKAN VİTRİN BANNERI */
+    .dict-spotlight {
+      margin: -28px auto 12px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .dict-banner {
+      background: linear-gradient(125deg, #1649D8 0%, #1E3A8A 58%, #0F172A 100%);
+      border-radius: 22px;
+      padding: 26px 30px;
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 18px 40px rgba(22, 73, 216, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dict-banner::after {
+      content: "قَامُوس";
+      font-family: 'Amiri', serif;
+      position: absolute;
+      right: 26%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 6.5rem;
+      color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .dict-banner-left {
+      max-width: 640px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .dict-banner h2 {
+      font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .dict-banner p {
+      color: #CBD5E1;
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    .dict-banner-cta {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 14px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(242, 92, 56, 0.38);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .dict-banner-cta:hover {
+      background: #E04823;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .hero-dict-search {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .dict-banner {
+        text-align: center;
+        justify-content: center;
+      }
+      .dict-banner::after {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -656,8 +841,9 @@
         <li><a href="#siniflar">Sınıflar</a></li>
         <li><a href="#etkinlikler">Etkileşimli Oyunlar</a></li>
         <li><a href="#ogrenci-araclari">İsim Yazım & Ayraç</a></li>
-        <li><a href="sozluk.html" style="color: var(--blue);">📖 Dijital Sözlük</a></li>
+        <li><a href="sozluk.html" class="nav-dict-btn">📖 Sesli Sözlük</a></li>
       </ul>
+      <a href="sozluk.html" class="nav-dict-btn mobile-dict-btn">📖 Sözlük</a>
     </div>
   </header>
 
@@ -671,10 +857,16 @@
             Ortaokul Arapça dersleri için hazırlanan etkileşimli kelime oyunları, şube öğrenci seçme çarkları, çalışma kağıtları ve öğrenci araçları tek çatı altında.
           </p>
           <div class="hero-actions">
+            <a href="sozluk.html" class="btn" style="background: var(--coral); color: #FFFFFF; box-shadow: 0 8px 20px rgba(242, 92, 56, 0.28);">📖 Sesli Arapça Sözlük</a>
             <a href="#siniflar" class="btn btn-primary">Sınıfını Seç ve Başla</a>
-            <a href="sozluk.html" class="btn btn-outline" style="border-color: var(--blue); color: var(--blue);">📖 Dijital Arapça Sözlük</a>
             <a href="#ogrenci-araclari" class="btn btn-outline">İsim Yazım Köşesi</a>
           </div>
+
+          <form class="hero-dict-search" onsubmit="goToDictionarySearch(event)">
+            <span style="font-size: 1.2rem;">🔍</span>
+            <input type="text" id="heroDictQuery" placeholder="Sözlükte hızlı ara (Örn: okul, kitap, kalem)..." autocomplete="off" />
+            <button type="submit">Sözlükte Ara →</button>
+          </form>
         </div>
         <div class="hero-card">
           <img src="logo.png" alt="AUK Monogram" onerror="this.style.display='none'" />
@@ -683,6 +875,20 @@
         </div>
       </div>
     </section>
+
+    <!-- ÖNE ÇIKAN DİJİTAL SÖZLÜK VİTRİNİ -->
+    <div class="container dict-spotlight">
+      <div class="dict-banner">
+        <div class="dict-banner-left">
+          <div class="dict-pill">🔊 SESLİ TELAFUZ • OKUNUŞ • ARAPÇA KLAVYE</div>
+          <h2>5–8. Sınıf Sesli Arapça–Türkçe Müfredat Sözlüğü</h2>
+          <p>Ders kitaplarındaki kelimelerin harekeli yazılışını, Türkçe okunuşunu ve net sesli telaffuzunu anında dinleyin; akıllı tahta moduyla sınıfta kullanın.</p>
+        </div>
+        <a href="sozluk.html" class="dict-banner-cta">
+          📖 Sözlüğü Şimdi Aç →
+        </a>
+      </div>
+    </div>
 
     <section id="siniflar">
       <div class="container">
@@ -824,6 +1030,12 @@
   <script src="etkinlikler.js"></script>
 
   <script>
+    function goToDictionarySearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('heroDictQuery').value.trim();
+      window.location.href = q ? `sozluk.html?q=${encodeURIComponent(q)}` : 'sozluk.html';
+    }
+
     let currentGrade = '5';
     let currentType = 'all';
 
