@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --blue: #1649D8;
@@ -51,7 +51,7 @@
     }
 
     .arabic-font {
-      font-family: 'Amiri', serif;
+      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
       direction: rtl;
     }
 
@@ -208,7 +208,7 @@
       border: 2px solid var(--border);
       border-radius: 14px;
       font-size: 1.08rem;
-      font-family: 'Plus Jakarta Sans', 'Amiri', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Readex Pro', 'Noto Sans Arabic', sans-serif;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -328,7 +328,7 @@
       border: 1px solid #CBD5E1;
       background: var(--gold-soft);
       color: #92400E;
-      font-family: 'Amiri', serif;
+      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
       font-size: 1.25rem;
       font-weight: 700;
       cursor: pointer;
@@ -355,7 +355,7 @@
       border-radius: 10px;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
-      font-family: 'Amiri', serif;
+      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--text);
@@ -503,7 +503,7 @@
       font-size: 2.2rem;
       font-weight: 700;
       color: var(--blue);
-      line-height: 1.3;
+      line-height: 1.55;
     }
 
     .speak-btn {
@@ -525,10 +525,33 @@
       border-color: var(--blue);
     }
 
+    .word-okunus {
+      display: inline-block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--coral);
+      background: var(--coral-soft);
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    body.board-mode .word-okunus {
+      font-size: 1.18rem;
+    }
+
     .word-tr {
       font-size: 1.1rem;
       font-weight: 700;
       color: var(--text);
+    }
+
+    .speak-btn.speaking {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: var(--coral);
+      transform: scale(1.06);
     }
 
     .word-unit {
@@ -765,13 +788,69 @@
       document.getElementById('boardModeBtn').classList.toggle('active-board', active);
     }
 
-    function speakArabic(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ar-SA';
-      utter.rate = 0.85;
-      window.speechSynthesis.speak(utter);
+    let currentAudio = null;
+
+    function cleanForSpeech(text) {
+      // "قَصِيرٌ / قَصِيرَةٌ" gibi çift kelimelerde ilk formu al veya slash yerine virgül koy
+      return text.replace(/\s*\/\s*/g, ' ، ').trim();
+    }
+
+    function playGoogleTtsFallback(cleanText, btnEl) {
+      try {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio = null;
+        }
+        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=' + encodeURIComponent(cleanText);
+        const audio = new Audio(url);
+        currentAudio = audio;
+        if (btnEl) btnEl.classList.add('speaking');
+        audio.onended = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+        };
+        audio.onerror = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+        };
+        audio.play().catch(() => {
+          if (btnEl) btnEl.classList.remove('speaking');
+        });
+      } catch (e) {
+        if (btnEl) btnEl.classList.remove('speaking');
+      }
+    }
+
+    function speakArabic(text, btnEl) {
+      document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+      const cleanText = cleanForSpeech(text);
+
+      // Pardus / Linux akıllı tahtalarda yerel Arapça TTS paketi (espeak/speech-dispatcher) yoksa
+      // browser speechSynthesis sessiz kalabilir; bu yüzden Arapça ses yüklü mü kontrol et, yoksa doğrudan çevrimiçi Arapça sese geç!
+      if ('speechSynthesis' in window) {
+        const voices = window.speechSynthesis.getVoices();
+        const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+        if (arVoice) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.voice = arVoice;
+          utter.lang = arVoice.lang || 'ar-SA';
+          utter.rate = 0.85;
+          if (btnEl) btnEl.classList.add('speaking');
+          utter.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+          utter.onerror = () => {
+            if (btnEl) btnEl.classList.remove('speaking');
+            playGoogleTtsFallback(cleanText, btnEl);
+          };
+          window.speechSynthesis.speak(utter);
+          return;
+        }
+      }
+
+      // Yerel Arapça ses paketi bulunmayan cihazlar (Pardus akıllı tahta, çoğu Windows/Linux tarayıcı) için net Arapça telaffuz:
+      playGoogleTtsFallback(cleanText, btnEl);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
     }
 
     function handleSearch() {
@@ -791,8 +870,9 @@
         if (!qTr) return true;
 
         const trMatch = normalizeTurkish(item.tr).includes(qTr);
+        const okunusMatch = item.okunus ? normalizeTurkish(item.okunus).includes(qTr) : false;
         const arMatch = normalizeArabic(item.ar).includes(qAr) || item.ar.includes(rawQuery.trim());
-        return trMatch || arMatch;
+        return trMatch || okunusMatch || arMatch;
       });
 
       const info = document.getElementById('resultInfo');
@@ -820,8 +900,9 @@
             </div>
             <div class="word-main">
               <div class="word-ar arabic-font">${item.ar}</div>
-              <button type="button" class="speak-btn" onclick="speakArabic('${item.ar.replace(/'/g, "\'")}')" title="Telaffuzu Dinle">🔊</button>
+              <button type="button" class="speak-btn" onclick="speakArabic('${item.ar.replace(/'/g, "\'")}', this)" title="Telaffuzu Dinle">🔊</button>
             </div>
+            ${item.okunus ? `<div class="word-okunus">🗣️ ${item.okunus}</div>` : ''}
             <div class="word-tr">${item.tr}</div>
           </div>
           <div class="word-unit">${item.unite}</div>
