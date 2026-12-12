@@ -790,24 +790,36 @@
     }
 
     let currentAudio = null;
+    let activeSpeakId = 0;
 
-    function cleanForSpeech(text) {
-      // "قَصِيرٌ / قَصِيرَةٌ" gibi çift kelimelerde slash yerine duraklama koy
-      return text.replace(/\s*\/\s*/g, ' ، ').trim();
-    }
-
-    function playOnlineArabicAudio(cleanText, btnEl) {
+    function stopAllAudio() {
+      activeSpeakId++;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       if (currentAudio) {
+        currentAudio.onended = null;
+        currentAudio.onerror = null;
         currentAudio.pause();
+        currentAudio.src = '';
         currentAudio = null;
       }
+      document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+    }
 
-      // 1. Çevrimiçi Arapça Ses Motoru (Amazon Polly - Zeina Arapça Kadın Sesi, CORS destekli)
-      const pollyUrl = 'https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=' + encodeURIComponent(cleanText);
-      // 2. Yedek Çevrimiçi Arapça Ses Motoru (Youdao / Sözlük TTS)
-      const backupUrl = 'https://dict.youdao.com/dictvoice?le=ar&audio=' + encodeURIComponent(cleanText);
+    function cleanForSpeech(text) {
+      // "مَرْحَبًا بِكَ / كِ" veya "قَصِيرٌ / قَصِيرَةٌ" gibi çift formlarda okunabilir ana formu al
+      let cleaned = text.split('/')[0].trim();
+      cleaned = cleaned.replace(/؟/g, '').trim();
+      return cleaned;
+    }
 
-      const audio = new Audio(pollyUrl);
+    function playOnlineArabicAudio(cleanText, btnEl, speakId) {
+      if (speakId !== activeSpeakId) return;
+
+      // Youdao Sözlük Arapça TTS (tüm kelimelerde stabil, rate-limit yok, tek ses)
+      const url = 'https://dict.youdao.com/dictvoice?le=ar&audio=' + encodeURIComponent(cleanText);
+      const audio = new Audio(url);
       currentAudio = audio;
       if (btnEl) btnEl.classList.add('speaking');
 
@@ -816,7 +828,10 @@
       };
 
       audio.onerror = () => {
-        const audio2 = new Audio(backupUrl);
+        if (speakId !== activeSpeakId) return;
+        // Harekeli metin hata verirse harekesiz saf Arapça metinle tek sefer dene
+        const plainAr = cleanText.replace(/[ً-ٰٟ]/g, '');
+        const audio2 = new Audio('https://dict.youdao.com/dictvoice?le=ar&audio=' + encodeURIComponent(plainAr));
         currentAudio = audio2;
         audio2.onended = () => { if (btnEl) btnEl.classList.remove('speaking'); };
         audio2.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
@@ -824,48 +839,42 @@
       };
 
       audio.play().catch(() => {
-        audio.onerror();
+        if (btnEl) btnEl.classList.remove('speaking');
       });
     }
 
     function speakArabic(text, btnEl) {
-      document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+      // Önce çalan her türlü sesi kesin olarak durdur (çift ses oluşmasını %100 engeller)
+      stopAllAudio();
+      const mySpeakId = activeSpeakId;
       const cleanText = cleanForSpeech(text);
 
-      // Önce tarayıcıda gerçek bir Arapça ses (Google العربية / Microsoft Hoda vb.) varsa onu kullan
+      // Tarayıcıda Arapça ses paketi varsa (Windows Chrome/Edge vb.) SADECE onu kullan
       if ('speechSynthesis' in window) {
         const voices = window.speechSynthesis.getVoices();
         const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
         if (arVoice) {
-          window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(cleanText);
           utter.voice = arVoice;
           utter.lang = arVoice.lang || 'ar-SA';
           utter.rate = 0.85;
           if (btnEl) btnEl.classList.add('speaking');
 
-          let started = false;
-          utter.onstart = () => { started = true; };
-          utter.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+          utter.onend = () => {
+            if (btnEl) btnEl.classList.remove('speaking');
+          };
           utter.onerror = () => {
             if (btnEl) btnEl.classList.remove('speaking');
-            playOnlineArabicAudio(cleanText, btnEl);
+            playOnlineArabicAudio(cleanText, btnEl, mySpeakId);
           };
 
           window.speechSynthesis.speak(utter);
-
-          // Eğer tarayıcı 450ms içinde konuşmayı başlatmazsa (Pardus / sessiz TTS hatası), otomatik çevrimiçi sese geç
-          setTimeout(() => {
-            if (!started && !window.speechSynthesis.speaking) {
-              playOnlineArabicAudio(cleanText, btnEl);
-            }
-          }, 450);
           return;
         }
       }
 
-      // Cihazda yerel Arapça ses paketi yoksa doğrudan çevrimiçi yüksek kaliteli Arapça sesi çal
-      playOnlineArabicAudio(cleanText, btnEl);
+      // Yerel Arapça ses paketi olmayan cihazlarda (Pardus akıllı tahta vb.) doğrudan çevrimiçi sözlük sesini çal
+      playOnlineArabicAudio(cleanText, btnEl, mySpeakId);
     }
 
     if ('speechSynthesis' in window) {
