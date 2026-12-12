@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>Dijital Arapça–Türkçe Sözlük | Ali Ulvi Kahraman</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -693,7 +694,7 @@
     </div>
   </footer>
 
-  <script src="sozluk.js?v=20261212_local"></script>
+  <script src="sozluk.js?v=20261212_v7"></script>
   <script>
     const alphaLetters = [
       'ا','أ','إ','آ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي','ى','ة','ء','ئ','ؤ'
@@ -790,8 +791,10 @@
     }
 
     let currentAudio = null;
+    let playSessionId = 0;
 
     function stopAllAudio() {
+      playSessionId++;
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
@@ -805,46 +808,56 @@
       document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
     }
 
-    function speakBrowserFallback(text, btnEl) {
+    function speakBrowserFallback(cleanText, btnEl, sessionId) {
+      if (sessionId !== playSessionId) return;
       if (!('speechSynthesis' in window)) return;
-      const cleanText = text.split('/')[0].replace(/؟/g, '').trim();
+
       const voices = window.speechSynthesis.getVoices();
       const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
       const utter = new SpeechSynthesisUtterance(cleanText);
       if (arVoice) utter.voice = arVoice;
       utter.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-SA';
       utter.rate = 0.85;
+
       if (btnEl) btnEl.classList.add('speaking');
       utter.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
       utter.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
       window.speechSynthesis.speak(utter);
     }
 
-    function speakLocalOrFallback(sesPath, text, btnEl) {
+    function speakArabic(text, btnEl) {
       stopAllAudio();
+      const sessionId = playSessionId;
+      const cleanText = text.split('/')[0].replace(/؟/g, '').trim();
+      if (!cleanText) return;
 
-      if (sesPath) {
-        const audio = new Audio(sesPath);
-        currentAudio = audio;
-        if (btnEl) btnEl.classList.add('speaking');
+      let fallbackUsed = false;
+      const triggerFallbackOnce = () => {
+        if (fallbackUsed || sessionId !== playSessionId) return;
+        fallbackUsed = true;
+        if (btnEl) btnEl.classList.remove('speaking');
+        speakBrowserFallback(cleanText, btnEl, sessionId);
+      };
 
-        audio.onended = () => {
-          if (btnEl) btnEl.classList.remove('speaking');
-        };
+      const url = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q=' + encodeURIComponent(cleanText);
+      const audio = new Audio();
+      audio.referrerPolicy = 'no-referrer';
+      audio.src = url;
+      currentAudio = audio;
 
-        audio.onerror = () => {
-          if (btnEl) btnEl.classList.remove('speaking');
-          speakBrowserFallback(text, btnEl);
-        };
+      if (btnEl) btnEl.classList.add('speaking');
 
-        audio.play().catch(() => {
-          if (btnEl) btnEl.classList.remove('speaking');
-          speakBrowserFallback(text, btnEl);
-        });
-        return;
-      }
+      audio.onended = () => {
+        if (btnEl) btnEl.classList.remove('speaking');
+      };
 
-      speakBrowserFallback(text, btnEl);
+      audio.onerror = () => {
+        triggerFallbackOnce();
+      };
+
+      audio.play().catch(() => {
+        triggerFallbackOnce();
+      });
     }
 
     function handleSearch() {
@@ -894,7 +907,7 @@
             </div>
             <div class="word-main">
               <div class="word-ar arabic-font">${item.ar}</div>
-              <button type="button" class="speak-btn" onclick="speakLocalOrFallback('${item.ses || ''}', '${item.ar.replace(/'/g, "\'")}', this)" title="Telaffuzu Dinle">🔊</button>
+              <button type="button" class="speak-btn" onclick="speakArabic('${item.ar.replace(/'/g, "\'")}', this)" title="Telaffuzu Dinle">🔊</button>
             </div>
             ${item.okunus ? `<div class="word-okunus">🗣️ ${item.okunus}</div>` : ''}
             <div class="word-tr">${item.tr}</div>
