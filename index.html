@@ -114,9 +114,7 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--blue);
-    }
+    .nav-links a:hover { color: var(--blue); }
 
     .hero {
       position: relative;
@@ -156,9 +154,7 @@
       margin-bottom: 16px;
     }
 
-    .hero h1 span {
-      color: var(--blue);
-    }
+    .hero h1 span { color: var(--blue); }
 
     .hero p {
       color: var(--muted);
@@ -261,7 +257,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
 
     .grade-card {
@@ -304,6 +300,57 @@
 
     .grade-card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 6px; }
     .grade-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ŞUBE ÖĞRENCİ SEÇİM ÇARKLARI ŞERİDİ */
+    .wheel-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .wheel-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wheel-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wheel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .wheel-btn:hover {
+      background: #123BB3;
+      transform: translateY(-2px);
+    }
+
+    .wheel-btn span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
 
     .activity-panel {
       background: var(--surface);
@@ -401,7 +448,7 @@
 
     .item-link:hover { background: var(--blue); color: #FFFFFF; }
 
-    /* YENİ EKLENEN ÖĞRENCİ ARAÇLARI (ORİJİNAL TEMA RENKLERİYLE) */
+    /* ÖĞRENCİ ARAÇLARI */
     .tools-section {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -620,7 +667,7 @@
           <div class="badge">Türkiye Yüzyılı Maarif Modeli Uyumlu</div>
           <h1>5–8. Sınıf <span>Arapça</span> Oyunları ve Dijital Materyaller</h1>
           <p>
-            Ortaokul Arapça dersleri için hazırlanan etkileşimli kelime oyunları, konu kavrama etkinlikleri, çalışma kağıtları ve video anlatımlar tek çatı altında.
+            Ortaokul Arapça dersleri için hazırlanan etkileşimli kelime oyunları, şube öğrenci seçme çarkları, çalışma kağıtları ve öğrenci araçları tek çatı altında.
           </p>
           <div class="hero-actions">
             <a href="#siniflar" class="btn btn-primary">Sınıfını Seç ve Başla</a>
@@ -630,7 +677,7 @@
         <div class="hero-card">
           <img src="logo.png" alt="AUK Monogram" onerror="this.style.display='none'" />
           <h2>AUK Eğitim Portalı</h2>
-          <p>Eğlenceli, sade ve akıllı tahta uyumlu dijital Arapça içerikleri</p>
+          <p>Hattat Hamdullah İmam Hatip Ortaokulu • Akıllı Tahta &amp; Web Uyumlu</p>
         </div>
       </div>
     </section>
@@ -639,26 +686,26 @@
       <div class="container">
         <div class="section-head">
           <h2>Sınıf Düzeyi Seçin</h2>
-          <p>İlgili sınıf kartına tıklayarak o sınıfa ait Wordwall oyunlarını ve çalışma materyallerini listeleyebilirsiniz.</p>
+          <p>Sınıf kartına tıklayarak o sınıfın şube öğrenci seçme çarklarına ve ünite bazlı Wordwall etkinliklerine ulaşabilirsiniz.</p>
         </div>
 
         <div class="grade-grid">
           <div class="grade-card active" data-grade="5" onclick="selectGrade('5', this)">
             <div class="grade-num bg-cyan">5</div>
             <h3>5. Sınıf Arapça</h3>
-            <p>Harfler, tanışma, selamlaşma ve temel kelime oyunları</p>
+            <p>Merhaba, Sınıfım, Ailem ve 5A–5G öğrenci çarkları</p>
           </div>
 
           <div class="grade-card" data-grade="6" onclick="selectGrade('6', this)">
             <div class="grade-num bg-coral">6</div>
             <h3>6. Sınıf Arapça</h3>
-            <p>İşaret zamirleri (Hâzâ / Hâzihî), okul ve günlük diyaloglar</p>
+            <p>Akrabalarım, Haydi Okula, Sayılar ve 6A–6B çarkları</p>
           </div>
 
           <div class="grade-card" data-grade="7" onclick="selectGrade('7', this)">
             <div class="grade-num bg-blue">7</div>
             <h3>7. Sınıf Arapça</h3>
-            <p>Meslekler, yönler, okuma parçaları ve pekiştirme testleri</p>
+            <p>Meslekler, Alışveriş, Hava Durumu ve 7A–7D çarkları</p>
           </div>
 
           <div class="grade-card" data-grade="8" onclick="selectGrade('8', this)">
@@ -668,6 +715,13 @@
           </div>
         </div>
 
+        <!-- ŞUBE ÖĞRENCİ SEÇME ÇARKLARI -->
+        <div id="wheelPanel" class="wheel-panel">
+          <div class="wheel-title" id="wheelTitle">🎯 5. Sınıf Şube Öğrenci Seçme Çarkları</div>
+          <div id="wheelList" class="wheel-grid"></div>
+        </div>
+
+        <!-- ETKİNLİKLER PANELİ -->
         <div id="etkinlikler" class="activity-panel">
           <div class="panel-top">
             <h3 id="panelTitle">5. Sınıf Etkinlikleri ve Materyalleri</h3>
@@ -683,7 +737,8 @@
         </div>
       </div>
     </section>
-    <!-- ÖĞRENCİ ARAÇLARI: İSİM YAZIM KÖŞESİ VE 18 ARALIK KİTAP AYRACI -->
+
+    <!-- ÖĞRENCİ ARAÇLARI -->
     <section id="ogrenci-araclari" class="tools-section">
       <div class="container">
         <div class="section-head">
@@ -692,7 +747,6 @@
         </div>
 
         <div class="tools-grid">
-          <!-- 1. İsim Yazım Köşesi -->
           <div class="tool-card">
             <h3>✍️ İsim Yazım Köşesi</h3>
             <p>Adını veya aile bireylerinin adını yaz; Arapça bitişik yazılışını ve deftere kolay geçirmek için ayrık harflerini gör.</p>
@@ -708,7 +762,6 @@
             </div>
           </div>
 
-          <!-- 2. 18 Aralık Boyamalı Kitap Ayracı -->
           <div class="tool-card coral-top">
             <h3>🔖 18 Aralık Kitap Ayracı</h3>
             <p>Adını yaz, boyamaya hazır kişisel kitap ayracını oluştur ve yazıcıdan çıktı al.</p>
@@ -761,20 +814,14 @@
 
   <footer>
     <div class="container">
-      © 2026 Ali Ulvi Kahraman · Arapça Eğitim Portalı (aliulvikahraman.com.tr)
+      © 2026 Ali Ulvi Kahraman · Hattat Hamdullah İmam Hatip Ortaokulu (aliulvikahraman.com.tr)
     </div>
   </footer>
 
-  <script>
-    const activities = [
-      { grade: '5', type: 'game', unit: '1. Ünite', title: 'Arapça Harfler ve Harekeler Eşleştirme', desc: 'Harflerin başta, ortada ve sonda yazılışlarını pekiştiren etkileşimli oyun.', url: '#' },
-      { grade: '5', type: 'pdf', unit: '1. Ünite', title: 'Selamlaşma ve Tanışma Çalışma Kağıdı', desc: 'Yazdırılabilir ve akıllı tahtada çözülebilir PDF etkinlik yaprağı.', url: '#' },
-      { grade: '6', type: 'game', unit: '2. Ünite', title: 'Hâzâ ve Hâzihî Grup Sıralama Oyunu', desc: 'Defter, kitap, çanta, sıra gibi sınıf eşyalarını müzekker-müennes olarak ayırma.', url: '#' },
-      { grade: '6', type: 'video', unit: '2. Ünite', title: 'Sınıf Eşyaları Telaffuz ve Dinleme Etkinliği', desc: 'Kelimelerin doğru sesletimi ve örnek cümle kalıpları.', url: '#' },
-      { grade: '7', type: 'game', unit: '1. Ünite', title: 'Meslekler Kelime Avı ve Eşleştirme', desc: 'Ünite kelimelerini hızlı hatırlamaya yönelik etkileşimli Wordwall oyunu.', url: '#' },
-      { grade: '8', type: 'pdf', unit: 'Genel Tekrar', title: 'Dönem İçi Kelime ve Kalıp Özeti', desc: 'Sınav öncesi hızlı tekrar için hazırlanmış özet bilgi kartı.', url: '#' }
-    ];
+  <!-- VERİLER DIŞARIDAN OKUNUR (etkinlikler.js) -->
+  <script src="etkinlikler.js"></script>
 
+  <script>
     let currentGrade = '5';
     let currentType = 'all';
 
@@ -783,6 +830,7 @@
       document.querySelectorAll('.grade-card').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
       document.getElementById('panelTitle').textContent = `${grade}. Sınıf Etkinlikleri ve Materyalleri`;
+      renderWheels();
       renderActivities();
     }
 
@@ -793,14 +841,35 @@
       renderActivities();
     }
 
+    function renderWheels() {
+      const panel = document.getElementById('wheelPanel');
+      const title = document.getElementById('wheelTitle');
+      const list = document.getElementById('wheelList');
+      const wheels = (typeof subeCarklari !== 'undefined' && subeCarklari[currentGrade]) ? subeCarklari[currentGrade] : [];
+
+      if (wheels.length === 0) {
+        panel.style.display = 'none';
+        return;
+      }
+
+      panel.style.display = 'block';
+      title.textContent = `🎯 ${currentGrade}. Sınıf Şube Öğrenci Seçme Çarkları`;
+      list.innerHTML = wheels.map(w => `
+        <a href="${w.url}" target="_blank" rel="noopener" class="wheel-btn">
+          ${w.sube} <span>Öğrenci Seç ▶</span>
+        </a>
+      `).join('');
+    }
+
     function renderActivities() {
       const list = document.getElementById('activityList');
-      const filtered = activities.filter(item =>
+      const allData = (typeof activities !== 'undefined') ? activities : [];
+      const filtered = allData.filter(item =>
         item.grade === currentGrade && (currentType === 'all' || item.type === currentType)
       );
 
       if (filtered.length === 0) {
-        list.innerHTML = `<p style="color:#64748B; font-size:0.95rem;">Bu kategori için yakında yeni içerikler eklenecektir.</p>`;
+        list.innerHTML = `<p style="color:#64748B; font-size:0.95rem;">Bu sınıf ve kategori için yakında yeni içerikler eklenecektir.</p>`;
         return;
       }
 
@@ -811,7 +880,7 @@
       };
 
       list.innerHTML = filtered.map(item => {
-        const meta = typeMeta[item.type];
+        const meta = typeMeta[item.type] || typeMeta.game;
         return `
           <article class="activity-item">
             <div>
@@ -828,6 +897,7 @@
       }).join('');
     }
 
+    renderWheels();
     renderActivities();
 
     const isimSozlugu = {
