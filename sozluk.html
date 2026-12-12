@@ -693,7 +693,7 @@
     </div>
   </footer>
 
-  <script src="sozluk.js?v=20261212"></script>
+  <script src="sozluk.js?v=20261212_local"></script>
   <script>
     const alphaLetters = [
       'ا','أ','إ','آ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي','ى','ة','ء','ئ','ؤ'
@@ -790,10 +790,8 @@
     }
 
     let currentAudio = null;
-    let activeSpeakId = 0;
 
     function stopAllAudio() {
-      activeSpeakId++;
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
@@ -807,81 +805,46 @@
       document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
     }
 
-    function cleanForSpeech(text) {
-      // "مَرْحَبًا بِكَ / كِ" veya "قَصِيرٌ / قَصِيرَةٌ" gibi çift formlarda okunabilir ana formu al
-      let cleaned = text.split('/')[0].trim();
-      cleaned = cleaned.replace(/؟/g, '').trim();
-      return cleaned;
-    }
-
-    function playOnlineArabicAudio(cleanText, btnEl, speakId) {
-      if (speakId !== activeSpeakId) return;
-
-      // Amazon Polly (Zeina - Arapça) çevrimiçi ses servisi (harekeli tüm Arapça kelimeleri doğal okur)
-      const url = 'https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=' + encodeURIComponent(cleanText);
-      const audio = new Audio(url);
-      currentAudio = audio;
+    function speakBrowserFallback(text, btnEl) {
+      if (!('speechSynthesis' in window)) return;
+      const cleanText = text.split('/')[0].replace(/؟/g, '').trim();
+      const voices = window.speechSynthesis.getVoices();
+      const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      if (arVoice) utter.voice = arVoice;
+      utter.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-SA';
+      utter.rate = 0.85;
       if (btnEl) btnEl.classList.add('speaking');
-
-      audio.onended = () => {
-        if (btnEl) btnEl.classList.remove('speaking');
-      };
-
-      audio.onerror = () => {
-        if (speakId !== activeSpeakId) return;
-        // Yedek olarak harekesiz metinle tekrar dene
-        const plainAr = cleanText.replace(/[ً-ٰٟ]/g, '');
-        const audio2 = new Audio('https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=' + encodeURIComponent(plainAr));
-        currentAudio = audio2;
-        audio2.onended = () => { if (btnEl) btnEl.classList.remove('speaking'); };
-        audio2.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
-        audio2.play().catch(() => { if (btnEl) btnEl.classList.remove('speaking'); });
-      };
-
-      audio.play().catch(() => {
-        if (btnEl) btnEl.classList.remove('speaking');
-      });
+      utter.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+      utter.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+      window.speechSynthesis.speak(utter);
     }
 
-    function speakArabic(text, btnEl) {
-      // Önce çalan her türlü sesi kesin olarak durdur (çift ses oluşmasını %100 engeller)
+    function speakLocalOrFallback(sesPath, text, btnEl) {
       stopAllAudio();
-      const mySpeakId = activeSpeakId;
-      const cleanText = cleanForSpeech(text);
 
-      // 1. Öncelik: Tarayıcının yerleşik Arapça ses motoru (Chrome/Edge Google العربية veya Microsoft Hoda/Naayf)
-      if ('speechSynthesis' in window) {
-        const voices = window.speechSynthesis.getVoices();
-        const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
-        const isChromium = /Chrome|Edg/.test(navigator.userAgent) && !/Linux/.test(navigator.userAgent);
+      if (sesPath) {
+        const audio = new Audio(sesPath);
+        currentAudio = audio;
+        if (btnEl) btnEl.classList.add('speaking');
 
-        if (arVoice || isChromium) {
-          const utter = new SpeechSynthesisUtterance(cleanText);
-          if (arVoice) utter.voice = arVoice;
-          utter.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-SA';
-          utter.rate = 0.85;
-          if (btnEl) btnEl.classList.add('speaking');
+        audio.onended = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+        };
 
-          utter.onend = () => {
-            if (btnEl) btnEl.classList.remove('speaking');
-          };
-          utter.onerror = () => {
-            if (btnEl) btnEl.classList.remove('speaking');
-            playOnlineArabicAudio(cleanText, btnEl, mySpeakId);
-          };
+        audio.onerror = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+          speakBrowserFallback(text, btnEl);
+        };
 
-          window.speechSynthesis.speak(utter);
-          return;
-        }
+        audio.play().catch(() => {
+          if (btnEl) btnEl.classList.remove('speaking');
+          speakBrowserFallback(text, btnEl);
+        });
+        return;
       }
 
-      // 2. Öncelik: Pardus Linux akıllı tahta veya Arapça ses paketi olmayan cihazlar için Amazon Polly Zeina
-      playOnlineArabicAudio(cleanText, btnEl, mySpeakId);
-    }
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+      speakBrowserFallback(text, btnEl);
     }
 
     function handleSearch() {
@@ -931,7 +894,7 @@
             </div>
             <div class="word-main">
               <div class="word-ar arabic-font">${item.ar}</div>
-              <button type="button" class="speak-btn" onclick="speakArabic('${item.ar.replace(/'/g, "\'")}', this)" title="Telaffuzu Dinle">🔊</button>
+              <button type="button" class="speak-btn" onclick="speakLocalOrFallback('${item.ses || ''}', '${item.ar.replace(/'/g, "\'")}', this)" title="Telaffuzu Dinle">🔊</button>
             </div>
             ${item.okunus ? `<div class="word-okunus">🗣️ ${item.okunus}</div>` : ''}
             <div class="word-tr">${item.tr}</div>
