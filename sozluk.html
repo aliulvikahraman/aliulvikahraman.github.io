@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dijital Arapça–Türkçe Sözlük | Ali Ulvi Kahraman</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1649D8;
+      --blue-soft: #EEF3FF;
+      --coral: #F25C38;
+      --coral-soft: #FFF1ED;
+      --gold: #F59E0B;
+      --gold-soft: #FFF8EB;
+      --cyan: #06B6D4;
+      --cyan-soft: #ECFAFD;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.board-mode {
+      font-size: 118%;
+    }
+
+    body.board-mode .word-ar {
+      font-size: 2.75rem;
+    }
+
+    body.board-mode .word-tr {
+      font-size: 1.35rem;
+    }
+
+    .arabic-font {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+    }
+
+    .top-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--coral) 35%, var(--gold) 68%, var(--cyan) 100%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .btn-sm.active-board {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #B45309;
+    }
+
+    main {
+      flex: 1;
+      padding: 32px 0 56px;
+    }
+
+    /* ARAMA VE KLAVYE MERKEZİ */
+    .search-hub {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
+    }
+
+    .hub-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hub-head h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hub-head h1 span {
+      color: var(--blue);
+    }
+
+    .count-badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .search-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .input-box {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 15px 44px 15px 18px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 1.08rem;
+      font-family: 'Plus Jakarta Sans', 'Amiri', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-box input:focus {
+      border-color: var(--blue);
+    }
+
+    .clear-x {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--surface);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-x.show {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kb-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 20px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid var(--blue);
+      background: var(--blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .kb-toggle-btn:hover {
+      background: #123BB3;
+    }
+
+    .kb-toggle-btn.open {
+      background: var(--coral);
+      border-color: var(--coral);
+    }
+
+    /* AÇILIR-KAPANIR ARAPÇA SANAL KLAVYE */
+    .virtual-keyboard {
+      display: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    .virtual-keyboard.open {
+      display: block;
+    }
+
+    .kb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kb-modes {
+      display: flex;
+      gap: 6px;
+    }
+
+    .kb-mode-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .kb-mode-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .kb-diacritics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      direction: rtl;
+    }
+
+    .key-hareke {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: var(--gold-soft);
+      color: #92400E;
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key-hareke:hover {
+      background: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .kb-keys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 7px;
+      direction: rtl;
+      margin-bottom: 10px;
+    }
+
+    .key-btn {
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 2px 0 #CBD5E1;
+      transition: transform 0.08s, background 0.1s;
+    }
+
+    .key-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .key-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .kb-bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 8px;
+    }
+
+    .key-action {
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .key-action:hover {
+      background: #E2E8F0;
+    }
+
+    .key-action.del {
+      background: var(--coral-soft);
+      color: #C2410C;
+      border-color: #FDBA74;
+    }
+
+    /* SINIF FİLTRELERİ */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .grade-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .g-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .g-pill.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .result-info {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* KELİME KARTLARI */
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .word-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-grade {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .g-5 { background: var(--cyan-soft); color: #0E7490; }
+    .g-6 { background: var(--coral-soft); color: #C2410C; }
+    .g-7 { background: var(--blue-soft); color: var(--blue); }
+    .g-8 { background: var(--gold-soft); color: #B45309; }
+
+    .badge-type {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .word-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+    }
+
+    .word-ar {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1.3;
+    }
+
+    .speak-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--blue);
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .speak-btn:hover {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .word-tr {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .word-unit {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .empty-box {
+      background: #FFFFFF;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .empty-box h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .empty-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .kb-keys-grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+      .kb-toggle-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-ribbon"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="AUK Logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <strong>ALİ ULVİ KAHRAMAN</strong>
+          <span>DİJİTAL ARAPÇA SÖZLÜK</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button id="boardModeBtn" class="btn-sm" onclick="toggleBoardMode()">🖥️ Tahta Modu</button>
+        <a href="index.html" class="btn-sm">← Ana Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-hub">
+      <div class="hub-head">
+        <h1>5–8. Sınıf <span>Arapça–Türkçe</span> Müfredat Sözlüğü</h1>
+        <span id="totalWordBadge" class="count-badge">60 Kelime Kayıtlı</span>
+      </div>
+
+      <div class="search-bar-wrap">
+        <div class="input-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Türkçe veya Arapça kelime yazın (Örn: okul, kitap, مَدْرَسَة, قَلَم)..."
+            oninput="handleSearch()"
+            autocomplete="off"
+          />
+          <button id="clearBtn" class="clear-x" onclick="clearSearch()" title="Temizle">✕</button>
+        </div>
+        <button id="kbToggleBtn" class="kb-toggle-btn" onclick="toggleKeyboard()">
+          ⌨️ Arapça Klavye
+        </button>
+      </div>
+
+      <!-- AÇILIR-KAPANIR SANAL KLAVYE -->
+      <div id="virtualKeyboard" class="virtual-keyboard">
+        <div class="kb-toolbar">
+          <div class="kb-modes">
+            <button id="modeAlphaBtn" class="kb-mode-btn active" onclick="setKbLayout('alpha')">Alfabetik (ا ب ت)</button>
+            <button id="modeQwertyBtn" class="kb-mode-btn" onclick="setKbLayout('qwerty')">Standart Q (ض ص ث)</button>
+          </div>
+          <div class="kb-diacritics" title="İsteğe bağlı hareke tuşları">
+            <button class="key-hareke" onclick="insertChar('َ')">ـَ</button>
+            <button class="key-hareke" onclick="insertChar('ِ')">ـِ</button>
+            <button class="key-hareke" onclick="insertChar('ُ')">ـُ</button>
+            <button class="key-hareke" onclick="insertChar('ْ')">ـْ</button>
+            <button class="key-hareke" onclick="insertChar('ّ')">ـّ</button>
+            <button class="key-hareke" onclick="insertChar('ً')">ـً</button>
+            <button class="key-hareke" onclick="insertChar('ٍ')">ـٍ</button>
+            <button class="key-hareke" onclick="insertChar('ٌ')">ـٌ</button>
+          </div>
+        </div>
+
+        <div id="kbKeysGrid" class="kb-keys-grid"></div>
+
+        <div class="kb-bottom-row">
+          <button class="key-action" onclick="clearSearch()">Tümünü Sil</button>
+          <button class="key-action" onclick="insertChar(' ')">Boşluk (مسافة)</button>
+          <button class="key-action del" onclick="backspaceChar()">⌫ Geri Sil</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="grade-pills">
+          <button class="g-pill active" onclick="setGradeFilter('all', this)">Tümü</button>
+          <button class="g-pill" onclick="setGradeFilter('5', this)">5. Sınıf</button>
+          <button class="g-pill" onclick="setGradeFilter('6', this)">6. Sınıf</button>
+          <button class="g-pill" onclick="setGradeFilter('7', this)">7. Sınıf</button>
+          <button class="g-pill" onclick="setGradeFilter('8', this)">8. Sınıf</button>
+        </div>
+        <div id="resultInfo" class="result-info">Tüm kelimeler listeleniyor</div>
+      </div>
+    </section>
+
+    <section id="wordsGrid" class="words-grid"></section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Ali Ulvi Kahraman · Hattat Hamdullah İmam Hatip Ortaokulu (aliulvikahraman.com.tr)
+    </div>
+  </footer>
+
+  <script src="sozluk.js"></script>
+  <script>
+    const alphaLetters = [
+      'ا','أ','إ','آ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي','ى','ة','ء','ئ','ؤ'
+    ];
+
+    const qwertyLetters = [
+      'ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج','د',
+      'ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط',
+      'ئ','ء','ؤ','ر','لا','ى','ة','و','ز','ظ','أ','إ','آ'
+    ];
+
+    let currentGradeFilter = 'all';
+    let currentKbLayout = 'alpha';
+
+    // Arapça hareke ve hemze normalizasyonu (harekesiz aramayı destekler)
+    function normalizeArabic(str) {
+      return str
+        .replace(/[ً-ٰٟ]/g, '') // harekeleri temizle
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه');
+    }
+
+    function normalizeTurkish(str) {
+      return str.toLocaleLowerCase('tr-TR').trim();
+    }
+
+    function renderKeyboard() {
+      const grid = document.getElementById('kbKeysGrid');
+      const letters = currentKbLayout === 'alpha' ? alphaLetters : qwertyLetters;
+      grid.innerHTML = letters.map(ch =>
+        `<button type="button" class="key-btn" onclick="insertChar('${ch}')">${ch}</button>`
+      ).join('');
+    }
+
+    function setKbLayout(layout) {
+      currentKbLayout = layout;
+      document.getElementById('modeAlphaBtn').classList.toggle('active', layout === 'alpha');
+      document.getElementById('modeQwertyBtn').classList.toggle('active', layout === 'qwerty');
+      renderKeyboard();
+    }
+
+    function toggleKeyboard() {
+      const kb = document.getElementById('virtualKeyboard');
+      const btn = document.getElementById('kbToggleBtn');
+      const isOpen = kb.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.innerHTML = isOpen ? '⌨️ Klavyeyi Gizle' : '⌨️ Arapça Klavye';
+      document.getElementById('searchInput').focus();
+    }
+
+    function insertChar(ch) {
+      const input = document.getElementById('searchInput');
+      const start = input.selectionStart || input.value.length;
+      const end = input.selectionEnd || input.value.length;
+      input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+      input.focus();
+      input.setSelectionRange(start + ch.length, start + ch.length);
+      handleSearch();
+    }
+
+    function backspaceChar() {
+      const input = document.getElementById('searchInput');
+      const start = input.selectionStart || input.value.length;
+      const end = input.selectionEnd || input.value.length;
+      if (start !== end) {
+        input.value = input.value.slice(0, start) + input.value.slice(end);
+        input.setSelectionRange(start, start);
+      } else if (start > 0) {
+        input.value = input.value.slice(0, start - 1) + input.value.slice(start);
+        input.setSelectionRange(start - 1, start - 1);
+      }
+      input.focus();
+      handleSearch();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      input.focus();
+      handleSearch();
+    }
+
+    function setGradeFilter(grade, el) {
+      currentGradeFilter = grade;
+      document.querySelectorAll('.g-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      handleSearch();
+    }
+
+    function toggleBoardMode() {
+      const active = document.body.classList.toggle('board-mode');
+      document.getElementById('boardModeBtn').classList.toggle('active-board', active);
+    }
+
+    function speakArabic(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ar-SA';
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function handleSearch() {
+      const rawQuery = document.getElementById('searchInput').value;
+      const clearBtn = document.getElementById('clearBtn');
+      clearBtn.classList.toggle('show', rawQuery.length > 0);
+
+      const qTr = normalizeTurkish(rawQuery);
+      const qAr = normalizeArabic(rawQuery.trim());
+
+      const list = (typeof sozlukVerisi !== 'undefined') ? sozlukVerisi : [];
+      document.getElementById('totalWordBadge').textContent = `${list.length} Kelime Kayıtlı`;
+
+      const filtered = list.filter(item => {
+        const gradeMatch = currentGradeFilter === 'all' || item.sinif === currentGradeFilter;
+        if (!gradeMatch) return false;
+        if (!qTr) return true;
+
+        const trMatch = normalizeTurkish(item.tr).includes(qTr);
+        const arMatch = normalizeArabic(item.ar).includes(qAr) || item.ar.includes(rawQuery.trim());
+        return trMatch || arMatch;
+      });
+
+      const info = document.getElementById('resultInfo');
+      info.textContent = qTr
+        ? `"${rawQuery.trim()}" için ${filtered.length} sonuç bulundu`
+        : `${filtered.length} müfredat kelimesi gösteriliyor`;
+
+      const grid = document.getElementById('wordsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-box">
+            <h3>Bu kelime eğitim sözlüğümüzde bulunamadı</h3>
+            <p>5–8. sınıf Arapça ders kitaplarındaki müfredat kelimelerinden birini arayabilir veya yukarıdaki Arapça klavyeyi kullanabilirsiniz.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="word-card">
+          <div>
+            <div class="card-meta">
+              <span class="badge-grade g-${item.sinif}">${item.sinif}. Sınıf</span>
+              <span class="badge-type">${item.tur}</span>
+            </div>
+            <div class="word-main">
+              <div class="word-ar arabic-font">${item.ar}</div>
+              <button type="button" class="speak-btn" onclick="speakArabic('${item.ar.replace(/'/g, "\'")}')" title="Telaffuzu Dinle">🔊</button>
+            </div>
+            <div class="word-tr">${item.tr}</div>
+          </div>
+          <div class="word-unit">${item.unite}</div>
+        </article>
+      `).join('');
+    }
+
+    renderKeyboard();
+    handleSearch();
+  </script>
+</body>
+</html>
