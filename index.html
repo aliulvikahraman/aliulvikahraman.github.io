@@ -1004,8 +1004,8 @@
             <div class="stat-label">Toplam Ziyaret</div>
           </div>
           <div class="stat-box">
-            <div id="auk-sinif-rakam" class="stat-num" style="color: var(--coral);">0</div>
-            <div class="stat-label">Aktif Şube (5–8. Sınıf)</div>
+            <div id="auk-kelime-rakam" class="stat-num" style="color: var(--coral);">0</div>
+            <div class="stat-label">Sözlük Kelime Sayısı</div>
           </div>
           <div class="stat-box">
             <div id="auk-oyun-rakam" class="stat-num" style="color: var(--cyan);">0+</div>
@@ -1028,6 +1028,7 @@
 
   <!-- VERİLER DIŞARIDAN OKUNUR (etkinlikler.js) -->
   <script src="etkinlikler.js"></script>
+  <script src="sozluk.js"></script>
 
   <script>
     function goToDictionarySearch(e) {
@@ -1226,7 +1227,10 @@
         }, hiz);
       }
 
-      hizliAkit('auk-sinif-rakam', 15, '');
+      const kelimeSayisi = (typeof sozlukVerisi !== 'undefined' && Array.isArray(sozlukVerisi))
+        ? sozlukVerisi.length
+        : 1537;
+      hizliAkit('auk-kelime-rakam', kelimeSayisi, '');
       hizliAkit('auk-oyun-rakam', 45, '+');
       hizliAkit('auk-dosya-rakam', 30, '+');
 
