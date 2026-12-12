@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aliulvikahraman.com.tr/sitemap.xml
