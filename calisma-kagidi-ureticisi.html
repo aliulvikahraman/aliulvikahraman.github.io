@@ -2325,10 +2325,10 @@
       const activeWords = selectedWords.slice(0, maxW);
       const activeLetters = appState.selectedLetters.slice(0, 28);
 
+      const sec = appState.sections;
       const page1Letters = activeLetters.slice(0, 14);
       const page2Letters = activeLetters.slice(14, 28);
       const hasTwoLetterPages = sec.tracing && page2Letters.length > 0;
-      const sec = appState.sections;
       const enabledCount = (sec.tracing && activeLetters.length > 0 ? 1 : 0) +
         (sec.joining && activeWords.length > 0 ? 1 : 0) +
         (sec.splitting && activeWords.length > 0 ? 1 : 0) +
