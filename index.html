@@ -61,11 +61,22 @@
       padding: 0 20px;
     }
 
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      min-height: 76px;
+      padding: 10px 0;
       gap: 16px;
     }
 
@@ -75,46 +86,82 @@
       gap: 12px;
       text-decoration: none;
       color: var(--text);
+      flex-shrink: 0;
     }
 
     .brand img {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .brand-text strong {
       display: block;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     .brand-text span {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--coral);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 6px;
       list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: nowrap;
     }
 
-    .nav-links a {
+    .nav-links li {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links a:not(.nav-dict-btn) {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
       text-decoration: none;
-      color: var(--muted);
+      color: var(--text);
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
-    .nav-links a:hover { color: var(--blue); }
+    .nav-links a:not(.nav-dict-btn):hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: rgba(22, 73, 216, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a.nav-tool-pill {
+      background: #F8FAFC;
+      border-color: var(--border);
+    }
+
+    .nav-links a.nav-tool-pill:hover {
+      background: var(--blue-soft);
+      border-color: rgba(22, 73, 216, 0.25);
+    }
 
     .hero {
       position: relative;
@@ -205,25 +252,88 @@
       background: var(--cyan-soft);
     }
 
+    @keyframes logoSheenSweep {
+      0%, 58% {
+        transform: translateX(-160%) rotate(25deg);
+        opacity: 0;
+      }
+      66% {
+        opacity: 0.95;
+      }
+      84% {
+        transform: translateX(180%) rotate(25deg);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(180%) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes logoAuraPulse {
+      0%, 100% {
+        box-shadow: 0 10px 26px rgba(22, 73, 216, 0.12), 0 0 0 0 rgba(6, 182, 212, 0.18);
+        transform: translateY(0);
+      }
+      50% {
+        box-shadow: 0 16px 34px rgba(22, 73, 216, 0.20), 0 0 0 8px rgba(6, 182, 212, 0.05);
+        transform: translateY(-3px);
+      }
+    }
+
     .hero-card {
-      background: #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 28px;
+      padding: 32px 28px;
       text-align: center;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+      position: relative;
+    }
+
+    .hero-logo-stage {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      animation: logoAuraPulse 4.8s ease-in-out infinite;
+    }
+
+    .hero-logo-stage::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: -40%;
+      width: 55%;
+      height: 160%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.78) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      animation: logoSheenSweep 4.8s ease-in-out infinite;
     }
 
     .hero-card img {
       width: 148px;
       height: 148px;
       object-fit: contain;
-      margin-bottom: 14px;
+      margin: 0;
+      display: block;
     }
 
     .hero-card h2 {
-      font-size: 1.1rem;
+      font-size: 1.16rem;
       font-weight: 800;
+      color: var(--text);
       margin-bottom: 4px;
     }
 
@@ -970,12 +1080,14 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 15px;
+      padding: 9px 16px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--coral) 0%, #E04823 100%);
       color: #FFFFFF !important;
       font-weight: 800 !important;
-      font-size: 0.88rem !important;
+      font-size: 0.86rem !important;
+      text-decoration: none;
+      white-space: nowrap;
       box-shadow: 0 6px 16px rgba(242, 92, 56, 0.28);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -1167,11 +1279,11 @@
       </a>
       <ul class="nav-links">
         <li><a href="#siniflar">Sınıflar</a></li>
-        <li><a href="#etkinlikler">Etkileşimli Oyunlar</a></li>
-        <li><a href="arap-harfleri-yazim-atolyesi.html">✍️ Harf Yazımı</a></li>
-        <li><a href="harf-birlestirme-atolyesi.html">🧩 Harf Birleştirme</a>
-      <a href="tahta-yarismasi.html" class="nav-link">🎯 Tahta Yarışması</a></li>
-        <li><a href="#ogrenci-araclari">İsim Yazım & Ayraç</a></li>
+        <li><a href="#etkinlikler">Oyunlar</a></li>
+        <li><a href="harf-studyosu.html" class="nav-tool-pill">✍️ Harf Yazımı</a></li>
+        <li><a href="harf-birlestirme-atolyesi.html" class="nav-tool-pill">🧩 Harf Birleştirme</a></li>
+        <li><a href="tahta-yarismasi.html" class="nav-tool-pill">🎯 Tahta Yarışması</a></li>
+        <li><a href="#ogrenci-araclari">İsim &amp; Ayraç</a></li>
         <li><a href="sozluk.html" class="nav-dict-btn">📖 Sesli Sözlük</a></li>
       </ul>
       <a href="sozluk.html" class="nav-dict-btn mobile-dict-btn">📖 Sözlük</a>
@@ -1189,9 +1301,10 @@
           </p>
           <div class="hero-actions">
             <a href="sozluk.html" class="btn" style="background: var(--coral); color: #FFFFFF; box-shadow: 0 8px 20px rgba(242, 92, 56, 0.28);">📖 Sesli Arapça Sözlük</a>
-            <a href="arap-harfleri-yazim-atolyesi.html" class="btn" style="background: var(--cyan); color: #FFFFFF; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);">✍️ Müstakil Harf Yazımı</a>
+            <a href="tahta-yarismasi.html" class="btn" style="background: linear-gradient(135deg, #1649D8 0%, #1E3A8A 100%); color: #FFFFFF; box-shadow: 0 8px 20px rgba(22, 73, 216, 0.28);">🎯 Tahta Yarışması &amp; Çark</a>
+            <a href="harf-studyosu.html" class="btn" style="background: var(--cyan); color: #FFFFFF; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);">✍️ Müstakil Harf Yazımı</a>
             <a href="harf-birlestirme-atolyesi.html" class="btn" style="background: #0F766E; color: #FFFFFF; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);">🧩 Harf Birleştirme</a>
-            <a href="#siniflar" class="btn btn-primary">Sınıfını Seç ve Başla</a>
+            <a href="#siniflar" class="btn btn-outline" style="border-color: var(--blue); color: var(--blue);">📚 Sınıfını Seç ve Başla</a>
           </div>
 
           <form class="hero-dict-search" onsubmit="goToDictionarySearch(event)">
@@ -1201,8 +1314,10 @@
           </form>
         </div>
         <div class="hero-card">
-          <img src="logo.png" alt="AUK Monogram" onerror="this.style.display='none'" />
-          <h2>AUK Eğitim Portalı</h2>
+          <div class="hero-logo-stage">
+            <img src="logo.png" alt="AUK Arapça Eğitim Portalı Logosu" onerror="this.style.display='none'" />
+          </div>
+          <h2>Arapça Eğitim Portalı</h2>
           <p>5–8. Sınıf Arapça • Akıllı Tahta &amp; Web Uyumlu</p>
         </div>
       </div>
@@ -1227,7 +1342,7 @@
           <h2>Müstakil Arap Harfleri Yazım Stüdyosu</h2>
           <p>28 Arap harfinin müstakil yazılışını, harekeli hallerini ve kalem yönünü animasyonla izleyin; Nesih, Rık'a, Amiri ve Scheherazade fontlarıyla tuvalde çalışın.</p>
         </div>
-        <a href="arap-harfleri-yazim-atolyesi.html" class="dict-banner-cta" style="background: var(--cyan); box-shadow: 0 10px 24px rgba(6, 182, 212, 0.35);">
+        <a href="harf-studyosu.html" class="dict-banner-cta" style="background: var(--cyan); box-shadow: 0 10px 24px rgba(6, 182, 212, 0.35);">
           ✍️ Stüdyoyu Aç →
         </a>
       </div>

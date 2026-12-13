@@ -684,6 +684,28 @@
       cursor: pointer;
     }
 
+    .eliminated-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 28px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .eliminated-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--coral-soft);
+      color: var(--coral-end);
+      border: 1px solid rgba(242, 92, 56, 0.25);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
     /* Öğrenci Liste Düzenleyici */
     .roster-drawer {
       background: var(--stage-bg);
@@ -1338,6 +1360,8 @@
             ♻️ Çıkanları Geri Al
           </button>
         </div>
+
+        <div class="eliminated-strip" id="eliminated-strip" aria-live="polite"></div>
 
         <div class="toggle-row">
           <button type="button" class="btn-soft" id="btn-toggle-roster" onclick="toggleRosterDrawer()">
@@ -3088,6 +3112,28 @@
       }
       if (chkEliminate) {
         chkEliminate.checked = state.eliminateMode;
+      }
+
+      const elimStrip = document.getElementById(`eliminated-strip`);
+      if (elimStrip) {
+        const eliminated = state.eliminatedByBranch[state.branch] || [];
+        elimStrip.innerHTML = ``;
+        if (!state.eliminateMode) {
+          elimStrip.textContent = `Çıkarma kapalı: Seçilen kişi çarkta kalır.`;
+        } else if (eliminated.length === 0) {
+          elimStrip.textContent = `Henüz çarktan çıkarılan kişi yok.`;
+        } else {
+          const lbl = document.createElement(`span`);
+          lbl.textContent = `Çıkanlar (` + eliminated.length + `):`;
+          lbl.style.fontWeight = `700`;
+          elimStrip.appendChild(lbl);
+          for (let i = 0; i < eliminated.length; i++) {
+            const tag = document.createElement(`span`);
+            tag.className = `eliminated-tag`;
+            tag.textContent = `✕ ` + eliminated[i];
+            elimStrip.appendChild(tag);
+          }
+        }
       }
     }
 
