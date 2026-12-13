@@ -1514,10 +1514,6 @@
           <span aria-hidden="true">🔑</span>
           <span id="header-key-label">Cevap Anahtarı: Kapalı</span>
         </button>
-        <button type="button" class="btn-nav" onclick="shuffleMatchingOrder()">
-          <span aria-hidden="true">🔀</span>
-          <span>Karıştır</span>
-        </button>
         <button type="button" class="btn-nav" onclick="printWorksheet()">
           <span aria-hidden="true">🖨️</span>
           <span>Yazdır</span>
@@ -1637,15 +1633,15 @@
           </div>
 
           <!-- Tracing Section Config -->
-          <div class="section-toggle-box is-enabled" id="box-sec-tracing">
+          <div class="section-toggle-box" id="box-sec-tracing">
             <div class="toggle-head">
               <div class="toggle-title-wrap">
-                <input type="checkbox" class="toggle-check" id="chk-tracing" checked onchange="toggleSection('tracing', this.checked)">
+                <input type="checkbox" class="toggle-check" id="chk-tracing" onchange="toggleSection('tracing', this.checked)">
                 <label class="toggle-label" for="chk-tracing">✍️ Noktalı Harf Çizimi</label>
               </div>
               <span class="toggle-sub" id="trace-count-label">4 harf</span>
             </div>
-            <div class="section-options" id="opts-tracing">
+            <div class="section-options" id="opts-tracing" hidden>
               <div class="field-row" style="margin-bottom: 0.6rem;">
                 <div class="field-group">
                   <label class="field-label" for="trace-style-select">Çizim Kılavuzu</label>
@@ -1704,21 +1700,21 @@
           </div>
 
           <!-- Joining Section Config -->
-          <div class="section-toggle-box is-enabled" id="box-sec-joining">
+          <div class="section-toggle-box" id="box-sec-joining">
             <div class="toggle-head">
               <div class="toggle-title-wrap">
-                <input type="checkbox" class="toggle-check" id="chk-joining" checked onchange="toggleSection('joining', this.checked)">
+                <input type="checkbox" class="toggle-check" id="chk-joining" onchange="toggleSection('joining', this.checked)">
                 <label class="toggle-label" for="chk-joining">🧩 Harf Birleştirme (Ayrık → Bitişik)</label>
               </div>
               <span class="toggle-sub">Bitişmeyen harf vurgulu</span>
             </div>
-            <div class="section-options" id="opts-joining">
+            <div class="section-options" id="opts-joining" hidden>
               <label class="check-row">
-                <input type="checkbox" id="chk-highlight-nonjoin" checked onchange="updateSetting('highlightNonJoin', this.checked)">
+                <input type="checkbox" id="chk-highlight-nonjoin" onchange="updateSetting('highlightNonJoin', this.checked)">
                 <span>Bitişmeyen harfleri (ا د ذ ر ز و) sarı kutuda vurgula</span>
               </label>
               <label class="check-row">
-                <input type="checkbox" id="chk-join-meaning" checked onchange="updateSetting('showJoinMeaning', this.checked)">
+                <input type="checkbox" id="chk-join-meaning" onchange="updateSetting('showJoinMeaning', this.checked)">
                 <span>Yazım kutusunun altında Türkçe anlam ipucu göster</span>
               </label>
               <label class="check-row">
@@ -1742,22 +1738,7 @@
             </div>
           </div>
 
-          <!-- Matching Section Config -->
-          <div class="section-toggle-box is-enabled" id="box-sec-matching">
-            <div class="toggle-head">
-              <div class="toggle-title-wrap">
-                <input type="checkbox" class="toggle-check" id="chk-matching" checked onchange="toggleSection('matching', this.checked)">
-                <label class="toggle-label" for="chk-matching">🔗 Kelime–Anlam Eşleştirme</label>
-              </div>
-              <button type="button" class="btn-mini" onclick="shuffleMatchingOrder()">Karıştır</button>
-            </div>
-            <div class="section-options" id="opts-matching">
-              <label class="check-row">
-                <input type="checkbox" id="chk-match-pron" onchange="updateSetting('showMatchPron', this.checked)">
-                <span>Arapça kelimenin yanında Türkçe okunuşunu göster</span>
-              </label>
-            </div>
-          </div>
+
         </section>
 
         <!-- 3. Sayfa ve Tipografi Ayarları -->
@@ -2185,23 +2166,22 @@
       }
     }
 
-    // Default State Factory
+    // Default State Factory (Açılışta seçenekler işaretsiz gelir; öğretmen istediklerini seçer)
     function createDefaultState() {
       return {
-        activePreset: `5-harf`,
+        activePreset: ``,
         grade: `5`,
         unit: `5-2`,
-        selectedWordIds: [`5-2-1`, `5-2-2`, `5-2-3`, `5-2-4`, `5-2-5`, `5-2-6`],
+        selectedWordIds: [],
         customWords: [],
-        selectedLetters: [`ا`, `ب`, `ت`, `ث`, `ج`, `ح`, `خ`, `د`, `ذ`, `ر`, `ز`, `س`, `ش`, `ص`],
+        selectedLetters: [],
         sections: {
-          tracing: true,
-          joining: true,
-          splitting: false,
-          matching: true
+          tracing: false,
+          joining: false,
+          splitting: false
         },
         settings: {
-          title: `5. Sınıf Arapça — Harf ve Kelime Çalışma Kağıdı`,
+          title: `5. Sınıf Arapça — Çalışma Kağıdı`,
           subtitle: `Ali Ulvi Kahraman • Arapça Eğitim Portalı`,
           arabicFont: `noto`,
           traceStyle: `dotted`,
@@ -2209,9 +2189,8 @@
           traceCols: 7,
           tracePracticeMode: `half-free`,
           separateJoinSheet: false,
-          highlightNonJoin: true,
-          showJoinMeaning: true,
-          showMatchPron: false,
+          highlightNonJoin: false,
+          showJoinMeaning: false,
           showHareke: true,
           showStudentInfo: true,
           includeAnswerKey: false,
@@ -2338,19 +2317,23 @@
       if (!saved || typeof saved !== `object`) return;
       const def = createDefaultState();
       appState = {
-        activePreset: typeof saved.activePreset === `string` ? saved.activePreset : def.activePreset,
+        activePreset: ``,
         grade: typeof saved.grade === `string` ? saved.grade : def.grade,
         unit: typeof saved.unit === `string` ? saved.unit : def.unit,
-        selectedWordIds: Array.isArray(saved.selectedWordIds) ? saved.selectedWordIds : def.selectedWordIds,
+        selectedWordIds: [],
         customWords: Array.isArray(saved.customWords) ? saved.customWords : [],
-        selectedLetters: Array.isArray(saved.selectedLetters) ? saved.selectedLetters : def.selectedLetters,
+        selectedLetters: [],
         sections: {
-          tracing: saved.sections && typeof saved.sections.tracing === `boolean` ? saved.sections.tracing : def.sections.tracing,
-          joining: saved.sections && typeof saved.sections.joining === `boolean` ? saved.sections.joining : def.sections.joining,
-          splitting: saved.sections && typeof saved.sections.splitting === `boolean` ? saved.sections.splitting : def.sections.splitting,
-          matching: saved.sections && typeof saved.sections.matching === `boolean` ? saved.sections.matching : def.sections.matching
+          tracing: false,
+          joining: false,
+          splitting: false
         },
-        settings: Object.assign({}, def.settings, saved.settings || {}),
+        settings: Object.assign({}, def.settings, saved.settings || {}, {
+          highlightNonJoin: false,
+          showJoinMeaning: false,
+          separateJoinSheet: false,
+          includeAnswerKey: false
+        }),
         shuffleSeed: typeof saved.shuffleSeed === `number` ? saved.shuffleSeed : def.shuffleSeed
       };
     }
@@ -2468,17 +2451,14 @@
       setChk(`chk-tracing`, appState.sections.tracing);
       setChk(`chk-joining`, appState.sections.joining);
       setChk(`chk-splitting`, appState.sections.splitting);
-      setChk(`chk-matching`, appState.sections.matching);
-
       setChk(`chk-highlight-nonjoin`, appState.settings.highlightNonJoin);
       setChk(`chk-join-meaning`, appState.settings.showJoinMeaning);
       setChk(`chk-separate-join-sheet`, appState.settings.separateJoinSheet);
-      setChk(`chk-match-pron`, appState.settings.showMatchPron);
       setChk(`chk-show-hareke`, appState.settings.showHareke);
       setChk(`chk-student-info`, appState.settings.showStudentInfo);
       setChk(`chk-answer-key`, appState.settings.includeAnswerKey);
 
-      const sectionNames = [`tracing`, `joining`, `splitting`, `matching`];
+      const sectionNames = [`tracing`, `joining`, `splitting`];
       let activeCount = 0;
       for (let i = 0; i < sectionNames.length; i++) {
         const key = sectionNames[i];
@@ -2610,16 +2590,14 @@
       const sec = {
         tracing: isSecOn(`tracing`),
         joining: isSecOn(`joining`),
-        splitting: isSecOn(`splitting`),
-        matching: isSecOn(`matching`)
+        splitting: isSecOn(`splitting`)
       };
       const page1Letters = activeLetters.slice(0, 14);
       const page2Letters = activeLetters.slice(14, 28);
       const hasTwoLetterPages = sec.tracing && page2Letters.length > 0;
       const enabledCount = (sec.tracing && activeLetters.length > 0 ? 1 : 0) +
         (sec.joining && activeWords.length > 0 ? 1 : 0) +
-        (sec.splitting && activeWords.length > 0 ? 1 : 0) +
-        (sec.matching && activeWords.length > 0 ? 1 : 0);
+        (sec.splitting && activeWords.length > 0 ? 1 : 0);
 
       // Update live stats
       const statSec = document.getElementById(`stat-sections`);
@@ -2733,55 +2711,7 @@
           `;
         }
 
-        // 4. Kelime–Anlam Eşleştirme
-        if (sec.matching && activeWords.length > 0) {
-          const shuffledMeanings = seededShuffle(activeWords, appState.shuffleSeed);
-          const leftCards = [];
-          const rightCards = [];
-          const centerNums = [];
 
-          for (let i = 0; i < activeWords.length; i++) {
-            const wAr = activeWords[i];
-            const wTr = shuffledMeanings[i];
-            const displayAr = appState.settings.showHareke ? wAr.ar : stripHarekeler(wAr.ar);
-            const pronHtml = (appState.settings.showMatchPron && wAr.pron)
-              ? `<span class="match-pron">(${escapeHtml(wAr.pron)})</span>`
-              : ``;
-
-            leftCards.push(`
-              <div class="match-card is-ar">
-                <div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;">
-                  <span class="match-ar-word">${escapeHtml(displayAr)}</span>
-                  ${pronHtml}
-                </div>
-                <span class="match-dot"></span>
-              </div>
-            `);
-
-            rightCards.push(`
-              <div class="match-card">
-                <span class="match-dot"></span>
-                <span>${escapeHtml(wTr.tr)}</span>
-              </div>
-            `);
-
-            centerNums.push(`<span>•</span>`);
-          }
-
-          sheetBodyHtml += `
-            <section class="ws-section">
-              <div class="ws-section-head">
-                <h3 class="ws-section-title"><span class="ws-num">${sectionIndex++}</span> Kelime – Anlam Eşleştirme</h3>
-                <span class="ws-hint">Arapça kelimeleri doğru Türkçe anlamlarıyla çizgi çekerek eşleştiriniz.</span>
-              </div>
-              <div class="match-columns">
-                <div class="match-col">${leftCards.join(``)}</div>
-                <div class="match-center-spacer" aria-hidden="true">${centerNums.join(``)}</div>
-                <div class="match-col">${rightCards.join(``)}</div>
-              </div>
-            </section>
-          `;
-        }
       }
 
       const studentRowHtml = appState.settings.showStudentInfo
@@ -2793,7 +2723,7 @@
         : ``;
 
       const page1Html = `
-        <article class="a4-sheet ${fontClass} ${(sec.tracing && page1Letters.length >= 8) ? `has-letter-scale` : ``} ${(!sec.tracing && !sec.splitting && !sec.matching && sec.joining && page1JoinWords.length >= 9) ? `has-compact-join` : ``}" id="a4-page-1">
+        <article class="a4-sheet ${fontClass} ${(sec.tracing && page1Letters.length >= 8) ? `has-letter-scale` : ``} ${(!sec.tracing && !sec.splitting && sec.joining && page1JoinWords.length >= 9) ? `has-compact-join` : ``}" id="a4-page-1">
           <div class="sheet-top-bar">
             <div class="sheet-brand">
               <div class="sheet-emblem" aria-hidden="true">أ ب</div>
@@ -3002,7 +2932,7 @@
             </div>
             <div class="answer-grid">
               <div class="answer-card">
-                <h3>🧩 Birleştirme &amp; Eşleştirme Cevapları</h3>
+                <h3>🧩 Harf Birleştirme Cevapları</h3>
                 ${joinAnsRows.join(``)}
               </div>
               <div class="answer-card">
@@ -3036,8 +2966,6 @@
       const matchingWords = getAllWords().filter((w) => w.grade === grade);
       if (matchingWords.length > 0) {
         appState.unit = matchingWords[0].unit;
-        const unitWords = matchingWords.filter((w) => w.unit === appState.unit);
-        appState.selectedWordIds = unitWords.slice(0, 16).map((w) => w.id);
       }
       if (grade !== `custom`) {
         appState.settings.title = `${grade}. Sınıf Arapça — Çalışma Kağıdı`;
@@ -3051,8 +2979,6 @@
     function selectUnit(unitId) {
       appState.unit = unitId;
       appState.activePreset = ``;
-      const unitWords = getAllWords().filter((w) => w.grade === appState.grade && w.unit === unitId);
-      appState.selectedWordIds = unitWords.slice(0, 16).map((w) => w.id);
       renderAll();
       saveState();
     }
@@ -3306,35 +3232,35 @@
         appState.unit = `5-1`;
         appState.selectedWordIds = [`5-1-1`, `5-1-2`, `5-1-4`, `5-1-5`, `5-1-6`, `5-1-8`];
         appState.selectedLetters = [`ا`, `ب`, `ت`, `ث`, `ج`, `ح`];
-        appState.sections = { tracing: true, joining: true, splitting: false, matching: true };
+        appState.sections = { tracing: true, joining: true, splitting: false };
         appState.settings.title = `5. Sınıf Arapça — Harf Çizimi ve Selamlaşma`;
       } else if (presetKey === `5-okul`) {
         appState.grade = `5`;
         appState.unit = `5-2`;
         appState.selectedWordIds = [`5-2-1`, `5-2-2`, `5-2-3`, `5-2-4`, `5-2-5`, `5-2-8`];
         appState.selectedLetters = [`ق`, `ك`, `ل`, `م`];
-        appState.sections = { tracing: true, joining: true, splitting: false, matching: true };
+        appState.sections = { tracing: true, joining: true, splitting: false };
         appState.settings.title = `5. Sınıf Arapça — Sınıfım ve Okul Eşyaları`;
       } else if (presetKey === `6-sayilar`) {
         appState.grade = `6`;
         appState.unit = `6-3`;
         appState.selectedWordIds = [`6-3-1`, `6-3-2`, `6-3-3`, `6-3-4`, `6-3-5`, `6-3-6`];
         appState.selectedLetters = [`و`, `ث`, `خ`, `س`];
-        appState.sections = { tracing: false, joining: true, splitting: true, matching: true };
+        appState.sections = { tracing: false, joining: true, splitting: true };
         appState.settings.title = `6. Sınıf Arapça — Sayılar Çalışma Kağıdı`;
       } else if (presetKey === `7-meslek`) {
         appState.grade = `7`;
         appState.unit = `7-1`;
         appState.selectedWordIds = [`7-1-1`, `7-1-2`, `7-1-3`, `7-1-4`, `7-1-5`, `7-1-6`];
         appState.selectedLetters = [`ط`, `م`, `ش`, `ف`];
-        appState.sections = { tracing: false, joining: true, splitting: true, matching: true };
+        appState.sections = { tracing: false, joining: true, splitting: true };
         appState.settings.title = `7. Sınıf Arapça — Meslekler Alıştırma Kağıdı`;
       } else if (presetKey === `8-tekrar`) {
         appState.grade = `8`;
         appState.unit = `8-3`;
         appState.selectedWordIds = [`8-3-1`, `8-3-2`, `8-3-3`, `8-3-4`, `8-3-5`, `8-3-7`];
         appState.selectedLetters = [`ع`, `و`, `ن`, `ح`];
-        appState.sections = { tracing: false, joining: true, splitting: true, matching: true };
+        appState.sections = { tracing: false, joining: true, splitting: true };
         appState.settings.title = `8. Sınıf Arapça — Genel Tekrar Çalışma Kağıdı`;
       }
       renderAll();
