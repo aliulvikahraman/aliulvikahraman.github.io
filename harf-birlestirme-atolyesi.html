@@ -711,7 +711,7 @@
       { ar: 'سَبُّورَة', tr: 'Yazı Tahtası', okunus: 'Sebbûratün', sinif: '5' },
       { ar: 'حَقِيبَة', tr: 'Çanta', okunus: 'Hakîbetün', sinif: '6' },
       { ar: 'مِسْطَرَة', tr: 'Cetvel', okunus: 'Mistaratün', sinif: '6' },
-      { ar: 'فَصْل', tr: 'Sınıf', okunus: 'Faslün', sinif: '6' },
+      { ar: 'فَصْل', tr: 'Sınıf / Mevsim', okunus: 'Faslün', sinif: '6' },
       { ar: 'صَدِيق', tr: 'Arkadaş', okunus: 'Sadîkun', sinif: '6' },
       { ar: 'مَكْتَبَة', tr: 'Kütüphane', okunus: 'Mektebetün', sinif: '7' },
       { ar: 'مُسْتَشْفَى', tr: 'Hastane', okunus: 'Müsteşfâ', sinif: '7' },
@@ -744,13 +744,19 @@
       if (!rawList) return FALLBACK_WORDS;
 
       const normalized = rawList.map(entry => {
-        const ar = entry.ar || entry.arapca || entry.arabic || entry.kelime || entry.word || '';
-        const tr = entry.tr || entry.turkce || entry.turkish || entry.anlam || entry.meaning || '';
-        const okunus = entry.okunus || entry.telaffuz || entry.transliteration || entry.reading || '';
+        const ar = String(entry.ar || entry.arapca || entry.arabic || entry.kelime || entry.word || '').trim();
+        let tr = String(entry.tr || entry.turkce || entry.turkish || entry.anlam || entry.meaning || '').trim();
+        const okunus = String(entry.okunus || entry.telaffuz || entry.transliteration || entry.reading || '').trim();
         const rawGrade = String(entry.sinif || entry.grade || entry.level || entry.duzey || '5');
         const gradeMatch = rawGrade.match(/[5-8]/);
         const sinif = gradeMatch ? gradeMatch[0] : '5';
-        return { ar: String(ar).trim(), tr: String(tr).trim(), okunus: String(okunus).trim(), sinif };
+
+        // فَصْل / فصل kelimesi için iki yaygın anlamı birlikte göster
+        const plainAr = ar.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+        if ((plainAr === 'فصل' || plainAr === 'الفصل') && tr && !tr.toLocaleLowerCase('tr-TR').includes('mevsim')) {
+          tr = tr + ' / Mevsim';
+        }
+        return { ar, tr, okunus, sinif };
       }).filter(w => w.ar.length > 0 && !w.ar.includes(' ')); // Tek kelimeleri seç
 
       return normalized.length > 0 ? normalized : FALLBACK_WORDS;
