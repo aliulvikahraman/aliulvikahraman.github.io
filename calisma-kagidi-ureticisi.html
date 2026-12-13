@@ -6,6 +6,7 @@
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="showroom">
   <title>Çalışma Kağıdı Üreticisi | Ali Ulvi Kahraman</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231649D8'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23FFFFFF' font-family='Tahoma,sans-serif' font-size='28' font-weight='700'%3E%D8%A3%D8%A8%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
@@ -159,6 +160,24 @@
       gap: var(--space-md);
       flex-wrap: wrap;
     }
+    .btn-home-top {
+      background: var(--glass-bg);
+      color: var(--on-primary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-btn);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 40px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-home-top:hover { background: var(--glass-bg-hover); }
+    .btn-home-top:active { transform: translateY(1px); }
     .brand-group {
       display: flex;
       align-items: center;
@@ -1502,12 +1521,18 @@
 <body>
   <header class="portal-header no-print">
     <div class="header-inner">
-      <div class="brand-group">
+      <div style="display:flex;align-items:center;gap:0.75rem;min-width:0;">
+        <a href="index.html" class="btn-home-top" title="Ana Sayfaya Dön">
+          <span aria-hidden="true">🏠</span>
+          <span>Ana Sayfa</span>
+        </a>
+        <div class="brand-group">
         <div class="brand-badge" aria-hidden="true">أ ب</div>
         <div class="brand-text">
           <h1>Çalışma Kağıdı Üreticisi</h1>
           <p>Ali Ulvi Kahraman • 5–8. Sınıf Arapça Etkileşimli A4 Çalışma Kağıdı &amp; PDF Aracı</p>
         </div>
+      </div>
       </div>
       <div class="header-actions">
         <button type="button" class="btn-nav" onclick="toggleAnswerKeyPage()">
