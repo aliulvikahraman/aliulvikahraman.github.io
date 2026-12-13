@@ -1422,7 +1422,7 @@
     }
 
   
-    /* MODERN BENTO GRID & EDTECH VİTRİN (2026) */
+    /* DÖNÜŞÜMLÜ BANNER & RENKLİ BENTO VİTRİN */
     .bento-showcase-section {
       padding: 44px 0 18px;
     }
@@ -1431,52 +1431,204 @@
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 18px;
+      align-items: stretch;
     }
 
-    .bento-tile {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
+    .rotator-card {
+      grid-column: span 7;
       border-radius: 22px;
-      padding: 24px;
+      padding: 26px 28px;
+      color: #FFFFFF;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      gap: 18px;
       position: relative;
       overflow: hidden;
+      min-height: 292px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
     }
 
-    .bento-tile:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    .rotator-card[data-slide="0"] {
+      background: linear-gradient(125deg, #1649D8 0%, #1E3A8A 60%, #0F172A 100%);
+      box-shadow: 0 18px 40px rgba(22, 73, 216, 0.24);
     }
 
-    .bento-featured {
-      grid-column: span 7;
-      background: linear-gradient(130deg, #1649D8 0%, #1E3A8A 62%, #0F172A 100%);
+    .rotator-card[data-slide="1"] {
+      background: linear-gradient(125deg, #0E7490 0%, #155E75 60%, #0F172A 100%);
+      box-shadow: 0 18px 40px rgba(14, 116, 144, 0.24);
+    }
+
+    .rotator-card[data-slide="2"] {
+      background: linear-gradient(125deg, #0F766E 0%, #115E59 60%, #0F172A 100%);
+      box-shadow: 0 18px 40px rgba(15, 118, 110, 0.24);
+    }
+
+    .rotator-card[data-slide="3"] {
+      background: linear-gradient(125deg, #C2410C 0%, #9A3412 60%, #0F172A 100%);
+      box-shadow: 0 18px 40px rgba(194, 65, 12, 0.24);
+    }
+
+    .rotator-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rotator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FDE68A;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .rotator-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rotator-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.35);
       color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 40px rgba(22, 73, 216, 0.2);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
-    .bento-featured:hover {
-      border-color: rgba(255, 255, 255, 0.32);
+    .rotator-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: scale(1.05);
     }
 
-    .bento-featured p {
-      color: #CBD5E1;
-      font-size: 0.94rem;
-      line-height: 1.55;
+    .rotator-body {
+      position: relative;
+      z-index: 2;
     }
 
-    .bento-featured h3 {
+    .rotator-body h3 {
       color: #FFFFFF;
-      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-size: clamp(1.32rem, 2.2vw, 1.72rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
+    }
+
+    .rotator-body p {
+      color: #E2E8F0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      max-width: 560px;
+      margin-bottom: 12px;
+    }
+
+    .rotator-arabic-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      direction: rtl;
+    }
+
+    .rotator-arabic-word {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #FEF08A;
+      line-height: 1.3;
+    }
+
+    .rotator-arabic-tr {
+      direction: ltr;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    .rotator-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rotator-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rotator-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .rotator-dot.active {
+      width: 24px;
+      background: #FFFFFF;
+    }
+
+    .rotator-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .rotator-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .rotator-watermark {
+      position: absolute;
+      right: 16px;
+      bottom: 4px;
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 6rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      user-select: none;
     }
 
     .bento-side-col {
@@ -1486,96 +1638,104 @@
       gap: 18px;
     }
 
-    .bento-mini-tile {
+    .bento-tile {
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .bento-side-cyan {
       flex: 1;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      background: linear-gradient(145deg, #ECFAFD 0%, #CFFAFE 100%);
+      border: 1.5px solid #A5F3FC;
     }
 
-    .bento-mini-tile:hover {
-      border-color: var(--cyan);
+    .bento-side-teal {
+      flex: 1;
+      background: linear-gradient(145deg, #F0FDFA 0%, #CCFBF1 100%);
+      border: 1.5px solid #99F6E4;
     }
 
-    .bento-bottom-tile {
-      grid-column: span 6;
+    .bento-bottom-blue {
+      grid-column: span 3;
+      background: linear-gradient(145deg, #EEF3FF 0%, #DBEAFE 100%);
+      border: 1.5px solid #BFDBFE;
     }
 
-    .bento-bottom-tile:hover {
-      border-color: var(--blue);
+    .bento-bottom-coral {
+      grid-column: span 3;
+      background: linear-gradient(145deg, #FFF1ED 0%, #FFEDD5 100%);
+      border: 1.5px solid #FED7AA;
+    }
+
+    .bento-bottom-violet {
+      grid-column: span 3;
+      background: linear-gradient(145deg, #F5F3FF 0%, #EDE9FE 100%);
+      border: 1.5px solid #DDD6FE;
+    }
+
+    .bento-bottom-amber {
+      grid-column: span 3;
+      background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 1.5px solid #FDE68A;
     }
 
     .bento-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       width: fit-content;
     }
 
-    .bento-featured .bento-tag {
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #FCD34D;
-    }
-
-    .bento-tag-cyan {
-      background: var(--cyan-soft);
-      color: #0E7490;
-    }
-
-    .bento-tag-teal {
-      background: #F0FDFA;
-      color: #0F766E;
-    }
-
-    .bento-tag-blue {
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
-
-    .bento-tag-coral {
-      background: var(--coral-soft);
-      color: #C2410C;
-    }
+    .bento-tag-cyan { background: #FFFFFF; color: #0E7490; border: 1px solid #A5F3FC; }
+    .bento-tag-teal { background: #FFFFFF; color: #0F766E; border: 1px solid #99F6E4; }
+    .bento-tag-blue { background: #FFFFFF; color: var(--blue); border: 1px solid #BFDBFE; }
+    .bento-tag-coral { background: #FFFFFF; color: #C2410C; border: 1px solid #FED7AA; }
 
     .bento-tile h4 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       letter-spacing: -0.01em;
     }
 
     .bento-tile p.bento-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.5;
+      font-size: 0.87rem;
+      color: #334155;
+      line-height: 1.48;
       margin: 0;
     }
 
-    .bento-cta-light {
-      display: inline-flex;
+    .bento-tile-footer {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      background: var(--coral);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 0.92rem;
-      text-decoration: none;
-      width: fit-content;
-      box-shadow: 0 8px 20px rgba(242, 92, 56, 0.34);
-      transition: transform 0.15s ease, background 0.15s ease;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
     }
 
-    .bento-cta-light:hover {
-      background: #E04823;
-      transform: translateY(-1px);
+    .bento-ar-mini {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      opacity: 0.65;
     }
 
     .bento-link-pill {
@@ -1584,7 +1744,6 @@
       gap: 6px;
       font-size: 0.88rem;
       font-weight: 800;
-      color: var(--blue);
       text-decoration: none;
       width: fit-content;
     }
@@ -1593,26 +1752,28 @@
       text-decoration: underline;
     }
 
-    .bento-watermark {
-      position: absolute;
-      right: 18px;
-      bottom: 8px;
-      font-family: 'Amiri', serif;
-      font-size: 5.5rem;
-      line-height: 1;
-      color: rgba(255, 255, 255, 0.08);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    @media (max-width: 960px) {
-      .bento-featured,
-      .bento-side-col,
-      .bento-bottom-tile {
-        grid-column: span 12;
+    @media (max-width: 1060px) {
+      .bento-bottom-blue,
+      .bento-bottom-coral,
+      .bento-bottom-violet,
+      .bento-bottom-amber {
+        grid-column: span 6;
       }
     }
 
+    @media (max-width: 960px) {
+      .rotator-card,
+      .bento-side-col,
+      .bento-bottom-blue,
+      .bento-bottom-coral,
+      .bento-bottom-violet,
+      .bento-bottom-amber {
+        grid-column: span 12;
+      }
+      .rotator-card {
+        min-height: 265px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1633,6 +1794,7 @@
         <li><a href="#etkinlikler">Oyunlar</a></li>
         <li><a href="harf-studyosu.html" class="nav-tool-pill">✍️ Harf Yazımı</a></li>
         <li><a href="harf-birlestirme-atolyesi.html" class="nav-tool-pill">🧩 Harf Birleştirme</a></li>
+        <li><a href="calisma-kagidi-ureticisi.html" class="nav-tool-pill">📄 Çalışma Kağıdı</a></li>
         <li><a href="tahta-yarismasi.html" class="nav-tool-pill">🎯 Tahta Yarışması</a></li>
         <li><a href="#ogrenci-araclari">İsim &amp; Ayraç</a></li>
         <li><a href="sozluk.html" class="nav-dict-btn">📖 Sesli Sözlük</a></li>
@@ -1655,6 +1817,7 @@
             <a href="tahta-yarismasi.html" class="btn" style="background: linear-gradient(135deg, #1649D8 0%, #1E3A8A 100%); color: #FFFFFF; box-shadow: 0 8px 20px rgba(22, 73, 216, 0.28);">🎯 Tahta Yarışması &amp; Çark</a>
             <a href="harf-studyosu.html" class="btn" style="background: var(--cyan); color: #FFFFFF; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);">✍️ Müstakil Harf Yazımı</a>
             <a href="harf-birlestirme-atolyesi.html" class="btn" style="background: #0F766E; color: #FFFFFF; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);">🧩 Harf Birleştirme</a>
+            <a href="calisma-kagidi-ureticisi.html" class="btn" style="background: #7C3AED; color: #FFFFFF; box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);">📄 Çalışma Kağıdı Üreticisi</a>
             <a href="#siniflar" class="btn btn-outline" style="border-color: var(--blue); color: var(--blue);">📚 Sınıfını Seç ve Başla</a>
           </div>
 
@@ -1698,7 +1861,7 @@
     <!-- MORPA ESİNTİLİ 5 ADIMDA BAŞARI ŞERİDİ -->
     <section class="steps-showcase-section">
       <div class="container">
-        <h2 class="steps-heading">AUK Portal ile <span>5 Adımda Başarı!</span></h2>
+        <h2 class="steps-heading">Sınıf İçi Ders Akışı ve Öğrenci Araçları</h2>
         <div class="steps-grid-5">
           <a href="harf-studyosu.html" class="step-card-5">
             <div class="step-icon-badge" style="background: #ECFEFF; color: #0E7490;">✍️</div>
@@ -1733,56 +1896,114 @@
       </div>
     </section>
 
-    <!-- 2026 MODERN BENTO GRID ÖNE ÇIKAN ARAÇLAR VİTRİNİ -->
+    <!-- DÖNÜŞÜMLÜ BANNER & RENKLİ BENTO VİTRİN -->
     <section class="bento-showcase-section">
       <div class="container">
         <div class="bento-grid">
-          <article class="bento-tile bento-featured">
-            <div>
-              <div class="bento-tag">🔊 SESLİ TELAFUZ • OKUNUŞ • ARAPÇA KLAVYE</div>
-              <h3>5–8. Sınıf Sesli Arapça–Türkçe Sözlük</h3>
-              <p>Ders kitaplarındaki kelimelerin harekeli yazılışını, Türkçe okunuşunu ve net telaffuzunu anında dinleyin; akıllı tahta moduyla sınıfta kullanın.</p>
+          <div class="rotator-card" id="heroBannerRotator" data-slide="0" onmouseenter="pauseBannerRotator()" onmouseleave="resumeBannerRotator()">
+            <div class="rotator-top-row">
+              <span class="rotator-pill" id="rotatorPill">🔊 SESLİ TELAFUZ • OKUNUŞ • ARAPÇA KLAVYE</span>
+              <div class="rotator-controls">
+                <button type="button" class="rotator-nav-btn" onclick="prevBannerSlide()" aria-label="Önceki tanıtım">‹</button>
+                <button type="button" class="rotator-nav-btn" onclick="nextBannerSlide()" aria-label="Sonraki tanıtım">›</button>
+              </div>
             </div>
-            <a href="sozluk.html" class="bento-cta-light">📖 Sözlüğü Şimdi Aç →</a>
-            <span class="bento-watermark">عربي</span>
-          </article>
+
+            <div class="rotator-body">
+              <h3 id="rotatorTitle">5–8. Sınıf Sesli Arapça–Türkçe Sözlük</h3>
+              <p id="rotatorDesc">Ders kitaplarındaki kelimelerin harekeli yazılışını, Türkçe okunuşunu ve net telaffuzunu anında dinleyin; akıllı tahta moduyla sınıfta kullanın.</p>
+              <div class="rotator-arabic-badge">
+                <span class="rotator-arabic-word" id="rotatorArabic">قَامُوسٌ عَرَبِيٌّ</span>
+                <span class="rotator-arabic-tr" id="rotatorArabicTr">Kāmûs-ı Arabî • Sözlük</span>
+              </div>
+            </div>
+
+            <div class="rotator-footer-row">
+              <div class="rotator-dots" id="rotatorDots">
+                <button type="button" class="rotator-dot active" onclick="goBannerSlide(0)" aria-label="1. slayt"></button>
+                <button type="button" class="rotator-dot" onclick="goBannerSlide(1)" aria-label="2. slayt"></button>
+                <button type="button" class="rotator-dot" onclick="goBannerSlide(2)" aria-label="3. slayt"></button>
+                <button type="button" class="rotator-dot" onclick="goBannerSlide(3)" aria-label="4. slayt"></button>
+                <button type="button" class="rotator-dot" onclick="goBannerSlide(4)" aria-label="5. slayt"></button>
+              </div>
+              <a href="sozluk.html" class="rotator-cta" id="rotatorCta">📖 Sözlüğü Şimdi Aç →</a>
+            </div>
+
+            <span class="rotator-watermark" id="rotatorWatermark">قَامُوس</span>
+          </div>
 
           <div class="bento-side-col">
-            <article class="bento-tile bento-mini-tile">
+            <article class="bento-tile bento-side-cyan">
               <div>
                 <div class="bento-tag bento-tag-cyan">✍️ YUMUŞAK KALEM • 4 FONT</div>
                 <h4>Müstakil Harf Yazım Stüdyosu</h4>
                 <p class="bento-desc">28 harfin müstakil yazılışını, harekelerini ve kalem yönünü animasyonla izleyin; tuvalde çalışın.</p>
               </div>
-              <a href="harf-studyosu.html" class="bento-link-pill" style="color: #0E7490;">Stüdyoyu Aç →</a>
+              <div class="bento-tile-footer">
+                <a href="harf-studyosu.html" class="bento-link-pill" style="color: #0E7490;">Stüdyoyu Aç →</a>
+                <span class="bento-ar-mini" style="color: #0E7490;">حُرُوفٌ</span>
+              </div>
             </article>
 
-            <article class="bento-tile bento-mini-tile">
+            <article class="bento-tile bento-side-teal">
               <div>
                 <div class="bento-tag bento-tag-teal">🧩 AYRIK → BİTİŞİK • SANAL KLAVYE</div>
                 <h4>Harf Birleştirme Atölyesi</h4>
                 <p class="bento-desc">Ayrık harfleri ekranda açın, tahtada birleştirme kontrolü ve sanal klavyeyle uygulayın.</p>
               </div>
-              <a href="harf-birlestirme-atolyesi.html" class="bento-link-pill" style="color: #0F766E;">Atölyeyi Aç →</a>
+              <div class="bento-tile-footer">
+                <a href="harf-birlestirme-atolyesi.html" class="bento-link-pill" style="color: #0F766E;">Atölyeyi Aç →</a>
+                <span class="bento-ar-mini" style="color: #0F766E;">تَرْكِيبُ الْحُرُوفِ</span>
+              </div>
             </article>
           </div>
 
-          <article class="bento-tile bento-bottom-tile">
+          <article class="bento-tile bento-bottom-blue">
             <div>
-              <div class="bento-tag bento-tag-blue">🎯 AKILLI TAHTA &amp; ŞUBE ÇARKLARI</div>
-              <h4>Tahta Yarışması ve Öğrenci Seçme Çarkları</h4>
-              <p class="bento-desc">Sınıf içi takım yarışmaları ve şube bazlı öğrenci seçme çarklarıyla derslere hızlı ivme kazandırın.</p>
+              <div class="bento-tag bento-tag-blue">🎯 AKILLI TAHTA &amp; ÇARK</div>
+              <h4>Tahta Yarışması</h4>
+              <p class="bento-desc">Takım yarışmaları ve şube öğrenci seçme çarkları.</p>
             </div>
-            <a href="tahta-yarismasi.html" class="bento-link-pill">Tahta Yarışmasına Git →</a>
+            <div class="bento-tile-footer">
+              <a href="tahta-yarismasi.html" class="bento-link-pill" style="color: var(--blue);">Yarışmayı Aç →</a>
+              <span class="bento-ar-mini" style="color: var(--blue);">مُسَابَقَةٌ</span>
+            </div>
           </article>
 
-          <article class="bento-tile bento-bottom-tile">
+          <article class="bento-tile bento-bottom-violet">
             <div>
-              <div class="bento-tag bento-tag-coral">🔖 İSİM ÇEVİRİCİ &amp; KİTAP AYRACI</div>
-              <h4>Öğrenci Köşesi ve 18 Aralık Ayracı</h4>
-              <p class="bento-desc">Öğrenciler kendi adını Arapça harflerle görsün, harflerine ayrılsın ve yazdırılabilir kitap ayracını hazırlasın.</p>
+              <div class="bento-tag" style="background:#FFFFFF; color:#6D28D9; border:1px solid #DDD6FE;">📄 A4 &amp; CEVAP ANAHTARI</div>
+              <h4>Çalışma Kağıdı Üreticisi</h4>
+              <p class="bento-desc">Noktalı çizim, birleştirme ve eşleştirme A4 kağıdı.</p>
             </div>
-            <a href="#ogrenci-araclari" class="bento-link-pill" style="color: #C2410C;">Öğrenci Köşesine Git →</a>
+            <div class="bento-tile-footer">
+              <a href="calisma-kagidi-ureticisi.html" class="bento-link-pill" style="color: #6D28D9;">Üreticiyi Aç →</a>
+              <span class="bento-ar-mini" style="color: #6D28D9;">وَرَقَةُ عَمَلٍ</span>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-bottom-coral">
+            <div>
+              <div class="bento-tag bento-tag-coral">🔖 İSİM &amp; KİTAP AYRACI</div>
+              <h4>Öğrenci Köşesi</h4>
+              <p class="bento-desc">Arapça isim çevirici ve 18 Aralık kitap ayracı.</p>
+            </div>
+            <div class="bento-tile-footer">
+              <a href="#ogrenci-araclari" class="bento-link-pill" style="color: #C2410C;">Köşeye Git →</a>
+              <span class="bento-ar-mini" style="color: #C2410C;">فَاصِلٌ</span>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-bottom-amber">
+            <div>
+              <div class="bento-tag" style="background:#FFFFFF; color:#B45309; border:1px solid #FDE68A;">📚 ÜNİTE ETKİNLİKLERİ</div>
+              <h4>Sınıf &amp; Ünite Listesi</h4>
+              <p class="bento-desc">5–8. sınıf Wordwall oyunları ve çalışma kağıtları.</p>
+            </div>
+            <div class="bento-tile-footer">
+              <a href="#siniflar" class="bento-link-pill" style="color: #B45309;">Sınıflara Git →</a>
+              <span class="bento-ar-mini" style="color: #B45309;">دُرُوسٌ</span>
+            </div>
           </article>
         </div>
       </div>
@@ -1939,6 +2160,130 @@
   <script src="sozluk.js"></script>
 
   <script>
+
+    // =========================================================================
+    // DÖNÜŞÜMLÜ ÖNE ÇIKAN BANNER (SÖZLÜK / HARF STÜDYOSU / ATÖLYE / YARIŞMA)
+    // =========================================================================
+    const heroSlides = [
+      {
+        pill: "🔊 SESLİ TELAFUZ • OKUNUŞ • ARAPÇA KLAVYE",
+        title: "5–8. Sınıf Sesli Arapça–Türkçe Sözlük",
+        desc: "Ders kitaplarındaki kelimelerin harekeli yazılışını, Türkçe okunuşunu ve net telaffuzunu anında dinleyin; akıllı tahta moduyla sınıfta kullanın.",
+        arabic: "قَامُوسٌ عَرَبِيٌّ",
+        arabicTr: "Kāmûs-ı Arabî • Sesli Müfredat Sözlüğü",
+        watermark: "قَامُوس",
+        ctaText: "📖 Sözlüğü Şimdi Aç →",
+        ctaHref: "sozluk.html",
+        ctaBg: "#F25C38"
+      },
+      {
+        pill: "✍️ YUMUŞAK KALEM • 4 FONT • ADIM ADIM ANİMASYON",
+        title: "Müstakil Arap Harfleri Yazım Stüdyosu",
+        desc: "28 Arap harfinin müstakil yazılışını, harekeli hallerini ve kalem yönünü animasyonla izleyin; tuvalde pratik yapın.",
+        arabic: "خَطُّ الْحُرُوفِ",
+        arabicTr: "Hattü'l-Hurûf • Harf Yazım Stüdyosu",
+        watermark: "حُرُوف",
+        ctaText: "✍️ Harf Stüdyosunu Aç →",
+        ctaHref: "harf-studyosu.html",
+        ctaBg: "#06B6D4"
+      },
+      {
+        pill: "🧩 SÖZLÜK KELİMELERİ • SANAL KLAVYE • TAHTA UYGULAMASI",
+        title: "Arapça Harf Birleştirme Atölyesi",
+        desc: "Sözlükteki ayrık harfleri ekranda görün, öğrenciler tahtada birleştirsin; birleştirme kontrolü ve sanal klavyeyle canlı deneyin.",
+        arabic: "تَرْكِيبُ الْكَلِمَاتِ",
+        arabicTr: "Terkîbü'l-Kelimât • Harf Birleştirme",
+        watermark: "تَرْكِيب",
+        ctaText: "🧩 Birleştirme Atölyesini Aç →",
+        ctaHref: "harf-birlestirme-atolyesi.html",
+        ctaBg: "#0D9488"
+      },
+      {
+        pill: "🎯 AKILLI TAHTA • ŞUBE ÇARKLARI • TAKIM PUANI",
+        title: "Sınıf İçi Tahta Yarışması ve Çarklar",
+        desc: "Şube öğrenci seçme çarkları ve akıllı tahta yarışma ekranıyla derslere hareket ve rekabet katın.",
+        arabic: "مُسَابَقَةُ الْفَصْلِ",
+        arabicTr: "Müsâbakatü'l-Fasl • Sınıf Yarışması",
+        watermark: "مُسَابَقَة",
+        ctaText: "🎯 Tahta Yarışmasını Aç →",
+        ctaHref: "tahta-yarismasi.html",
+        ctaBg: "#F59E0B"
+      },
+      {
+        pill: "📄 A4 PDF • NOKTALI ÇİZGİ • CEVAP ANAHTARI",
+        title: "Etkileşimli A4 Çalışma Kağıdı Üreticisi",
+        desc: "5–8. sınıf ünitelerinden seçtiğiniz kelimelerle noktalı harf çizimi, birleştirme, eşleştirme ve cevap anahtarlı A4 kağıt hazırlayın.",
+        arabic: "وَرَقَةُ عَمَلٍ",
+        arabicTr: "Varakatü Amel • A4 Çalışma Kağıdı",
+        watermark: "وَرَقَة",
+        ctaText: "📄 Çalışma Kağıdını Aç →",
+        ctaHref: "calisma-kagidi-ureticisi.html",
+        ctaBg: "#7C3AED"
+      }
+    ];
+
+    let activeBannerIdx = 0;
+    let bannerTimerId = null;
+
+    function renderBannerSlide(index) {
+      const len = heroSlides.length;
+      activeBannerIdx = ((index % len) + len) % len;
+      const slide = heroSlides[activeBannerIdx];
+      const card = document.getElementById("heroBannerRotator");
+      if (!card) return;
+
+      card.setAttribute("data-slide", String(activeBannerIdx));
+      document.getElementById("rotatorPill").textContent = slide.pill;
+      document.getElementById("rotatorTitle").textContent = slide.title;
+      document.getElementById("rotatorDesc").textContent = slide.desc;
+      document.getElementById("rotatorArabic").textContent = slide.arabic;
+      document.getElementById("rotatorArabicTr").textContent = slide.arabicTr;
+      document.getElementById("rotatorWatermark").textContent = slide.watermark;
+
+      const cta = document.getElementById("rotatorCta");
+      cta.textContent = slide.ctaText;
+      cta.href = slide.ctaHref;
+      cta.style.background = slide.ctaBg;
+
+      const dots = document.querySelectorAll("#rotatorDots .rotator-dot");
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === activeBannerIdx));
+    }
+
+    function nextBannerSlide() {
+      renderBannerSlide(activeBannerIdx + 1);
+      restartBannerTimer();
+    }
+
+    function prevBannerSlide() {
+      renderBannerSlide(activeBannerIdx - 1);
+      restartBannerTimer();
+    }
+
+    function goBannerSlide(idx) {
+      renderBannerSlide(idx);
+      restartBannerTimer();
+    }
+
+    function pauseBannerRotator() {
+      if (bannerTimerId) {
+        clearInterval(bannerTimerId);
+        bannerTimerId = null;
+      }
+    }
+
+    function resumeBannerRotator() {
+      restartBannerTimer();
+    }
+
+    function restartBannerTimer() {
+      pauseBannerRotator();
+      bannerTimerId = setInterval(() => {
+        renderBannerSlide(activeBannerIdx + 1);
+      }, 5500);
+    }
+
+    restartBannerTimer();
+
     function goToDictionarySearch(e) {
       e.preventDefault();
       const q = document.getElementById('heroDictQuery').value.trim();
