@@ -1552,7 +1552,7 @@
           <div class="word-toolbar">
             <span class="field-label">Ünite Kelimeleri (tıklayarak seçin)</span>
             <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-              <button type="button" class="btn-mini" onclick="fillTwoPagesWords(32)">2 Sayfa Seç (32)</button>
+              <button type="button" class="btn-mini" onclick="fillTwoPagesWords(40)">2 Sayfa Seç (40)</button>
               <button type="button" class="btn-mini" onclick="selectAllUnitWords()">Üniteyi Seç</button>
               <button type="button" class="btn-mini" onclick="clearSelectedWords()">Temizle</button>
             </div>
@@ -1766,8 +1766,9 @@
                 <option value="8">8 Kelime (Tek Sayfa)</option>
                 <option value="16">16 Kelime (Tam 1 Sayfa)</option>
                 <option value="24">24 Kelime (Ön + Arka Yüz)</option>
-                <option value="32" selected>32 Kelime (2 Sayfa Tam Dolu • 16+16)</option>
-                <option value="40">40 Kelime (2 Sayfa Yoğun • 20+20)</option>
+                <option value="32">32 Kelime (2 Sayfa Tam Dolu • 16+16)</option>
+                <option value="40" selected>40 Kelime (2 Sayfa Yoğun • 20+20)</option>
+                <option value="48">48 Kelime (2 Sayfa Çok Yoğun • 24+24)</option>
                 <option value="999">Seçili Tüm Kelimeler</option>
               </select>
             </div>
@@ -2189,7 +2190,7 @@
           showHareke: true,
           showStudentInfo: true,
           includeAnswerKey: false,
-          maxWordsPerSection: 32
+          maxWordsPerSection: 40
         },
         shuffleSeed: 17
       };
@@ -2590,7 +2591,7 @@
       if (statLet) statLet.textContent = String(activeLetters.length);
       if (statWrd) statWrd.textContent = String(activeWords.length);
       const hasSeparateJoinPage = Boolean(sec.joining && activeWords.length > 0 && appState.settings.separateJoinSheet);
-      const perPageJoinCap = activeWords.length > 32 ? 20 : 16;
+      const perPageJoinCap = activeWords.length > 40 ? 24 : (activeWords.length > 32 ? 20 : 16);
       const backJoinWords = (sec.joining && activeWords.length > perPageJoinCap) ? activeWords.slice(perPageJoinCap, perPageJoinCap * 2) : [];
       const hasBackJoinPage = backJoinWords.length > 0;
       const totalSheets = (hasTwoLetterPages ? 2 : 1) + (hasSeparateJoinPage ? 1 : 0) + (hasBackJoinPage ? 1 : 0) + (appState.settings.includeAnswerKey ? 1 : 0);
@@ -3030,7 +3031,7 @@
       saveState();
     }
 
-    function fillTwoPagesWords(targetCount = 32) {
+    function fillTwoPagesWords(targetCount = 40) {
       const pool = getAllWords();
       const ordered = [];
       const seen = new Set();
