@@ -948,152 +948,171 @@
   
     /* MORPA ESİNTİLİ SINIF SEÇİCİ ŞERİDİ & 5 ADIMDA BAŞARI */
     .quick-grade-bar {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFF 55%, #FFF9F5 100%);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 18px 24px;
-      margin: 26px auto 0;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .qg-side-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 175px;
-    }
-
-    .qg-side-info.right {
-      justify-content: flex-end;
-      text-align: right;
-    }
-
-    .qg-side-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--blue-soft);
-      color: var(--blue);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .qg-side-info strong {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .qg-side-info span {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .qg-circles-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 28px auto 0;
     }
 
     .quick-grade-item {
-      width: 84px;
-      height: 88px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 1.8px solid #E2E8F0;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 18px 20px;
+      border: 1.8px solid transparent;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 1px;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
       font-family: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
     }
 
     .quick-grade-item:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
     }
 
-    .quick-grade-item .qg-ar {
-      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1.1;
+    .qg-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .qg-top-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       opacity: 0.85;
     }
 
+    .qg-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
     .quick-grade-item .qg-num {
-      font-size: 1.5rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      line-height: 1.05;
+      line-height: 1.1;
     }
 
     .quick-grade-item .qg-sub {
-      font-size: 0.65rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      letter-spacing: -0.01em;
     }
 
-    .quick-grade-item[data-qg="5"] .qg-num,
-    .quick-grade-item[data-qg="5"] .qg-ar { color: #0891B2; }
-    .quick-grade-item[data-qg="6"] .qg-num,
-    .quick-grade-item[data-qg="6"] .qg-ar { color: var(--coral); }
-    .quick-grade-item[data-qg="7"] .qg-num,
-    .quick-grade-item[data-qg="7"] .qg-ar { color: var(--blue); }
-    .quick-grade-item[data-qg="8"] .qg-num,
-    .quick-grade-item[data-qg="8"] .qg-ar { color: #D97706; }
+    .qg-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
 
+    .qg-arrow-badge {
+      position: relative;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .quick-grade-item:hover .qg-arrow-badge {
+      transform: translateX(2px);
+    }
+
+    .qg-watermark {
+      position: absolute;
+      right: 12px;
+      bottom: -8px;
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 3.35rem;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.14;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      direction: rtl;
+    }
+
+    /* 5. SINIF - TURKUAZ / CYAN TONU */
+    .quick-grade-item[data-qg="5"] {
+      background: linear-gradient(135deg, #ECFAFD 0%, #CFFAFE 100%);
+      border-color: #A5F3FC;
+      color: #0E7490;
+    }
+    .quick-grade-item[data-qg="5"] .qg-watermark { color: #0891B2; }
     .quick-grade-item.active[data-qg="5"] {
       border-color: var(--cyan);
-      background: var(--cyan-soft);
-      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.22);
+      box-shadow: 0 12px 26px rgba(6, 182, 212, 0.24);
     }
 
+    /* 6. SINIF - MERCAN / CORAL TONU */
+    .quick-grade-item[data-qg="6"] {
+      background: linear-gradient(135deg, #FFF1ED 0%, #FFE4DC 100%);
+      border-color: #FECACA;
+      color: #C2410C;
+    }
+    .quick-grade-item[data-qg="6"] .qg-watermark { color: var(--coral); }
     .quick-grade-item.active[data-qg="6"] {
       border-color: var(--coral);
-      background: var(--coral-soft);
-      box-shadow: 0 8px 20px rgba(242, 92, 56, 0.22);
+      box-shadow: 0 12px 26px rgba(242, 92, 56, 0.24);
     }
 
+    /* 7. SINIF - MAVİ / BLUE TONU */
+    .quick-grade-item[data-qg="7"] {
+      background: linear-gradient(135deg, #EEF3FF 0%, #DBEAFE 100%);
+      border-color: #BFDBFE;
+      color: var(--blue);
+    }
+    .quick-grade-item[data-qg="7"] .qg-watermark { color: var(--blue); }
     .quick-grade-item.active[data-qg="7"] {
       border-color: var(--blue);
-      background: var(--blue-soft);
-      box-shadow: 0 8px 20px rgba(22, 73, 216, 0.22);
+      box-shadow: 0 12px 26px rgba(22, 73, 216, 0.24);
     }
 
+    /* 8. SINIF - ALTIN / AMBER TONU */
+    .quick-grade-item[data-qg="8"] {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border-color: #FDE68A;
+      color: #B45309;
+    }
+    .quick-grade-item[data-qg="8"] .qg-watermark { color: #D97706; }
     .quick-grade-item.active[data-qg="8"] {
       border-color: var(--gold);
-      background: var(--gold-soft);
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.22);
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.24);
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .quick-grade-bar {
-        flex-direction: column;
-        text-align: center;
-        padding: 18px 16px;
+        grid-template-columns: repeat(2, 1fr);
       }
-      .qg-side-info,
-      .qg-side-info.right {
-        justify-content: center;
-        text-align: center;
-        min-width: 0;
+    }
+
+    @media (max-width: 540px) {
+      .quick-grade-bar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .quick-grade-item {
+        padding: 15px 18px;
       }
     }
 
@@ -1603,44 +1622,57 @@
 
       <div class="container">
         <div class="quick-grade-bar" role="group" aria-label="Hızlı Sınıf Seçimi">
-          <div class="qg-side-info">
-            <span class="qg-side-badge">🎓</span>
-            <div>
-              <strong>Hızlı Sınıf Seçimi</strong>
-              <span>Kademeye anında in</span>
+          <button type="button" class="quick-grade-item active" data-qg="5" onclick="jumpToGrade('5')">
+            <div class="qg-content">
+              <span class="qg-top-tag">Hızlı Geçiş</span>
+              <div class="qg-title-row">
+                <span class="qg-num">5.</span>
+                <span class="qg-sub">Sınıf</span>
+              </div>
+              <span class="qg-hint">5A–5G Çarklar &amp; Üniteler</span>
             </div>
-          </div>
+            <span class="qg-arrow-badge">→</span>
+            <span class="qg-watermark">الْخَامِسُ</span>
+          </button>
 
-          <div class="qg-circles-group">
-            <button type="button" class="quick-grade-item active" data-qg="5" onclick="jumpToGrade('5')">
-              <span class="qg-ar">الْخَامِسُ</span>
-              <span class="qg-num">5.</span>
-              <span class="qg-sub">SINIF</span>
-            </button>
-            <button type="button" class="quick-grade-item" data-qg="6" onclick="jumpToGrade('6')">
-              <span class="qg-ar">السَّادِسُ</span>
-              <span class="qg-num">6.</span>
-              <span class="qg-sub">SINIF</span>
-            </button>
-            <button type="button" class="quick-grade-item" data-qg="7" onclick="jumpToGrade('7')">
-              <span class="qg-ar">السَّابِعُ</span>
-              <span class="qg-num">7.</span>
-              <span class="qg-sub">SINIF</span>
-            </button>
-            <button type="button" class="quick-grade-item" data-qg="8" onclick="jumpToGrade('8')">
-              <span class="qg-ar">الثَّامِنُ</span>
-              <span class="qg-num">8.</span>
-              <span class="qg-sub">SINIF</span>
-            </button>
-          </div>
-
-          <div class="qg-side-info right">
-            <div>
-              <strong>Çarklar &amp; Etkinlikler</strong>
-              <span>Ünite oyunlarına geç →</span>
+          <button type="button" class="quick-grade-item" data-qg="6" onclick="jumpToGrade('6')">
+            <div class="qg-content">
+              <span class="qg-top-tag">Hızlı Geçiş</span>
+              <div class="qg-title-row">
+                <span class="qg-num">6.</span>
+                <span class="qg-sub">Sınıf</span>
+              </div>
+              <span class="qg-hint">6A–6B Çarklar &amp; Üniteler</span>
             </div>
-            <span class="qg-side-badge" style="background: var(--gold-soft); color: #B45309;">🎯</span>
-          </div>
+            <span class="qg-arrow-badge">→</span>
+            <span class="qg-watermark">السَّادِسُ</span>
+          </button>
+
+          <button type="button" class="quick-grade-item" data-qg="7" onclick="jumpToGrade('7')">
+            <div class="qg-content">
+              <span class="qg-top-tag">Hızlı Geçiş</span>
+              <div class="qg-title-row">
+                <span class="qg-num">7.</span>
+                <span class="qg-sub">Sınıf</span>
+              </div>
+              <span class="qg-hint">7A–7D Çarklar &amp; Üniteler</span>
+            </div>
+            <span class="qg-arrow-badge">→</span>
+            <span class="qg-watermark">السَّابِعُ</span>
+          </button>
+
+          <button type="button" class="quick-grade-item" data-qg="8" onclick="jumpToGrade('8')">
+            <div class="qg-content">
+              <span class="qg-top-tag">Hızlı Geçiş</span>
+              <div class="qg-title-row">
+                <span class="qg-num">8.</span>
+                <span class="qg-sub">Sınıf</span>
+              </div>
+              <span class="qg-hint">Metinler &amp; Tekrar Oyunları</span>
+            </div>
+            <span class="qg-arrow-badge">→</span>
+            <span class="qg-watermark">الثَّامِنُ</span>
+          </button>
         </div>
       </div>
     </section>
