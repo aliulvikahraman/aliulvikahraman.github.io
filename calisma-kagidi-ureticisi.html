@@ -1359,19 +1359,58 @@
       }
     }
   
-    /* 14 Harf Ön/Arka Yüz Sığdırma Düzeni */
-    .trace-row { gap: 3px !important; margin-bottom: 3px !important; break-inside: avoid; page-break-inside: avoid; }
-    .trace-cell { height: 32px !important; border-radius: 5px !important; }
-    .trace-glyph { font-size: 20px !important; }
+    /* 14 Harf Ön/Arka Yüz Otomatik Ölçekleme Düzeni */
+    .a4-sheet.has-letter-scale {
+      height: 1123px;
+      padding: 20px 26px;
+      gap: 12px;
+    }
+    .a4-sheet.has-letter-scale .ws-section {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .a4-sheet.has-letter-scale .tracing-list {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .a4-sheet.has-letter-scale .tracing-row {
+      flex: 1 1 0;
+      min-height: 44px;
+      max-height: 62px;
+      gap: 5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .a4-sheet.has-letter-scale .trace-cell {
+      height: 100%;
+      min-height: 42px;
+      border-radius: 7px;
+    }
+    .a4-sheet.has-letter-scale .trace-model-char,
+    .a4-sheet.has-letter-scale .trace-guide-char {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    }
     @media print {
-      @page { size: A4 portrait; margin: 6mm 7mm; }
-      .a4-sheet { padding: 0 !important; }
-      .sheet-header { margin-bottom: 6px !important; padding-bottom: 5px !important; }
-      .student-bar { margin-bottom: 6px !important; padding: 5px 8px !important; }
-      .section-heading { margin-bottom: 5px !important; font-size: 12px !important; }
-      .trace-row { gap: 2.5px !important; margin-bottom: 2.5px !important; }
-      .trace-cell { height: 29px !important; border-radius: 4px !important; }
-      .trace-glyph { font-size: 18px !important; }
+      @page { size: A4 portrait; margin: 7mm 8mm; }
+      .a4-sheet.has-letter-scale {
+        height: 282mm !important;
+        min-height: 282mm !important;
+        padding: 0 !important;
+        gap: 8px !important;
+      }
+      .a4-sheet.has-letter-scale .trace-row {
+        min-height: 0 !important;
+        max-height: none !important;
+        gap: 4px !important;
+      }
+      .a4-sheet.has-letter-scale .trace-cell {
+        min-height: 0 !important;
+      }
     }
 
   </style>
@@ -2501,7 +2540,7 @@
         : ``;
 
       const page1Html = `
-        <article class="a4-sheet ${fontClass}" id="a4-page-1">
+        <article class="a4-sheet ${fontClass} ${(sec.tracing && page1Letters.length >= 8) ? `has-letter-scale` : ``}" id="a4-page-1">
           <div class="sheet-top-bar">
             <div class="sheet-brand">
               <div class="sheet-emblem" aria-hidden="true">أ ب</div>
@@ -2515,8 +2554,8 @@
           ${studentRowHtml}
           ${sheetBodyHtml}
           <div class="sheet-footer">
-            <span>Ali Ulvi Kahraman • Arapça Eğitim Portalı</span>
-            <span>Başarılar Dileriz • Ön Yüz (Sayfa 1)</span>
+            <span>Arapça Çalışma Kağıdı Üreticisi</span>
+            <span>aliulvikahraman.com.tr</span>
           </div>
         </article>
       `;
@@ -2526,7 +2565,7 @@
       if (hasTwoLetterPages && enabledCount > 0) {
         const page2Num = 2;
         backLetterPageHtml = `
-          <article class="a4-sheet answer-sheet ${fontClass}" id="a4-page-letters-2">
+          <article class="a4-sheet answer-sheet ${fontClass} has-letter-scale" id="a4-page-letters-2">
             <div class="sheet-top-bar">
               <div class="sheet-brand">
                 <div class="sheet-emblem" aria-hidden="true">أ ب</div>
@@ -2540,7 +2579,7 @@
             ${buildTracingSectionHtml(page2Letters, 1)}
             <div class="sheet-footer">
               <span>Ali Ulvi Kahraman • Arapça Eğitim Portalı</span>
-              <span>Başarılar Dileriz • Sayfa ${page2Num}</span>
+              <span>aliulvikahraman.com.tr</span>
             </div>
           </article>
         `;
