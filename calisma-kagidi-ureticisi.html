@@ -1413,28 +1413,45 @@
       }
     }
 
-    /* 2 Sayfa Arkalı Önlü (16 + 16 = 32 Kelime) Sığdırma Düzeni */
+    /* 2 Sayfa Arkalı Önlü (16 + 16 = 32 Kelime) Tam Sayfa Yayılım Düzeni */
     .a4-sheet.has-compact-join {
       height: 1123px;
-      padding: 20px 26px;
-      gap: 10px;
+      padding: 22px 28px;
+      gap: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .a4-sheet.has-compact-join .ws-section {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
     .a4-sheet.has-compact-join .join-grid {
-      gap: 7px 10px;
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 9px 12px;
     }
     .a4-sheet.has-compact-join .join-item {
-      padding: 6px 8px;
-      gap: 4px;
-      border-radius: 8px;
+      padding: 7px 10px;
+      gap: 6px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
     }
     .a4-sheet.has-compact-join .letter-tile {
-      min-width: 24px;
-      height: 27px;
-      font-size: 1.12rem;
+      min-width: 26px;
+      height: 30px;
+      font-size: 1.2rem;
     }
     .a4-sheet.has-compact-join .join-write-box {
-      height: 30px;
-      padding: 0 8px;
+      flex: 1 1 auto;
+      min-height: 34px;
+      padding: 0 10px;
     }
     @media print {
       .a4-sheet.has-compact-join {
@@ -1444,13 +1461,13 @@
         gap: 8px !important;
       }
       .a4-sheet.has-compact-join .join-grid {
-        gap: 5px 8px !important;
+        gap: 7px 10px !important;
       }
       .a4-sheet.has-compact-join .join-item {
-        padding: 4px 7px !important;
+        padding: 6px 8px !important;
       }
       .a4-sheet.has-compact-join .join-write-box {
-        height: 27px !important;
+        min-height: 30px !important;
       }
     }
 
@@ -1750,6 +1767,7 @@
                 <option value="16">16 Kelime (Tam 1 Sayfa)</option>
                 <option value="24">24 Kelime (Ön + Arka Yüz)</option>
                 <option value="32" selected>32 Kelime (2 Sayfa Tam Dolu • 16+16)</option>
+                <option value="40">40 Kelime (2 Sayfa Yoğun • 20+20)</option>
                 <option value="999">Seçili Tüm Kelimeler</option>
               </select>
             </div>
@@ -2572,7 +2590,8 @@
       if (statLet) statLet.textContent = String(activeLetters.length);
       if (statWrd) statWrd.textContent = String(activeWords.length);
       const hasSeparateJoinPage = Boolean(sec.joining && activeWords.length > 0 && appState.settings.separateJoinSheet);
-      const backJoinWords = (sec.joining && activeWords.length > 16) ? activeWords.slice(16, 32) : [];
+      const perPageJoinCap = activeWords.length > 32 ? 20 : 16;
+      const backJoinWords = (sec.joining && activeWords.length > perPageJoinCap) ? activeWords.slice(perPageJoinCap, perPageJoinCap * 2) : [];
       const hasBackJoinPage = backJoinWords.length > 0;
       const totalSheets = (hasTwoLetterPages ? 2 : 1) + (hasSeparateJoinPage ? 1 : 0) + (hasBackJoinPage ? 1 : 0) + (appState.settings.includeAnswerKey ? 1 : 0);
       if (statPgs) statPgs.textContent = `${totalSheets} A4`;
@@ -2597,7 +2616,7 @@
         }
 
         // 2. Harf Birleştirme (Isolated -> Joined) — Ön Yüz (en fazla 16 kelime; 17-32 arası arka yüze geçer)
-        const page1JoinWords = activeWords.slice(0, 16);
+        const page1JoinWords = activeWords.slice(0, perPageJoinCap);
         if (sec.joining && page1JoinWords.length > 0 && !appState.settings.separateJoinSheet) {
           const cardsHtml = [];
           for (let i = 0; i < page1JoinWords.length; i++) {
@@ -2734,7 +2753,7 @@
         : ``;
 
       const page1Html = `
-        <article class="a4-sheet ${fontClass} ${(sec.tracing && page1Letters.length >= 8) ? `has-letter-scale` : ``}" id="a4-page-1">
+        <article class="a4-sheet ${fontClass} ${(sec.tracing && page1Letters.length >= 8) ? `has-letter-scale` : ``} ${(!sec.tracing && !sec.splitting && !sec.matching && sec.joining && page1JoinWords.length >= 9) ? `has-compact-join` : ``}" id="a4-page-1">
           <div class="sheet-top-bar">
             <div class="sheet-brand">
               <div class="sheet-emblem" aria-hidden="true">أ ب</div>
@@ -2888,7 +2907,7 @@
                   <p>${escapeHtml(appState.settings.subtitle || `Ali Ulvi Kahraman • Arapça Eğitim Portalı`)}</p>
                 </div>
               </div>
-              <span class="sheet-meta-pill">${escapeHtml(gradeBadgeText)} • Arka Yüz (17–${16 + backJoinWords.length}. Kelime)</span>
+              <span class="sheet-meta-pill">${escapeHtml(gradeBadgeText)} • Arka Yüz (${perPageJoinCap + 1}–${perPageJoinCap + backJoinWords.length}. Kelime)</span>
             </div>
             <section class="ws-section">
               <div class="ws-section-head">
