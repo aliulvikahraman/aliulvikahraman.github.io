@@ -1533,7 +1533,7 @@
         <span class="preset-title">Hazır Şablonlar:</span>
         <button type="button" class="preset-pill" id="preset-5a" onclick="applyPreset('5-harf')">5. Sınıf • Harf Çizimi</button>
         <button type="button" class="preset-pill" id="preset-5b" onclick="applyPreset('5-okul')">5. Sınıf • Sınıfım &amp; Eşya</button>
-        <button type="button" class="preset-pill" id="preset-6" onclick="applyPreset('6-sayilar')">6. Sınıf • Sayılar</button>
+        <button type="button" class="preset-pill" id="preset-6" onclick="applyPreset('6-sayilar')">6. Sınıf • Haydi Okula</button>
         <button type="button" class="preset-pill" id="preset-7" onclick="applyPreset('7-meslek')">7. Sınıf • Meslekler</button>
         <button type="button" class="preset-pill" id="preset-8" onclick="applyPreset('8-tekrar')">8. Sınıf • Genel Tekrar</button>
       </div>
@@ -1839,6 +1839,7 @@
   </footer>
 
   <api-shim></api-shim>
+  <script src="sozluk.js"></script>
   <script>
     // 28 Arabic Letters
     const ARABIC_LETTERS = [
@@ -2156,12 +2157,13 @@
     }
 
     function detectPortalDictionary() {
-      const candidate = window.SOZLUK_VERISI || window.sozlukVerisi || window.sozluk || window.kelimeler;
+      const candidate = (typeof sozlukVerisi !== `undefined` ? sozlukVerisi : null) ||
+        window.SOZLUK_VERISI || window.sozlukVerisi || window.sozluk || window.kelimeler;
       if (Array.isArray(candidate) && candidate.length > 0) {
         const parsed = normalizeExternalDictionary(candidate);
         if (parsed.length > 0) {
-          dictionary = parsed.concat(BUILTIN_DICTIONARY);
-          dictionarySourceLabel = `sozluk.js Bağlı (${parsed.length} Harici + ${BUILTIN_DICTIONARY.length} Müfredat)`;
+          dictionary = parsed;
+          dictionarySourceLabel = `sozluk.js Bağlı (${parsed.length} Müfredat Kelimesi • 5–8. Sınıf)`;
         }
       }
     }
@@ -2227,13 +2229,18 @@
 
     // Helper: Split Arabic word into letter clusters (preserving combining marks)
     function splitArabicClusters(word, keepHareke) {
-      const source = keepHareke ? String(word) : stripHarekeler(word);
+      const cleaned = String(word).split(`/`)[0].trim();
+      const source = keepHareke ? cleaned : stripHarekeler(cleaned);
       const clusters = [];
       const chars = Array.from(source);
+      const skipChars = new Set([`؟`, `?`, `.`, `،`, `!`, `(`, `)`, `ـ`]);
       for (let i = 0; i < chars.length; i++) {
         const ch = chars[i];
+        if (skipChars.has(ch)) continue;
         if (ch === ` `) {
-          clusters.push({ text: `/`, isSpace: true, nonJoin: false });
+          if (clusters.length > 0 && !clusters[clusters.length - 1].isSpace) {
+            clusters.push({ text: `/`, isSpace: true, nonJoin: false });
+          }
           continue;
         }
         const code = ch.charCodeAt(0);
@@ -2611,7 +2618,8 @@
       const perPageJoinCap = activeWords.length > 40 ? 24 : (activeWords.length > 32 ? 20 : 16);
       const backJoinWords = (sec.joining && activeWords.length > perPageJoinCap) ? activeWords.slice(perPageJoinCap, perPageJoinCap * 2) : [];
       const hasBackJoinPage = backJoinWords.length > 0;
-      const totalSheets = (hasTwoLetterPages ? 2 : 1) + (hasSeparateJoinPage ? 1 : 0) + (hasBackJoinPage ? 1 : 0) + (appState.settings.includeAnswerKey ? 1 : 0);
+      const renderMainPage1Count = (hasSeparateJoinPage && !sec.tracing && !sec.splitting) ? 0 : 1;
+      const totalSheets = renderMainPage1Count + (hasTwoLetterPages ? 1 : 0) + (hasSeparateJoinPage ? 1 : 0) + (hasBackJoinPage ? 1 : 0) + (appState.settings.includeAnswerKey ? 1 : 0);
       if (statPgs) statPgs.textContent = `${totalSheets} A4`;
 
       const fontClass = appState.settings.arabicFont === `scheherazade` ? `use-scheherazade` : ``;
@@ -2948,7 +2956,8 @@
         `;
       }
 
-      stage.innerHTML = page1Html + backLetterPageHtml + separateJoinPageHtml + backJoinPageHtml + page2Html;
+      const renderMainPage1 = !(hasSeparateJoinPage && !sec.tracing && !sec.splitting);
+      stage.innerHTML = (renderMainPage1 ? page1Html : ``) + backLetterPageHtml + separateJoinPageHtml + backJoinPageHtml + page2Html;
     }
 
     function renderAll() {
@@ -2960,12 +2969,22 @@
     }
 
     // Hoisted Event Handlers (Required for inline onclick/onchange/oninput)
+    function autoFillWordsForActiveUnit(limit = 8) {
+      const unitWords = getAllWords().filter((w) => w.grade === appState.grade && w.unit === appState.unit);
+      if (unitWords.length > 0) {
+        appState.selectedWordIds = unitWords.slice(0, limit).map((w) => w.id);
+      }
+    }
+
     function selectGrade(grade) {
       appState.grade = grade;
       appState.activePreset = ``;
       const matchingWords = getAllWords().filter((w) => w.grade === grade);
       if (matchingWords.length > 0) {
         appState.unit = matchingWords[0].unit;
+      }
+      if (appState.sections.joining || appState.sections.splitting) {
+        autoFillWordsForActiveUnit(8);
       }
       if (grade !== `custom`) {
         appState.settings.title = `${grade}. Sınıf Arapça — Çalışma Kağıdı`;
@@ -2979,6 +2998,9 @@
     function selectUnit(unitId) {
       appState.unit = unitId;
       appState.activePreset = ``;
+      if (appState.sections.joining || appState.sections.splitting) {
+        autoFillWordsForActiveUnit(8);
+      }
       renderAll();
       saveState();
     }
@@ -3110,6 +3132,16 @@
     function toggleSection(key, checked) {
       const isChecked = (typeof checked === `boolean`) ? checked : Boolean(document.getElementById(`chk-${key}`)?.checked);
       appState.sections[key] = isChecked;
+      if (isChecked) {
+        if ((key === `joining` || key === `splitting`) && appState.selectedWordIds.length === 0) {
+          autoFillWordsForActiveUnit(8);
+          renderWordChips();
+        }
+        if (key === `tracing` && appState.selectedLetters.length === 0) {
+          appState.selectedLetters = ARABIC_LETTERS.slice(0, 6).map((l) => l.char);
+          renderLettersPicker();
+        }
+      }
       const chkEl = document.getElementById(`chk-${key}`);
       if (chkEl) chkEl.checked = isChecked;
       syncControlsToState();
@@ -3225,43 +3257,59 @@
       }
     }
 
+    function pickPresetWords(grade, unitIndex, count = 8) {
+      const pool = getAllWords().filter((w) => w.grade === grade);
+      const units = [];
+      for (let i = 0; i < pool.length; i++) {
+        if (!units.includes(pool[i].unit)) units.push(pool[i].unit);
+      }
+      const targetUnit = units[unitIndex] || units[0] || `${grade}-1`;
+      const words = pool.filter((w) => w.unit === targetUnit).slice(0, count);
+      return { unit: targetUnit, ids: words.map((w) => w.id) };
+    }
+
     function applyPreset(presetKey) {
       appState.activePreset = presetKey;
       if (presetKey === `5-harf`) {
+        const picked = pickPresetWords(`5`, 0, 6);
         appState.grade = `5`;
-        appState.unit = `5-1`;
-        appState.selectedWordIds = [`5-1-1`, `5-1-2`, `5-1-4`, `5-1-5`, `5-1-6`, `5-1-8`];
+        appState.unit = picked.unit;
+        appState.selectedWordIds = picked.ids;
         appState.selectedLetters = [`ا`, `ب`, `ت`, `ث`, `ج`, `ح`];
         appState.sections = { tracing: true, joining: true, splitting: false };
         appState.settings.title = `5. Sınıf Arapça — Harf Çizimi ve Selamlaşma`;
       } else if (presetKey === `5-okul`) {
+        const picked = pickPresetWords(`5`, 1, 8);
         appState.grade = `5`;
-        appState.unit = `5-2`;
-        appState.selectedWordIds = [`5-2-1`, `5-2-2`, `5-2-3`, `5-2-4`, `5-2-5`, `5-2-8`];
+        appState.unit = picked.unit;
+        appState.selectedWordIds = picked.ids;
         appState.selectedLetters = [`ق`, `ك`, `ل`, `م`];
         appState.sections = { tracing: true, joining: true, splitting: false };
         appState.settings.title = `5. Sınıf Arapça — Sınıfım ve Okul Eşyaları`;
       } else if (presetKey === `6-sayilar`) {
+        const picked = pickPresetWords(`6`, 1, 8);
         appState.grade = `6`;
-        appState.unit = `6-3`;
-        appState.selectedWordIds = [`6-3-1`, `6-3-2`, `6-3-3`, `6-3-4`, `6-3-5`, `6-3-6`];
+        appState.unit = picked.unit;
+        appState.selectedWordIds = picked.ids;
         appState.selectedLetters = [`و`, `ث`, `خ`, `س`];
         appState.sections = { tracing: false, joining: true, splitting: true };
-        appState.settings.title = `6. Sınıf Arapça — Sayılar Çalışma Kağıdı`;
+        appState.settings.title = `6. Sınıf Arapça — Haydi Okula Çalışma Kağıdı`;
       } else if (presetKey === `7-meslek`) {
+        const picked = pickPresetWords(`7`, 0, 8);
         appState.grade = `7`;
-        appState.unit = `7-1`;
-        appState.selectedWordIds = [`7-1-1`, `7-1-2`, `7-1-3`, `7-1-4`, `7-1-5`, `7-1-6`];
+        appState.unit = picked.unit;
+        appState.selectedWordIds = picked.ids;
         appState.selectedLetters = [`ط`, `م`, `ش`, `ف`];
         appState.sections = { tracing: false, joining: true, splitting: true };
         appState.settings.title = `7. Sınıf Arapça — Meslekler Alıştırma Kağıdı`;
       } else if (presetKey === `8-tekrar`) {
+        const picked = pickPresetWords(`8`, 2, 8);
         appState.grade = `8`;
-        appState.unit = `8-3`;
-        appState.selectedWordIds = [`8-3-1`, `8-3-2`, `8-3-3`, `8-3-4`, `8-3-5`, `8-3-7`];
+        appState.unit = picked.unit;
+        appState.selectedWordIds = picked.ids;
         appState.selectedLetters = [`ع`, `و`, `ن`, `ح`];
         appState.sections = { tracing: false, joining: true, splitting: true };
-        appState.settings.title = `8. Sınıf Arapça — Genel Tekrar Çalışma Kağıdı`;
+        appState.settings.title = `8. Sınıf Arapça — Değerlerim Çalışma Kağıdı`;
       }
       renderAll();
       saveState();
