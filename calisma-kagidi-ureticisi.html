@@ -2228,35 +2228,70 @@
     }
 
     // Helper: Split Arabic word into letter clusters (preserving combining marks)
-    function splitArabicClusters(word, keepHareke) {
+    function splitArabicClusters(word, keepHareke, expandShadda = false) {
       const cleaned = String(word).split(`/`)[0].trim();
-      const source = keepHareke ? cleaned : stripHarekeler(cleaned);
       const clusters = [];
-      const chars = Array.from(source);
+      const chars = Array.from(cleaned);
       const skipChars = new Set([`؟`, `?`, `.`, `،`, `!`, `(`, `)`, `ـ`]);
       for (let i = 0; i < chars.length; i++) {
         const ch = chars[i];
         if (skipChars.has(ch)) continue;
         if (ch === ` `) {
           if (clusters.length > 0 && !clusters[clusters.length - 1].isSpace) {
-            clusters.push({ text: `/`, isSpace: true, nonJoin: false });
+            clusters.push({ text: `/`, isSpace: true, nonJoin: false, hasShadda: false });
           }
           continue;
         }
         const code = ch.charCodeAt(0);
-        const isDiacritic = (code >= 0x064B && code <= 0x065F) || code === 0x0670;
+        const isDiacritic = (code >= 0x064B && code <= 0x065F) || code === 0x0670 || code === 0x0651;
         if (isDiacritic && clusters.length > 0 && !clusters[clusters.length - 1].isSpace) {
-          clusters[clusters.length - 1].text += ch;
+          if (code === 0x0651) {
+            clusters[clusters.length - 1].hasShadda = true;
+          }
+          if (keepHareke) {
+            clusters[clusters.length - 1].text += ch;
+          }
         } else {
           const base = stripHarekeler(ch);
           clusters.push({
             text: ch,
+            baseChar: base,
             isSpace: false,
-            nonJoin: NON_JOINING_BASES.has(base)
+            nonJoin: NON_JOINING_BASES.has(base),
+            hasShadda: false
           });
         }
       }
-      return clusters;
+
+      if (!expandShadda) {
+        return clusters;
+      }
+
+      const expanded = [];
+      for (let i = 0; i < clusters.length; i++) {
+        const cl = clusters[i];
+        if (cl.isSpace || !cl.hasShadda) {
+          expanded.push(cl);
+        } else {
+          const base = cl.baseChar || stripHarekeler(cl.text);
+          const secondText = keepHareke ? cl.text.replace(/\u0651/g, ``) : base;
+          expanded.push({
+            text: base,
+            baseChar: base,
+            isSpace: false,
+            nonJoin: cl.nonJoin,
+            hasShadda: false
+          });
+          expanded.push({
+            text: secondText,
+            baseChar: base,
+            isSpace: false,
+            nonJoin: cl.nonJoin,
+            hasShadda: false
+          });
+        }
+      }
+      return expanded;
     }
 
     // Helper: Deterministic Shuffle based on seed
@@ -2695,7 +2730,7 @@
           for (let i = 0; i < activeWords.length; i++) {
             const w = activeWords[i];
             const displayAr = appState.settings.showHareke ? w.ar : stripHarekeler(w.ar);
-            const clusters = splitArabicClusters(w.ar, appState.settings.showHareke).filter((c) => !c.isSpace);
+            const clusters = splitArabicClusters(w.ar, appState.settings.showHareke, true).filter((c) => !c.isSpace);
             const boxes = [];
             for (let b = 0; b < clusters.length; b++) {
               boxes.push(`<span class="split-box"></span>`);
@@ -2911,7 +2946,7 @@
         for (let i = 0; i < activeWords.length; i++) {
           const w = activeWords[i];
           const displayAr = appState.settings.showHareke ? w.ar : stripHarekeler(w.ar);
-          const clusters = splitArabicClusters(w.ar, appState.settings.showHareke).filter((c) => !c.isSpace).map((c) => c.text).join(` - `);
+          const clusters = splitArabicClusters(w.ar, appState.settings.showHareke, true).filter((c) => !c.isSpace).map((c) => c.text).join(` - `);
           joinAnsRows.push(`
             <div class="answer-row">
               <span>${escapeHtml(w.tr)}</span>
