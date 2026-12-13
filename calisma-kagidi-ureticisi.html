@@ -1358,6 +1358,22 @@
         margin-top: 0 !important;
       }
     }
+  
+    /* 14 Harf Ön/Arka Yüz Sığdırma Düzeni */
+    .trace-row { gap: 3px !important; margin-bottom: 3px !important; break-inside: avoid; page-break-inside: avoid; }
+    .trace-cell { height: 32px !important; border-radius: 5px !important; }
+    .trace-glyph { font-size: 20px !important; }
+    @media print {
+      @page { size: A4 portrait; margin: 6mm 7mm; }
+      .a4-sheet { padding: 0 !important; }
+      .sheet-header { margin-bottom: 6px !important; padding-bottom: 5px !important; }
+      .student-bar { margin-bottom: 6px !important; padding: 5px 8px !important; }
+      .section-heading { margin-bottom: 5px !important; font-size: 12px !important; }
+      .trace-row { gap: 2.5px !important; margin-bottom: 2.5px !important; }
+      .trace-cell { height: 29px !important; border-radius: 4px !important; }
+      .trace-glyph { font-size: 18px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1536,7 +1552,15 @@
                 </div>
               </div>
               <div class="field-group">
-                <span class="field-label">28 Arap Harfi (Sağdan Sola — en fazla 6 harf önerilir)</span>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                  <span class="field-label">28 Arap Harfi (Sağdan Sola — 2 sayfa: 14 + 14)</span>
+                  <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                    <button type="button" class="btn-mini" style="min-height:32px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="selectAll28Letters()">Tümünü Seç (28)</button>
+                    <button type="button" class="btn-mini" style="min-height:32px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="selectLetterRange(0, 14)">1–14. Harf</button>
+                    <button type="button" class="btn-mini" style="min-height:32px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="selectLetterRange(14, 28)">15–28. Harf</button>
+                    <button type="button" class="btn-mini" style="min-height:32px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearSelectedLetters()">Temizle</button>
+                  </div>
+                </div>
                 <div class="letters-grid" id="letters-picker-grid"></div>
               </div>
             </div>
@@ -1682,7 +1706,7 @@
   </main>
 
   <footer class="portal-footer no-print">
-    Ali Ulvi Kahraman • Arapça Eğitim Portalı — 5–8. Sınıf Türkiye Yüzyılı Maarif Modeli Uyumlu Yazdırılabilir Çalışma Kağıdı Modülü
+    Ali Ulvi Kahraman • Arapça Eğitim Portalı
   </footer>
 
   <api-shim></api-shim>
@@ -1909,7 +1933,7 @@
         unit: `5-2`,
         selectedWordIds: [`5-2-1`, `5-2-2`, `5-2-3`, `5-2-4`, `5-2-5`, `5-2-6`],
         customWords: [],
-        selectedLetters: [`ا`, `ب`, `ت`, `ث`, `ج`, `ح`],
+        selectedLetters: [`ا`, `ب`, `ت`, `ث`, `ج`, `ح`, `خ`, `د`, `ذ`, `ر`, `ز`, `س`, `ش`, `ص`],
         sections: {
           tracing: true,
           joining: true,
@@ -1918,7 +1942,7 @@
         },
         settings: {
           title: `5. Sınıf Arapça — Harf ve Kelime Çalışma Kağıdı`,
-          subtitle: `Ali Ulvi Kahraman • Arapça Eğitim Portalı • Türkiye Yüzyılı Maarif Modeli`,
+          subtitle: `Ali Ulvi Kahraman • Arapça Eğitim Portalı`,
           arabicFont: `noto`,
           traceStyle: `dotted`,
           traceHareke: `none`,
@@ -2234,6 +2258,63 @@
       }
     }
 
+    function buildTracingSectionHtml(letterList, secNum) {
+      const cols = appState.settings.traceCols || 7;
+      const rowsHtml = [];
+      for (let i = 0; i < letterList.length; i++) {
+        const ch = letterList[i];
+        const letterInfo = ARABIC_LETTERS.find((item) => item.char === ch) || { char: ch, name: `` };
+        const glyph = applyHareke(ch, appState.settings.traceHareke);
+        const cells = [];
+
+        cells.push(`
+          <div class="trace-cell is-model">
+            <span class="trace-label-tr">${escapeHtml(letterInfo.name)}</span>
+            <span class="trace-baseline"></span>
+            <span class="trace-model-char">${escapeHtml(glyph)}</span>
+          </div>
+        `);
+
+        for (let c = 1; c < cols; c++) {
+          if (appState.settings.traceStyle === `dotted`) {
+            cells.push(`
+              <div class="trace-cell">
+                <span class="trace-baseline"></span>
+                <svg class="trace-svg" viewBox="0 0 80 62" aria-hidden="true">
+                  <text class="trace-svg-text" x="40" y="31">${escapeHtml(glyph)}</text>
+                </svg>
+              </div>
+            `);
+          } else if (appState.settings.traceStyle === `faint`) {
+            cells.push(`
+              <div class="trace-cell">
+                <span class="trace-baseline"></span>
+                <span class="trace-guide-char">${escapeHtml(glyph)}</span>
+              </div>
+            `);
+          } else {
+            cells.push(`
+              <div class="trace-cell">
+                <span class="trace-baseline"></span>
+              </div>
+            `);
+          }
+        }
+
+        rowsHtml.push(`<div class="tracing-row" style="--trace-cols: ${cols};">${cells.join(``)}</div>`);
+      }
+
+      return `
+        <section class="ws-section">
+          <div class="ws-section-head">
+            <h3 class="ws-section-title"><span class="ws-num">${secNum}</span> Harf Yazımı ve İz Sürme (Sağdan Sola)</h3>
+            <span class="ws-hint">Örnek harfi inceleyerek çizgiler üzerinden geçiniz.</span>
+          </div>
+          <div class="tracing-list">${rowsHtml.join(``)}</div>
+        </section>
+      `;
+    }
+
     // Build A4 Worksheet Preview HTML
     function renderWorksheetPreview() {
       const stage = document.getElementById(`paper-stage`);
@@ -2242,8 +2323,11 @@
       const selectedWords = getSelectedWords();
       const maxW = appState.settings.maxWordsPerSection || 6;
       const activeWords = selectedWords.slice(0, maxW);
-      const activeLetters = appState.selectedLetters.slice(0, 6);
+      const activeLetters = appState.selectedLetters.slice(0, 28);
 
+      const page1Letters = activeLetters.slice(0, 14);
+      const page2Letters = activeLetters.slice(14, 28);
+      const hasTwoLetterPages = sec.tracing && page2Letters.length > 0;
       const sec = appState.sections;
       const enabledCount = (sec.tracing && activeLetters.length > 0 ? 1 : 0) +
         (sec.joining && activeWords.length > 0 ? 1 : 0) +
@@ -2258,7 +2342,8 @@
       if (statSec) statSec.textContent = String(enabledCount);
       if (statLet) statLet.textContent = String(activeLetters.length);
       if (statWrd) statWrd.textContent = String(activeWords.length);
-      if (statPgs) statPgs.textContent = appState.settings.includeAnswerKey ? `2 A4` : `1 A4`;
+      const totalSheets = (hasTwoLetterPages ? 2 : 1) + (appState.settings.includeAnswerKey ? 1 : 0);
+      if (statPgs) statPgs.textContent = `${totalSheets} A4`;
 
       const fontClass = appState.settings.arabicFont === `scheherazade` ? `use-scheherazade` : ``;
       const gradeBadgeText = appState.grade === `custom` ? `Özel Çalışma` : `${appState.grade}. Sınıf Arapça`;
@@ -2274,64 +2359,9 @@
           </div>
         `;
       } else {
-        // 1. Tracing Section
-        if (sec.tracing && activeLetters.length > 0) {
-          const cols = appState.settings.traceCols || 7;
-          const rowsHtml = [];
-          for (let i = 0; i < activeLetters.length; i++) {
-            const ch = activeLetters[i];
-            const letterInfo = ARABIC_LETTERS.find((item) => item.char === ch) || { char: ch, name: `` };
-            const glyph = applyHareke(ch, appState.settings.traceHareke);
-            const cells = [];
-
-            // First cell (Rightmost in RTL) is the solid Model
-            cells.push(`
-              <div class="trace-cell is-model">
-                <span class="trace-label-tr">${escapeHtml(letterInfo.name)}</span>
-                <span class="trace-baseline"></span>
-                <span class="trace-model-char">${escapeHtml(glyph)}</span>
-              </div>
-            `);
-
-            // Remaining cells are tracing cells
-            for (let c = 1; c < cols; c++) {
-              if (appState.settings.traceStyle === `dotted`) {
-                cells.push(`
-                  <div class="trace-cell">
-                    <span class="trace-baseline"></span>
-                    <svg class="trace-svg" viewBox="0 0 80 62" aria-hidden="true">
-                      <text class="trace-svg-text" x="40" y="31">${escapeHtml(glyph)}</text>
-                    </svg>
-                  </div>
-                `);
-              } else if (appState.settings.traceStyle === `faint`) {
-                cells.push(`
-                  <div class="trace-cell">
-                    <span class="trace-baseline"></span>
-                    <span class="trace-guide-char">${escapeHtml(glyph)}</span>
-                  </div>
-                `);
-              } else {
-                cells.push(`
-                  <div class="trace-cell">
-                    <span class="trace-baseline"></span>
-                  </div>
-                `);
-              }
-            }
-
-            rowsHtml.push(`<div class="tracing-row" style="--trace-cols: ${cols};">${cells.join(``)}</div>`);
-          }
-
-          sheetBodyHtml += `
-            <section class="ws-section">
-              <div class="ws-section-head">
-                <h3 class="ws-section-title"><span class="ws-num">${sectionIndex++}</span> Harf Yazımı ve İz Sürme (Sağdan Sola)</h3>
-                <span class="ws-hint">Örnek harfi inceleyerek çizgiler üzerinden geçiniz.</span>
-              </div>
-              <div class="tracing-list">${rowsHtml.join(``)}</div>
-            </section>
-          `;
+        // 1. Tracing Section (Sayfa 1: ilk 14 harf)
+        if (sec.tracing && page1Letters.length > 0) {
+          sheetBodyHtml += buildTracingSectionHtml(page1Letters, sectionIndex++);
         }
 
         // 2. Harf Birleştirme (Isolated -> Joined)
@@ -2486,12 +2516,37 @@
           ${sheetBodyHtml}
           <div class="sheet-footer">
             <span>Ali Ulvi Kahraman • Arapça Eğitim Portalı</span>
-            <span>Başarılar Dileriz • Sayfa 1</span>
+            <span>Başarılar Dileriz • Ön Yüz (Sayfa 1)</span>
           </div>
         </article>
       `;
 
-      // Optional Page 2: Answer Key
+      // Optional Back Page (Page 2): Letters 15-28
+      let backLetterPageHtml = ``;
+      if (hasTwoLetterPages && enabledCount > 0) {
+        const page2Num = 2;
+        backLetterPageHtml = `
+          <article class="a4-sheet answer-sheet ${fontClass}" id="a4-page-letters-2">
+            <div class="sheet-top-bar">
+              <div class="sheet-brand">
+                <div class="sheet-emblem" aria-hidden="true">أ ب</div>
+                <div class="sheet-title-wrap">
+                  <h2>${escapeHtml(appState.settings.title || `Arapça Çalışma Kağıdı`)} — Devam (15–28. Harfler)</h2>
+                  <p>${escapeHtml(appState.settings.subtitle || `Ali Ulvi Kahraman • Arapça Eğitim Portalı`)}</p>
+                </div>
+              </div>
+              <span class="sheet-meta-pill">${escapeHtml(gradeBadgeText)} • Arka Yüz</span>
+            </div>
+            ${buildTracingSectionHtml(page2Letters, 1)}
+            <div class="sheet-footer">
+              <span>Ali Ulvi Kahraman • Arapça Eğitim Portalı</span>
+              <span>Başarılar Dileriz • Sayfa ${page2Num}</span>
+            </div>
+          </article>
+        `;
+      }
+
+      // Optional Answer Key Sheet
       let page2Html = ``;
       if (appState.settings.includeAnswerKey && enabledCount > 0 && activeWords.length > 0) {
         const joinAnsRows = [];
@@ -2544,7 +2599,7 @@
         `;
       }
 
-      stage.innerHTML = page1Html + page2Html;
+      stage.innerHTML = page1Html + backLetterPageHtml + page2Html;
     }
 
     function renderAll() {
@@ -2620,12 +2675,31 @@
       if (idx >= 0) {
         appState.selectedLetters.splice(idx, 1);
       } else {
-        if (appState.selectedLetters.length >= 8) {
-          showStatusMessage(`Tek sayfaya sığması için en fazla 8 harf seçebilirsiniz.`, true);
-          return;
-        }
         appState.selectedLetters.push(ch);
       }
+      renderLettersPicker();
+      renderWorksheetPreview();
+      saveState();
+    }
+
+    function selectAll28Letters() {
+      appState.selectedLetters = ARABIC_LETTERS.map((l) => l.char);
+      renderLettersPicker();
+      renderWorksheetPreview();
+      showStatusMessage(`Tüm 28 harf seçildi (Sayfa 1: 14 harf, Sayfa 2: 14 harf).`, false);
+      saveState();
+    }
+
+    function selectLetterRange(startIdx, endIdx) {
+      appState.selectedLetters = ARABIC_LETTERS.slice(startIdx, endIdx).map((l) => l.char);
+      renderLettersPicker();
+      renderWorksheetPreview();
+      showStatusMessage(`${startIdx + 1}–${endIdx}. harfler seçildi.`, false);
+      saveState();
+    }
+
+    function clearSelectedLetters() {
+      appState.selectedLetters = [];
       renderLettersPicker();
       renderWorksheetPreview();
       saveState();
