@@ -51,7 +51,8 @@
       top: 0;
       z-index: 50;
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -59,16 +60,6 @@
       max-width: 1160px;
       margin: 0 auto;
       padding: 0 20px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
     }
 
     .nav {
@@ -558,327 +549,6 @@
 
     .item-link:hover { background: var(--blue); color: #FFFFFF; }
 
-    /* MÜSTAKİL HARF YAZIM STÜDYOSU (SÖZLÜK VİTRİNİNİN ALTINDA) */
-    .letter-studio-section {
-      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .studio-shell {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
-    }
-
-    .studio-top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .studio-mode-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--blue-soft);
-      color: var(--blue);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .studio-controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .studio-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
-      color: var(--muted);
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .studio-pill:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-    }
-
-    .studio-pill.active {
-      background: var(--blue);
-      color: #FFFFFF;
-      border-color: var(--blue);
-    }
-
-    .letter-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(14, 1fr);
-      gap: 8px;
-      margin-bottom: 24px;
-      direction: rtl;
-    }
-
-    .letter-key {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 4px 6px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .letter-key:hover {
-      border-color: var(--blue);
-      background: var(--blue-soft);
-      transform: translateY(-2px);
-    }
-
-    .letter-key.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(22, 73, 216, 0.24);
-    }
-
-    .letter-key .lk-glyph {
-      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .letter-key .lk-name {
-      direction: ltr;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .letter-key.active .lk-name {
-      color: #DBEAFE;
-    }
-
-    .studio-workspace {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .studio-info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .selected-letter-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-    }
-
-    .sl-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .sl-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .sl-big-glyph {
-      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-      font-size: 3.4rem;
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--blue);
-      background: var(--blue-soft);
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .hareke-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .hareke-box {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .hareke-box .hb-ar {
-      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .hareke-box .hb-tr {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--coral);
-    }
-
-    .stroke-steps-box {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-    }
-
-    .stroke-steps-box h4 {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .stroke-steps-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .stroke-steps-list li {
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .step-num {
-      background: var(--blue);
-      color: #FFFFFF;
-      font-size: 0.75rem;
-      font-weight: 800;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .join-note {
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--gold-soft);
-      color: #92400E;
-      border: 1px solid #FDE68A;
-    }
-
-    .studio-canvas-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .canvas-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .canvas-header-row h4 {
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .canvas-stage {
-      position: relative;
-      width: 100%;
-      height: 330px;
-      background: #FFFFFF;
-      border: 2px dashed #CBD5E1;
-      border-radius: 18px;
-      overflow: hidden;
-      touch-action: none;
-    }
-
-    #harfTuval {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: crosshair;
-    }
-
-    .canvas-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-    }
-
-    .canvas-actions-left, .canvas-actions-right {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-sm {
-      padding: 9px 14px;
-      font-size: 0.84rem;
-      border-radius: 10px;
-    }
-
     /* ÖĞRENCİ ARAÇLARI */
     .tools-section {
       background: var(--surface);
@@ -1056,11 +726,6 @@
       }
     }
 
-    @media (max-width: 1020px) {
-      .letter-picker-grid { grid-template-columns: repeat(7, 1fr); }
-      .studio-workspace { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
@@ -1072,8 +737,6 @@
     @media (max-width: 540px) {
       .nav-links { display: none; }
       .grade-grid { grid-template-columns: 1fr; }
-      .letter-picker-grid { grid-template-columns: repeat(4, 1fr); }
-      .hareke-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
     .nav-dict-btn {
@@ -1098,15 +761,35 @@
       color: #FFFFFF !important;
     }
 
-    .mobile-dict-btn {
+    .mobile-quick-actions {
       display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     @media (max-width: 540px) {
+      .mobile-quick-actions {
+        display: inline-flex;
+      }
       .mobile-dict-btn {
         display: inline-flex;
-        padding: 7px 12px;
-        font-size: 0.82rem;
+        padding: 7px 11px;
+        font-size: 0.78rem;
       }
     }
 
@@ -1804,7 +1487,11 @@
         <li><a href="#ogrenci-araclari">İsim &amp; Ayraç</a></li>
         <li><a href="sozluk.html" class="nav-dict-btn">📖 Sesli Sözlük</a></li>
       </ul>
-      <a href="sozluk.html" class="nav-dict-btn mobile-dict-btn">📖 Sözlük</a>
+      <div class="mobile-quick-actions">
+        <a href="harf-studyosu.html" class="mobile-pill-btn" title="Müstakil Harf Yazımı">✍️ Harfler</a>
+        <a href="harf-birlestirme-atolyesi.html" class="mobile-pill-btn" title="Harf Birleştirme Atölyesi">🧩 Birleştir</a>
+        <a href="sozluk.html" class="nav-dict-btn mobile-dict-btn">📖 Sözlük</a>
+      </div>
     </div>
   </header>
 
@@ -2237,15 +1924,7 @@
       const card = document.getElementById("heroBannerRotator");
       if (!card) return;
 
-      const slideGradients = [
-        "linear-gradient(125deg, #1649D8 0%, #1E3A8A 60%, #0F172A 100%)",
-        "linear-gradient(125deg, #0E7490 0%, #155E75 60%, #0F172A 100%)",
-        "linear-gradient(125deg, #0F766E 0%, #115E59 60%, #0F172A 100%)",
-        "linear-gradient(125deg, #C2410C 0%, #9A3412 60%, #0F172A 100%)",
-        "linear-gradient(125deg, #6D28D9 0%, #4C1D95 60%, #0F172A 100%)"
-      ];
       card.setAttribute("data-slide", String(activeBannerIdx));
-      card.style.background = slideGradients[activeBannerIdx] || slideGradients[0];
       document.getElementById("rotatorPill").textContent = slide.pill;
       document.getElementById("rotatorTitle").textContent = slide.title;
       document.getElementById("rotatorDesc").textContent = slide.desc;
@@ -2343,9 +2022,11 @@
       const panel = document.getElementById('wheelPanel');
       const title = document.getElementById('wheelTitle');
       const list = document.getElementById('wheelList');
-      const wheels = (typeof subeCarklari !== 'undefined' && subeCarklari[currentGrade]) ? subeCarklari[currentGrade] : [];
+      const wheels = (typeof subeCarklari !== 'undefined' && subeCarklari && subeCarklari[currentGrade])
+        ? subeCarklari[currentGrade]
+        : [];
 
-      if (wheels.length === 0) {
+      if (!Array.isArray(wheels) || wheels.length === 0) {
         panel.style.display = 'none';
         return;
       }
@@ -2457,8 +2138,11 @@
     }
 
     function harflereAyir(arapcaMetin) {
-      const sade = arapcaMetin.replace(/[ً-ْ]/g, "");
-      return sade.split("").map(c => c === " " ? " / " : c).join(" - ").replace(/ -  \/  - /g, "   ");
+      const sade = arapcaMetin.replace(/[\u064B-\u065F\u0670]/g, "").trim();
+      return sade
+        .split(/\s+/)
+        .map(kelime => kelime.split("").join(" - "))
+        .join("   /   ");
     }
 
     function isimCevir() {

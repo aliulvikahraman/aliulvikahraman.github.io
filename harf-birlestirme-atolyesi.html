@@ -586,6 +586,7 @@
     </div>
     <div class="header-actions">
       <a href="harf-studyosu.html" class="btn-nav">✍️ Harf Yazım Atölyesi</a>
+      <a href="sozluk.html" class="btn-nav">📖 Sözlük</a>
       <a href="index.html" class="btn-nav">🏠 Ana Portal</a>
     </div>
   </header>
@@ -947,6 +948,13 @@
       const groups = splitArabicLetters(joinedString).map(g => g === ' ' ? '␣' : g);
       sepOut.textContent = groups.join(' - ');
       joinOut.textContent = joinedString;
+      if (currentWord && stripHareke(joinedString) === stripHareke(currentWord.ar)) {
+        joinOut.style.borderColor = '#10B981';
+        joinOut.style.background = '#ECFDF5';
+      } else {
+        joinOut.style.borderColor = '#CBD5E1';
+        joinOut.style.background = '#FFFFFF';
+      }
     }
 
     const kbLettersEl = document.getElementById('kbLetters');

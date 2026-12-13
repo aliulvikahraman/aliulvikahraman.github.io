@@ -371,6 +371,7 @@
         </div>
       </a>
       <div class="nav-actions">
+        <a href="harf-birlestirme-atolyesi.html" class="btn btn-outline btn-sm">🧩 Harf Birleştirme</a>
         <a href="sozluk.html" class="btn btn-outline btn-sm">📖 Sesli Sözlük</a>
         <a href="index.html" class="btn btn-primary btn-sm">← Ana Sayfa</a>
       </div>
@@ -982,7 +983,7 @@
 
       // 4. Kullanıcının serbest el çizimleri
       ctx.save();
-      applyPenToCtx(ctx, 1, '#0F172A');
+      applyPenToCtx(ctx, Math.max(0.85, s / 215), '#0F172A');
       userStrokes.forEach(stroke => {
         if (!stroke || !stroke.length) return;
         if (stroke.length === 1) {

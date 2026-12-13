@@ -616,6 +616,8 @@
         </div>
       </a>
       <div class="nav-actions">
+        <a href="harf-studyosu.html" class="btn-sm">✍️ Harf Yazım</a>
+        <a href="harf-birlestirme-atolyesi.html" class="btn-sm">🧩 Harf Birleştirme</a>
         <button id="boardModeBtn" class="btn-sm" onclick="toggleBoardMode()">🖥️ Tahta Modu</button>
         <a href="index.html" class="btn-sm">← Ana Portal</a>
       </div>
@@ -810,19 +812,35 @@
 
     function speakBrowserFallback(cleanText, btnEl, sessionId) {
       if (sessionId !== playSessionId) return;
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window)) {
+        if (btnEl) btnEl.classList.remove('speaking');
+        return;
+      }
 
       const voices = window.speechSynthesis.getVoices();
       const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+      if (!arVoice && voices.length > 0) {
+        if (btnEl) btnEl.classList.remove('speaking');
+        return;
+      }
+
       const utter = new SpeechSynthesisUtterance(cleanText);
       if (arVoice) utter.voice = arVoice;
       utter.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-SA';
       utter.rate = 0.85;
 
       if (btnEl) btnEl.classList.add('speaking');
-      utter.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
-      utter.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
-      window.speechSynthesis.speak(utter);
+      const guardTimer = setTimeout(() => {
+        if (btnEl) btnEl.classList.remove('speaking');
+      }, 3200);
+      utter.onend = () => { clearTimeout(guardTimer); if (btnEl) btnEl.classList.remove('speaking'); };
+      utter.onerror = () => { clearTimeout(guardTimer); if (btnEl) btnEl.classList.remove('speaking'); };
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        clearTimeout(guardTimer);
+        if (btnEl) btnEl.classList.remove('speaking');
+      }
     }
 
     function speakArabic(text, btnEl) {

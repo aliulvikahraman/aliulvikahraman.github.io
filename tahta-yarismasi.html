@@ -154,6 +154,18 @@
       -webkit-font-smoothing: antialiased;
     }
     header { position: static !important; }
+    body.board-focus-mode .portal-header {
+      padding: 10px 18px;
+    }
+    body.board-focus-mode .page-grid {
+      max-width: 100%;
+      padding: 12px 16px;
+      gap: 14px;
+    }
+    body.board-focus-mode .arabic-main-word {
+      font-size: clamp(3.3rem, 5.8vw, 4.9rem);
+    }
+
 
     button, input, select, textarea {
       font-family: inherit;
@@ -1272,7 +1284,9 @@
       <nav class="header-nav" aria-label="Araç Kontrolleri">
         <a href="harf-studyosu.html" class="btn-nav" style="text-decoration:none;">✍️ Harf Yazım</a>
         <a href="harf-birlestirme-atolyesi.html" class="btn-nav" style="text-decoration:none;">🧩 Harf Birleştirme</a>
+        <a href="sozluk.html" class="btn-nav" style="text-decoration:none;">📖 Sözlük</a>
         <a href="index.html" class="btn-nav" style="text-decoration:none;">🏠 Ana Portal</a>
+        <button type="button" class="btn-nav" id="btn-board-focus" onclick="toggleBoardFocusMode()">🖥️ Tahta Modu</button>
         <button type="button" class="btn-nav is-active" id="btn-sound-toggle" onclick="toggleSound()">🔊 Ses Açık</button>
         <button type="button" class="btn-nav" id="btn-scroll-scores" onclick="scrollToScores()">🏆 Puan</button>
       </nav>
@@ -2951,11 +2965,25 @@
       setRosterStatus(state.grade + `. Sınıf çarkı 1–` + c + ` sıra olarak ayarlandı.`, false);
     }
 
+    function toggleBoardFocusMode() {
+      const isFocus = document.body.classList.toggle('board-focus-mode');
+      const btn = document.getElementById('btn-board-focus');
+      if (btn) {
+        if (isFocus) btn.classList.add('is-active');
+        else btn.classList.remove('is-active');
+      }
+      if (isFocus && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function() {});
+      } else if (!isFocus && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function() {});
+      }
+      setTimeout(drawWheel, 60);
+    }
+
     function selectGrade(grade) {
       if (!GRADE_INFO[grade]) return;
       state.grade = grade;
       state.branch = String(grade);
-      state.currentStudent = null;
       state.usedQuestionIds = [];
       saveAppState();
       syncAllUI();
