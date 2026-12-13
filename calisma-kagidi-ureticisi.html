@@ -2625,6 +2625,7 @@
       const fontClass = appState.settings.arabicFont === `scheherazade` ? `use-scheherazade` : ``;
       const gradeBadgeText = appState.grade === `custom` ? `Özel Çalışma` : `${appState.grade}. Sınıf Arapça`;
 
+      const page1JoinWords = activeWords.slice(0, perPageJoinCap);
       let sheetBodyHtml = ``;
       let sectionIndex = 1;
 
@@ -2642,7 +2643,6 @@
         }
 
         // 2. Harf Birleştirme (Isolated -> Joined) — Ön Yüz (en fazla 16 kelime; 17-32 arası arka yüze geçer)
-        const page1JoinWords = activeWords.slice(0, perPageJoinCap);
         if (sec.joining && page1JoinWords.length > 0 && !appState.settings.separateJoinSheet) {
           const cardsHtml = [];
           for (let i = 0; i < page1JoinWords.length; i++) {
@@ -3137,9 +3137,21 @@
       const isChecked = (typeof checked === `boolean`) ? checked : Boolean(document.getElementById(`chk-${key}`)?.checked);
       appState.sections[key] = isChecked;
       if (isChecked) {
-        if ((key === `joining` || key === `splitting`) && appState.selectedWordIds.length === 0) {
-          autoFillWordsForActiveUnit(8);
-          renderWordChips();
+        if (key === `joining` || key === `splitting`) {
+          const currentValidWords = getSelectedWords();
+          if (currentValidWords.length === 0) {
+            autoFillWordsForActiveUnit(8);
+            if (getSelectedWords().length === 0) {
+              const allPool = getAllWords();
+              if (allPool.length > 0) {
+                appState.selectedWordIds = allPool.slice(0, 8).map((w) => w.id);
+              }
+            }
+            renderWordChips();
+          }
+          if ((appState.settings.maxWordsPerSection || 0) < appState.selectedWordIds.length) {
+            appState.settings.maxWordsPerSection = Math.max(8, appState.selectedWordIds.length);
+          }
         }
         if (key === `tracing` && appState.selectedLetters.length === 0) {
           appState.selectedLetters = ARABIC_LETTERS.slice(0, 6).map((l) => l.char);
@@ -3223,6 +3235,9 @@
       appState.grade = `custom`;
       appState.unit = `custom-1`;
       appState.selectedWordIds.push(newWord.id);
+      if ((appState.settings.maxWordsPerSection || 6) < appState.selectedWordIds.length) {
+        appState.settings.maxWordsPerSection = appState.selectedWordIds.length;
+      }
       if (!appState.sections.joining && !appState.sections.splitting) {
         appState.sections.joining = true;
       }
