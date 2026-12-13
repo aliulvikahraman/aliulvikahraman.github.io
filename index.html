@@ -1262,6 +1262,357 @@
         display: none;
       }
     }
+  
+    /* MORPA ESİNTİLİ SINIF SEÇİCİ ŞERİDİ & 5 ADIMDA BAŞARI */
+    .quick-grade-bar {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin: 26px auto 0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .quick-grade-item {
+      width: 78px;
+      height: 82px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      font-family: inherit;
+    }
+
+    .quick-grade-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .quick-grade-item .qg-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .quick-grade-item .qg-sub {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .quick-grade-item[data-qg="5"] .qg-num { color: var(--cyan); }
+    .quick-grade-item[data-qg="6"] .qg-num { color: var(--coral); }
+    .quick-grade-item[data-qg="7"] .qg-num { color: var(--blue); }
+    .quick-grade-item[data-qg="8"] .qg-num { color: var(--gold); }
+
+    .quick-grade-item.active[data-qg="5"] {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2);
+    }
+
+    .quick-grade-item.active[data-qg="6"] {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      box-shadow: 0 8px 20px rgba(242, 92, 56, 0.2);
+    }
+
+    .quick-grade-item.active[data-qg="7"] {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 8px 20px rgba(22, 73, 216, 0.2);
+    }
+
+    .quick-grade-item.active[data-qg="8"] {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+    }
+
+    .steps-showcase-section {
+      padding: 46px 0 28px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps-heading {
+      text-align: center;
+      font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .steps-heading span {
+      color: var(--blue);
+    }
+
+    .steps-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .step-card-5 {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 14px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-card-5:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+      border-color: #CBD5E1;
+    }
+
+    .step-icon-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 2px;
+    }
+
+    .step-title-5 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .step-desc-5 {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1020px) {
+      .steps-grid-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .steps-grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .quick-grade-item { width: 68px; height: 72px; }
+      .quick-grade-item .qg-num { font-size: 1.3rem; }
+    }
+
+  
+    /* MODERN BENTO GRID & EDTECH VİTRİN (2026) */
+    .bento-showcase-section {
+      padding: 44px 0 18px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-tile {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .bento-featured {
+      grid-column: span 7;
+      background: linear-gradient(130deg, #1649D8 0%, #1E3A8A 62%, #0F172A 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(22, 73, 216, 0.2);
+    }
+
+    .bento-featured:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .bento-featured p {
+      color: #CBD5E1;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .bento-featured h3 {
+      color: #FFFFFF;
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .bento-side-col {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bento-mini-tile {
+      flex: 1;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    }
+
+    .bento-mini-tile:hover {
+      border-color: var(--cyan);
+    }
+
+    .bento-bottom-tile {
+      grid-column: span 6;
+    }
+
+    .bento-bottom-tile:hover {
+      border-color: var(--blue);
+    }
+
+    .bento-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .bento-featured .bento-tag {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+    }
+
+    .bento-tag-cyan {
+      background: var(--cyan-soft);
+      color: #0E7490;
+    }
+
+    .bento-tag-teal {
+      background: #F0FDFA;
+      color: #0F766E;
+    }
+
+    .bento-tag-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .bento-tag-coral {
+      background: var(--coral-soft);
+      color: #C2410C;
+    }
+
+    .bento-tile h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .bento-tile p.bento-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .bento-cta-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      width: fit-content;
+      box-shadow: 0 8px 20px rgba(242, 92, 56, 0.34);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .bento-cta-light:hover {
+      background: #E04823;
+      transform: translateY(-1px);
+    }
+
+    .bento-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--blue);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .bento-link-pill:hover {
+      text-decoration: underline;
+    }
+
+    .bento-watermark {
+      position: absolute;
+      right: 18px;
+      bottom: 8px;
+      font-family: 'Amiri', serif;
+      font-size: 5.5rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (max-width: 960px) {
+      .bento-featured,
+      .bento-side-col,
+      .bento-bottom-tile {
+        grid-column: span 12;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1321,43 +1672,121 @@
           <p>5–8. Sınıf Arapça • Akıllı Tahta &amp; Web Uyumlu</p>
         </div>
       </div>
+
+      <div class="container">
+        <div class="quick-grade-bar" role="group" aria-label="Hızlı Sınıf Seçimi">
+          <button type="button" class="quick-grade-item active" data-qg="5" onclick="jumpToGrade('5')">
+            <span class="qg-num">5.</span>
+            <span class="qg-sub">SINIF</span>
+          </button>
+          <button type="button" class="quick-grade-item" data-qg="6" onclick="jumpToGrade('6')">
+            <span class="qg-num">6.</span>
+            <span class="qg-sub">SINIF</span>
+          </button>
+          <button type="button" class="quick-grade-item" data-qg="7" onclick="jumpToGrade('7')">
+            <span class="qg-num">7.</span>
+            <span class="qg-sub">SINIF</span>
+          </button>
+          <button type="button" class="quick-grade-item" data-qg="8" onclick="jumpToGrade('8')">
+            <span class="qg-num">8.</span>
+            <span class="qg-sub">SINIF</span>
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- ÖNE ÇIKAN DİJİTAL SÖZLÜK VE HARF STÜDYOSU VİTRİNLERİ -->
-    <div class="container dict-spotlight">
-      <div class="dict-banner">
-        <div class="dict-banner-left">
-          <div class="dict-pill">🔊 SESLİ TELAFUZ • OKUNUŞ • ARAPÇA KLAVYE</div>
-          <h2>5–8. Sınıf Sesli Arapça–Türkçe Müfredat Sözlüğü</h2>
-          <p>Ders kitaplarındaki kelimelerin harekeli yazılışını, Türkçe okunuşunu ve net sesli telaffuzunu anında dinleyin; akıllı tahta moduyla sınıfta kullanın.</p>
-        </div>
-        <a href="sozluk.html" class="dict-banner-cta">
-          📖 Sözlüğü Şimdi Aç →
-        </a>
-      </div>
+    <!-- MORPA ESİNTİLİ 5 ADIMDA BAŞARI ŞERİDİ -->
+    <section class="steps-showcase-section">
+      <div class="container">
+        <h2 class="steps-heading">AUK Portal ile <span>5 Adımda Başarı!</span></h2>
+        <div class="steps-grid-5">
+          <a href="harf-studyosu.html" class="step-card-5">
+            <div class="step-icon-badge" style="background: #ECFEFF; color: #0E7490;">✍️</div>
+            <div class="step-title-5" style="color: var(--cyan);">ÖĞREN</div>
+            <div class="step-desc-5">Harf yazımı ve sesli sözlükle temelleri kavra</div>
+          </a>
 
-      <div class="dict-banner" style="margin-top: 16px; background: linear-gradient(125deg, #0E7490 0%, #155E75 58%, #0F172A 100%); box-shadow: 0 18px 40px rgba(14, 116, 144, 0.22);">
-        <div class="dict-banner-left">
-          <div class="dict-pill" style="background: rgba(6, 182, 212, 0.22); border-color: rgba(103, 232, 249, 0.45); color: #A5F3FC;">✍️ YUMUŞAK KALEM • 4 FONT • ADIM ADIM ANİMASYON</div>
-          <h2>Müstakil Arap Harfleri Yazım Stüdyosu</h2>
-          <p>28 Arap harfinin müstakil yazılışını, harekeli hallerini ve kalem yönünü animasyonla izleyin; Nesih, Rık'a, Amiri ve Scheherazade fontlarıyla tuvalde çalışın.</p>
-        </div>
-        <a href="harf-studyosu.html" class="dict-banner-cta" style="background: var(--cyan); box-shadow: 0 10px 24px rgba(6, 182, 212, 0.35);">
-          ✍️ Stüdyoyu Aç →
-        </a>
-      </div>
+          <a href="harf-birlestirme-atolyesi.html" class="step-card-5">
+            <div class="step-icon-badge" style="background: #F0FDFA; color: #0F766E;">🧩</div>
+            <div class="step-title-5" style="color: #0F766E;">BİRLEŞTİR</div>
+            <div class="step-desc-5">Ayrık harfleri birleştir ve sanal klavyeyle dene</div>
+          </a>
 
-      <div class="dict-banner" style="margin-top: 16px; background: linear-gradient(125deg, #0F766E 0%, #115E59 58%, #0F172A 100%); box-shadow: 0 18px 40px rgba(15, 118, 110, 0.22);">
-        <div class="dict-banner-left">
-          <div class="dict-pill" style="background: rgba(20, 184, 166, 0.24); border-color: rgba(94, 234, 212, 0.45); color: #99F6E4;">🧩 SÖZLÜK KELİMELERİ • SANAL KLAVYE • TAHTA UYGULAMASI</div>
-          <h2>Arapça Harf Birleştirme Atölyesi</h2>
-          <p>Sözlükteki ayrık harfleri ekranda görün, öğrenciniz normal tahtada birleştirsin; "Birleştir" ile doğru bitişik halini açın ve yan sanal klavyeyle canlı deneyin.</p>
+          <a href="#etkinlikler" class="step-card-5">
+            <div class="step-icon-badge" style="background: var(--coral-soft); color: var(--coral);">🎮</div>
+            <div class="step-title-5" style="color: var(--coral);">PEKİŞTİR</div>
+            <div class="step-desc-5">Ünite oyunları ve çalışma kağıtlarıyla pekiştir</div>
+          </a>
+
+          <a href="tahta-yarismasi.html" class="step-card-5">
+            <div class="step-icon-badge" style="background: var(--blue-soft); color: var(--blue);">🎯</div>
+            <div class="step-title-5" style="color: var(--blue);">YARIŞ</div>
+            <div class="step-desc-5">Akıllı tahta yarışması ve şube çarkıyla katıl</div>
+          </a>
+
+          <a href="#ogrenci-araclari" class="step-card-5">
+            <div class="step-icon-badge" style="background: var(--gold-soft); color: #D97706;">🔖</div>
+            <div class="step-title-5" style="color: #D97706;">ÜRET</div>
+            <div class="step-desc-5">Arapça ismini yaz ve kişisel ayracını oluştur</div>
+          </a>
         </div>
-        <a href="harf-birlestirme-atolyesi.html" class="dict-banner-cta" style="background: #0D9488; box-shadow: 0 10px 24px rgba(13, 148, 136, 0.35);">
-          🧩 Atölyeyi Aç →
-        </a>
       </div>
-    </div>
+    </section>
+
+    <!-- 2026 MODERN BENTO GRID ÖNE ÇIKAN ARAÇLAR VİTRİNİ -->
+    <section class="bento-showcase-section">
+      <div class="container">
+        <div class="bento-grid">
+          <article class="bento-tile bento-featured">
+            <div>
+              <div class="bento-tag">🔊 SESLİ TELAFUZ • OKUNUŞ • ARAPÇA KLAVYE</div>
+              <h3>5–8. Sınıf Sesli Arapça–Türkçe Sözlük</h3>
+              <p>Ders kitaplarındaki kelimelerin harekeli yazılışını, Türkçe okunuşunu ve net telaffuzunu anında dinleyin; akıllı tahta moduyla sınıfta kullanın.</p>
+            </div>
+            <a href="sozluk.html" class="bento-cta-light">📖 Sözlüğü Şimdi Aç →</a>
+            <span class="bento-watermark">عربي</span>
+          </article>
+
+          <div class="bento-side-col">
+            <article class="bento-tile bento-mini-tile">
+              <div>
+                <div class="bento-tag bento-tag-cyan">✍️ YUMUŞAK KALEM • 4 FONT</div>
+                <h4>Müstakil Harf Yazım Stüdyosu</h4>
+                <p class="bento-desc">28 harfin müstakil yazılışını, harekelerini ve kalem yönünü animasyonla izleyin; tuvalde çalışın.</p>
+              </div>
+              <a href="harf-studyosu.html" class="bento-link-pill" style="color: #0E7490;">Stüdyoyu Aç →</a>
+            </article>
+
+            <article class="bento-tile bento-mini-tile">
+              <div>
+                <div class="bento-tag bento-tag-teal">🧩 AYRIK → BİTİŞİK • SANAL KLAVYE</div>
+                <h4>Harf Birleştirme Atölyesi</h4>
+                <p class="bento-desc">Ayrık harfleri ekranda açın, tahtada birleştirme kontrolü ve sanal klavyeyle uygulayın.</p>
+              </div>
+              <a href="harf-birlestirme-atolyesi.html" class="bento-link-pill" style="color: #0F766E;">Atölyeyi Aç →</a>
+            </article>
+          </div>
+
+          <article class="bento-tile bento-bottom-tile">
+            <div>
+              <div class="bento-tag bento-tag-blue">🎯 AKILLI TAHTA &amp; ŞUBE ÇARKLARI</div>
+              <h4>Tahta Yarışması ve Öğrenci Seçme Çarkları</h4>
+              <p class="bento-desc">Sınıf içi takım yarışmaları ve şube bazlı öğrenci seçme çarklarıyla derslere hızlı ivme kazandırın.</p>
+            </div>
+            <a href="tahta-yarismasi.html" class="bento-link-pill">Tahta Yarışmasına Git →</a>
+          </article>
+
+          <article class="bento-tile bento-bottom-tile">
+            <div>
+              <div class="bento-tag bento-tag-coral">🔖 İSİM ÇEVİRİCİ &amp; KİTAP AYRACI</div>
+              <h4>Öğrenci Köşesi ve 18 Aralık Ayracı</h4>
+              <p class="bento-desc">Öğrenciler kendi adını Arapça harflerle görsün, harflerine ayrılsın ve yazdırılabilir kitap ayracını hazırlasın.</p>
+            </div>
+            <a href="#ogrenci-araclari" class="bento-link-pill" style="color: #C2410C;">Öğrenci Köşesine Git →</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section id="siniflar">
       <div class="container">
@@ -1522,13 +1951,27 @@
     let currentGrade = '5';
     let currentType = 'all';
 
-    function selectGrade(grade, el) {
+    function syncGradeActiveUI(grade) {
       currentGrade = grade;
-      document.querySelectorAll('.grade-card').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
+      document.querySelectorAll('.grade-card').forEach(c => {
+        c.classList.toggle('active', c.getAttribute('data-grade') === grade);
+      });
+      document.querySelectorAll('.quick-grade-item').forEach(q => {
+        q.classList.toggle('active', q.getAttribute('data-qg') === grade);
+      });
       document.getElementById('panelTitle').textContent = `${grade}. Sınıf Etkinlikleri ve Materyalleri`;
       renderWheels();
       renderActivities();
+    }
+
+    function selectGrade(grade, el) {
+      syncGradeActiveUI(grade);
+    }
+
+    function jumpToGrade(grade) {
+      syncGradeActiveUI(grade);
+      const target = document.getElementById('siniflar');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function filterType(type, el) {
