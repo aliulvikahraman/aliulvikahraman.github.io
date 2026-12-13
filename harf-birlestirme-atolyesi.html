@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harf Birleştirme Atölyesi | Ali Ulvi Kahraman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="sozluk.js" onerror="window.__sozlukYuklenemedi = true;"></script>
+  <style>
+    :root {
+      --primary: #1649D8;
+      --primary-dark: #0F35A3;
+      --primary-soft: #EEF3FF;
+      --cyan: #06B6D4;
+      --cyan-soft: #ECFEFF;
+      --coral: #F25C38;
+      --coral-soft: #FFF1ED;
+      --emerald: #10B981;
+      --emerald-soft: #ECFDF5;
+      --amber: #F59E0B;
+      --amber-soft: #FFFBEB;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Üst Başlık Çubuğu */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(22, 73, 216, 0.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-nav:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Ana Yerleşim */
+    main {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    @media (max-width: 1024px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .dot-coral { background: var(--coral); }
+
+    /* Sınıf & Filtre Kontrolleri */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: 14px;
+    }
+
+    .grade-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: #0E7490;
+    }
+
+    /* Bilgi Rozetleri */
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.warn {
+      background: var(--amber-soft);
+      color: #B45309;
+    }
+
+    .badge.ok {
+      background: var(--emerald-soft);
+      color: #047857;
+    }
+
+    /* Ayrık Harfler Sahnesi */
+    .stage-box {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EEF3FF 100%);
+      border: 2px dashed #CBD5E1;
+      border-radius: 18px;
+      padding: 26px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .separated-letters {
+      direction: rtl;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      min-height: 92px;
+    }
+
+    .letter-tile {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.3;
+      min-width: 72px;
+      padding: 8px 16px;
+      background: #fff;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .letter-tile.non-joiner {
+      border-color: #FCD34D;
+      background: #FFFDF5;
+    }
+
+    .letter-tile .pos-tag {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+      direction: ltr;
+    }
+
+    .letter-sep {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #94A3B8;
+    }
+
+    .hint-meaning {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid #DBEAFE;
+    }
+
+    .hint-meaning.hidden { display: none; }
+
+    /* Birleşmiş Sonuç Kutusu */
+    .result-box {
+      border-radius: 18px;
+      padding: 22px;
+      background: var(--emerald-soft);
+      border: 2px solid #6EE7B7;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .result-box.visible { display: flex; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .joined-word {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: clamp(3rem, 5.2vw, 4.4rem);
+      font-weight: 700;
+      color: #064E3B;
+      direction: rtl;
+      line-height: 1.35;
+    }
+
+    .joined-meaning {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #047857;
+    }
+
+    .joined-reading {
+      font-size: 0.9rem;
+      color: #065F46;
+      font-weight: 500;
+    }
+
+    /* Aksiyon Butonları */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-main {
+      flex: 1;
+      min-width: 190px;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-main:active { transform: scale(0.98); }
+
+    .btn-merge {
+      background: linear-gradient(135deg, var(--coral) 0%, #EA580C 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(242, 92, 56, 0.55);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(22, 73, 216, 0.5);
+    }
+
+    /* Sağ Panel: Canlı Sanal Klavye Birleştirici */
+    .vk-display {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vk-row-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .vk-separated-out {
+      direction: rtl;
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 40px;
+      background: #fff;
+      border: 1px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vk-joined-out {
+      direction: rtl;
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 76px;
+      background: #fff;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      word-break: break-word;
+    }
+
+    .vk-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-vk-tool {
+      flex: 1;
+      min-width: 90px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-vk-tool:hover { background: #F1F5F9; }
+    .btn-vk-tool.danger { color: #DC2626; border-color: #FECACA; background: #FEF2F2; }
+
+    /* Klavye Tuş Takımı */
+    .kb-section-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kb-grid {
+      direction: rtl;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .kb-key {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04);
+      transition: all 0.1s ease;
+      user-select: none;
+    }
+
+    .kb-key:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .kb-key:active { transform: translateY(1px); }
+
+    .kb-key.non-joiner-key {
+      background: #FFFDF5;
+      border-color: #FDE68A;
+    }
+
+    .kb-hareke-grid {
+      direction: rtl;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+
+    .kb-key.hareke {
+      font-size: 1.45rem;
+      height: 42px;
+      background: var(--cyan-soft);
+      border-color: #A5F3FC;
+      color: #0E7490;
+    }
+
+    .legend-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      padding: 9px 12px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">أ ب</div>
+      <div>
+        <h1>Arapça Harf Birleştirme Atölyesi</h1>
+        <p>Ayrık harfleri tahtada birleştir, doğru yazılımını anında kontrol et</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="harf-studyosu.html" class="btn-nav">✍️ Harf Yazım Atölyesi</a>
+      <a href="index.html" class="btn-nav">🏠 Ana Portal</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SOL PANEL: SÖZLÜK KELİMESİ & TAHTA UYGULAMASI -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="dot"></span>
+          <span>Sınıf Tahta Uygulaması</span>
+        </div>
+        <div class="toggle-group">
+          <button type="button" id="btnToggleHareke" class="toggle-btn active" title="Ayrık harflerde harekeleri göster/gizle">
+            Harekeli Gösterim: Açık
+          </button>
+          <button type="button" id="btnToggleHint" class="toggle-btn" title="Türkçe anlam ipucunu göster/gizle">
+            Anlam İpucu: Kapalı
+          </button>
+        </div>
+      </div>
+
+      <!-- Sınıf Seçimi -->
+      <div class="controls-bar">
+        <div class="grade-pills" id="gradePills">
+          <button type="button" class="pill active" data-grade="all">Tümü</button>
+          <button type="button" class="pill" data-grade="5">5. Sınıf</button>
+          <button type="button" class="pill" data-grade="6">6. Sınıf</button>
+          <button type="button" class="pill" data-grade="7">7. Sınıf</button>
+          <button type="button" class="pill" data-grade="8">8. Sınıf</button>
+        </div>
+        <span id="poolCountBadge" class="badge">Yükleniyor...</span>
+      </div>
+
+      <!-- Harf & Kural Rozetleri -->
+      <div class="meta-strip">
+        <div class="badges" id="ruleBadges"></div>
+      </div>
+
+      <!-- Ayrık Harfler Alanı -->
+      <div class="stage-box">
+        <div class="stage-label">Ayrık Harfler (Sağdan Sola Okuyarak Tahtaya Birleştirin)</div>
+        <div class="separated-letters" id="separatedContainer"></div>
+        <div class="hint-meaning hidden" id="hintMeaningBox"></div>
+      </div>
+
+      <!-- Birleştirilmiş Doğru Cevap Alanı -->
+      <div class="result-box" id="resultBox">
+        <div class="stage-label" style="color:#065F46;">Doğru Bitişik Yazılışı</div>
+        <div class="joined-word" id="joinedWordText"></div>
+        <div class="joined-meaning" id="joinedMeaningText"></div>
+        <div class="joined-reading" id="joinedReadingText"></div>
+      </div>
+
+      <!-- Ana Butonlar -->
+      <div class="action-row">
+        <button type="button" id="btnMerge" class="btn-main btn-merge">✨ Birleştir (Doğrusunu Göster)</button>
+        <button type="button" id="btnNext" class="btn-main btn-next">🎲 Sıradaki Kelime</button>
+      </div>
+    </section>
+
+    <!-- SAĞ PANEL: CANLI SANAL KLAVYE BİRLEŞTİRİCİ -->
+    <aside class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="dot dot-coral"></span>
+          <span>Canlı Sanal Klavye Deneme Alanı</span>
+        </div>
+      </div>
+
+      <div class="vk-display">
+        <div>
+          <div class="vk-row-label">Basılan Ayrık Harfler</div>
+          <div class="vk-separated-out" id="vkSeparatedOut">Harflere tıklayın...</div>
+        </div>
+        <div>
+          <div class="vk-row-label">Otomatik Birleşmiş Hali</div>
+          <div class="vk-joined-out" id="vkJoinedOut"></div>
+        </div>
+        <div class="vk-tools">
+          <button type="button" id="vkSpace" class="btn-vk-tool">␣ Boşluk</button>
+          <button type="button" id="vkBackspace" class="btn-vk-tool">⌫ Son Harfi Sil</button>
+          <button type="button" id="vkClear" class="btn-vk-tool danger">🗑️ Temizle</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="kb-section-title">Arapça Harfler (Sarı çerçeveliler kendinden sonrakine bitişmez)</div>
+        <div class="kb-grid" id="kbLetters"></div>
+      </div>
+
+      <div>
+        <div class="kb-section-title">Harekeler & Özel İşaretler</div>
+        <div class="kb-hareke-grid" id="kbHarekeler"></div>
+      </div>
+
+      <div class="legend-note">
+        💡 <strong>İpucu:</strong> <strong>ا ، د ، ذ ، ر ، ز ، و</strong> harfleri sağdan birleşir ama kendilerinden sonra gelen harfe <strong>sol taraftan bitişmez</strong>. Klavyeden peş peşe harf seçerek öğrencilerle canlı test yapabilirsiniz.
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Ali Ulvi Kahraman • Arapça Eğitim Portalı
+  </footer>
+
+  <script>
+    // Kendinden sonraki harfe bitişmeyen 6 temel harf (+ hemzeli elif varyantları)
+    const NON_JOINERS = new Set(['ا', 'أ', 'إ', 'آ', 'ٱ', 'د', 'ذ', 'ر', 'ز', 'و', 'ؤ', 'ة', 'ى']);
+    // Harekeler ve uzatma/şedde işaretleri (Unicode Arapça hareke aralığı)
+    const DIACRITICS_REGEX = /[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+    const SINGLE_DIACRITIC = /^[\u064B-\u065F\u0670]$/;
+
+    // sozluk.js yüklenemezse veya boşsa kullanılacak yedek sınıf kelimeleri
+    const FALLBACK_WORDS = [
+      { ar: 'مَدْرَسَة', tr: 'Okul', okunus: 'Medresetün', sinif: '5' },
+      { ar: 'كِتَاب', tr: 'Kitap', okunus: 'Kitâbün', sinif: '5' },
+      { ar: 'قَلَم', tr: 'Kalem', okunus: 'Kalemün', sinif: '5' },
+      { ar: 'مُعَلِّم', tr: 'Öğretmen (Erkek)', okunus: 'Muallimün', sinif: '5' },
+      { ar: 'طَالِبَة', tr: 'Öğrenci (Kız)', okunus: 'Tâlibetün', sinif: '5' },
+      { ar: 'بَيْت', tr: 'Ev', okunus: 'Beytün', sinif: '5' },
+      { ar: 'بَاب', tr: 'Kapı', okunus: 'Bâbün', sinif: '5' },
+      { ar: 'سَبُّورَة', tr: 'Yazı Tahtası', okunus: 'Sebbûratün', sinif: '5' },
+      { ar: 'حَقِيبَة', tr: 'Çanta', okunus: 'Hakîbetün', sinif: '6' },
+      { ar: 'مِسْطَرَة', tr: 'Cetvel', okunus: 'Mistaratün', sinif: '6' },
+      { ar: 'فَصْل', tr: 'Sınıf', okunus: 'Faslün', sinif: '6' },
+      { ar: 'صَدِيق', tr: 'Arkadaş', okunus: 'Sadîkun', sinif: '6' },
+      { ar: 'مَكْتَبَة', tr: 'Kütüphane', okunus: 'Mektebetün', sinif: '7' },
+      { ar: 'مُسْتَشْفَى', tr: 'Hastane', okunus: 'Müsteşfâ', sinif: '7' },
+      { ar: 'حَاسُوب', tr: 'Bilgisayar', okunus: 'Hâsûbün', sinif: '7' },
+      { ar: 'مُهَنْدِس', tr: 'Mühendis', okunus: 'Mühendisün', sinif: '8' },
+      { ar: 'طَبِيب', tr: 'Doktor', okunus: 'Tabîbün', sinif: '8' }
+    ];
+
+    // sozluk.js içindeki olası farklı değişken ve alan adlarını otomatik tanır
+    function loadDictionaryFromGlobal() {
+      const candidates = [
+        window.sozluk,
+        window.SOZLUK,
+        window.kelimeler,
+        window.KELIMELER,
+        window.words,
+        window.vocabulary,
+        window.sozlukVerisi
+      ];
+
+      let rawList = null;
+      for (const item of candidates) {
+        if (Array.isArray(item) && item.length > 0) {
+          rawList = item;
+          break;
+        }
+      }
+
+      if (!rawList) return FALLBACK_WORDS;
+
+      const normalized = rawList.map(entry => {
+        const ar = entry.ar || entry.arapca || entry.arabic || entry.kelime || entry.word || '';
+        const tr = entry.tr || entry.turkce || entry.turkish || entry.anlam || entry.meaning || '';
+        const okunus = entry.okunus || entry.telaffuz || entry.transliteration || entry.reading || '';
+        const rawGrade = String(entry.sinif || entry.grade || entry.level || entry.duzey || '5');
+        const gradeMatch = rawGrade.match(/[5-8]/);
+        const sinif = gradeMatch ? gradeMatch[0] : '5';
+        return { ar: String(ar).trim(), tr: String(tr).trim(), okunus: String(okunus).trim(), sinif };
+      }).filter(w => w.ar.length > 0 && !w.ar.includes(' ')); // Tek kelimeleri seç
+
+      return normalized.length > 0 ? normalized : FALLBACK_WORDS;
+    }
+
+    // Bir Arapça kelimeyi harf + üzerindeki harekeler şeklinde parçalara ayırır
+    function splitArabicLetters(word) {
+      const chars = Array.from(word.trim());
+      const groups = [];
+      for (const ch of chars) {
+        if (SINGLE_DIACRITIC.test(ch) && groups.length > 0) {
+          groups[groups.length - 1] += ch;
+        } else if (ch !== 'ـ') {
+          groups.push(ch);
+        }
+      }
+      return groups;
+    }
+
+    function stripHareke(text) {
+      return text.replace(DIACRITICS_REGEX, '');
+    }
+
+    // Uygulama Durumu
+    const ALL_WORDS = loadDictionaryFromGlobal();
+    let selectedGrade = 'all';
+    let showHareke = true;
+    let showHint = false;
+    let currentWord = null;
+    let usedIndices = new Set();
+
+    function getFilteredPool() {
+      if (selectedGrade === 'all') return ALL_WORDS;
+      const filtered = ALL_WORDS.filter(w => w.sinif === selectedGrade);
+      return filtered.length > 0 ? filtered : ALL_WORDS;
+    }
+
+    function pickNextWord() {
+      const pool = getFilteredPool();
+      document.getElementById('poolCountBadge').textContent = `${pool.length} Kelime`;
+
+      if (usedIndices.size >= pool.length) {
+        usedIndices.clear();
+      }
+
+      let idx;
+      let guard = 0;
+      do {
+        idx = Math.floor(Math.random() * pool.length);
+        guard++;
+      } while (usedIndices.has(idx) && guard < 40);
+
+      usedIndices.add(idx);
+      currentWord = pool[idx];
+      renderCurrentWord();
+    }
+
+    function renderCurrentWord() {
+      if (!currentWord) return;
+
+      const rawGroups = splitArabicLetters(currentWord.ar);
+      const displayGroups = showHareke ? rawGroups : rawGroups.map(stripHareke);
+
+      // Ayrık harf kutularını oluştur
+      const container = document.getElementById('separatedContainer');
+      container.innerHTML = '';
+
+      let nonJoinerCount = 0;
+
+      displayGroups.forEach((glyph, i) => {
+        const baseLetter = stripHareke(glyph);
+        const isNonJoiner = NON_JOINERS.has(baseLetter);
+        if (isNonJoiner && i < displayGroups.length - 1) nonJoinerCount++;
+
+        const tile = document.createElement('div');
+        tile.className = 'letter-tile' + (isNonJoiner && i < displayGroups.length - 1 ? ' non-joiner' : '');
+
+        let posLabel = 'Ortada';
+        if (i === 0) posLabel = 'Başta';
+        else if (i === displayGroups.length - 1) posLabel = 'Sonda';
+
+        tile.innerHTML = `${glyph}<span class="pos-tag">${posLabel}</span>`;
+        container.appendChild(tile);
+
+        if (i < displayGroups.length - 1) {
+          const sep = document.createElement('span');
+          sep.className = 'letter-sep';
+          sep.textContent = '+';
+          container.appendChild(sep);
+        }
+      });
+
+      // Rozetleri güncelle
+      const badgesEl = document.getElementById('ruleBadges');
+      badgesEl.innerHTML = `
+        <span class="badge">${currentWord.sinif}. Sınıf</span>
+        <span class="badge">${rawGroups.length} Harf</span>
+        ${nonJoinerCount > 0
+          ? `<span class="badge warn">⚠️ ${nonJoinerCount} bitişmeyen harf var</span>`
+          : `<span class="badge ok">✓ Tüm harfler birbirine bitişir</span>`
+        }
+      `;
+
+      // İpucu kutusu
+      const hintBox = document.getElementById('hintMeaningBox');
+      hintBox.textContent = `Anlamı: ${currentWord.tr}`;
+      hintBox.classList.toggle('hidden', !showHint);
+
+      // Sonuç alanını sıfırla ve hazırla
+      const resultBox = document.getElementById('resultBox');
+      resultBox.classList.remove('visible');
+      document.getElementById('joinedWordText').textContent = currentWord.ar;
+      document.getElementById('joinedMeaningText').textContent = currentWord.tr;
+      document.getElementById('joinedReadingText').textContent = currentWord.okunus ? `Okunuşu: ${currentWord.okunus}` : '';
+    }
+
+    // Sınıf filtre butonları
+    document.getElementById('gradePills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      selectedGrade = btn.dataset.grade;
+      usedIndices.clear();
+      pickNextWord();
+    });
+
+    // Hareke aç/kapat
+    document.getElementById('btnToggleHareke').addEventListener('click', (e) => {
+      showHareke = !showHareke;
+      e.target.classList.toggle('active', showHareke);
+      e.target.textContent = `Harekeli Gösterim: ${showHareke ? 'Açık' : 'Kapalı'}`;
+      renderCurrentWord();
+    });
+
+    // İpucu aç/kapat
+    document.getElementById('btnToggleHint').addEventListener('click', (e) => {
+      showHint = !showHint;
+      e.target.classList.toggle('active', showHint);
+      e.target.textContent = `Anlam İpucu: ${showHint ? 'Açık' : 'Kapalı'}`;
+      document.getElementById('hintMeaningBox').classList.toggle('hidden', !showHint);
+    });
+
+    // Birleştir ve Sıradaki butonları
+    document.getElementById('btnMerge').addEventListener('click', () => {
+      document.getElementById('resultBox').classList.add('visible');
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      pickNextWord();
+    });
+
+    // --- SANAL KLAVYE BİRLEŞTİRİCİ ---
+    const ARABIC_KEYS = [
+      'ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ',
+      'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص',
+      'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق',
+      'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي',
+      'أ', 'إ', 'آ', 'ة', 'ى', 'ء', 'لا'
+    ];
+
+    const HAREKE_KEYS = [
+      { label: 'ـَ', char: '\u064E', title: 'Üstün (Fetha)' },
+      { label: 'ـِ', char: '\u0650', title: 'Esre (Kesra)' },
+      { label: 'ـُ', char: '\u064F', title: 'Ötre (Damme)' },
+      { label: 'ـْ', char: '\u0652', title: 'Cezm (Sükûn)' },
+      { label: 'ـّ', char: '\u0651', title: 'Şedde' },
+      { label: 'ـً', char: '\u064B', title: 'İki Üstün' },
+      { label: 'ـٍ', char: '\u064D', title: 'İki Esre' },
+      { label: 'ـٌ', char: '\u064C', title: 'İki Ötre' }
+    ];
+
+    let vkBuffer = [];
+
+    function renderVirtualKeyboardOutputs() {
+      const sepOut = document.getElementById('vkSeparatedOut');
+      const joinOut = document.getElementById('vkJoinedOut');
+
+      if (vkBuffer.length === 0) {
+        sepOut.textContent = 'Harflere tıklayın...';
+        sepOut.style.color = '#94A3B8';
+        joinOut.textContent = '';
+        return;
+      }
+
+      sepOut.style.color = 'var(--primary)';
+      const joinedString = vkBuffer.join('');
+      const groups = splitArabicLetters(joinedString).map(g => g === ' ' ? '␣' : g);
+      sepOut.textContent = groups.join(' - ');
+      joinOut.textContent = joinedString;
+    }
+
+    const kbLettersEl = document.getElementById('kbLetters');
+    ARABIC_KEYS.forEach(ch => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'kb-key' + (NON_JOINERS.has(ch) ? ' non-joiner-key' : '');
+      btn.textContent = ch;
+      btn.addEventListener('click', () => {
+        vkBuffer.push(ch);
+        renderVirtualKeyboardOutputs();
+      });
+      kbLettersEl.appendChild(btn);
+    });
+
+    const kbHarekelerEl = document.getElementById('kbHarekeler');
+    HAREKE_KEYS.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'kb-key hareke';
+      btn.textContent = item.label;
+      btn.title = item.title;
+      btn.addEventListener('click', () => {
+        if (vkBuffer.length > 0 && vkBuffer[vkBuffer.length - 1] !== ' ') {
+          vkBuffer.push(item.char);
+          renderVirtualKeyboardOutputs();
+        }
+      });
+      kbHarekelerEl.appendChild(btn);
+    });
+
+    document.getElementById('vkSpace').addEventListener('click', () => {
+      if (vkBuffer.length > 0 && vkBuffer[vkBuffer.length - 1] !== ' ') {
+        vkBuffer.push(' ');
+        renderVirtualKeyboardOutputs();
+      }
+    });
+
+    document.getElementById('vkBackspace').addEventListener('click', () => {
+      vkBuffer.pop();
+      renderVirtualKeyboardOutputs();
+    });
+
+    document.getElementById('vkClear').addEventListener('click', () => {
+      vkBuffer = [];
+      renderVirtualKeyboardOutputs();
+    });
+
+    // Başlangıç kelimesini yükle
+    pickNextWord();
+  </script>
+</body>
+</html>
