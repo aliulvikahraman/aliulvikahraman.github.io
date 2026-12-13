@@ -1581,10 +1581,19 @@
                   <label class="field-label" for="trace-cols-select">Satır Tekrarı</label>
                   <select class="select-control" id="trace-cols-select" onchange="updateSetting('traceCols', Number(this.value))">
                     <option value="5">1 Örnek + 4 Yazım</option>
-                    <option value="7" selected>1 Örnek + 6 Yazım</option>
+                    <option value="7" selected>1 Örnek + 6 Yazım (3 İz + 3 Kendi)</option>
                     <option value="9">1 Örnek + 8 Yazım</option>
                   </select>
                 </div>
+                <div class="field-group">
+                  <label class="field-label" for="trace-practice-mode">İz / Kendin Yazma</label>
+                  <select class="select-control" id="trace-practice-mode" onchange="updateSetting('tracePracticeMode', this.value)">
+                    <option value="half-free" selected>Yarı İz + Son 3 Kendi Yazsın</option>
+                    <option value="full-guide">Tamamı Kılavuzlu</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row" style="margin-bottom: 0.6rem;">
                 <div class="field-group">
                   <span class="field-label">Hızlı Harf Seçimi</span>
                   <button type="button" class="btn-mini" style="width: 100%; justify-content: center;" onclick="syncLettersFromWords()">Kelimelerden Al</button>
@@ -1622,6 +1631,10 @@
               <label class="check-row">
                 <input type="checkbox" id="chk-join-meaning" checked onchange="updateSetting('showJoinMeaning', this.checked)">
                 <span>Yazım kutusunun altında Türkçe anlam ipucu göster</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-separate-join-sheet" onchange="updateSetting('separateJoinSheet', this.checked)">
+                <span>Harf birleştirme için ayrı A4 çalışma kağıdı oluştur</span>
               </label>
             </div>
           </div>
@@ -1986,6 +1999,8 @@
           traceStyle: `dotted`,
           traceHareke: `none`,
           traceCols: 7,
+          tracePracticeMode: `half-free`,
+          separateJoinSheet: false,
           highlightNonJoin: true,
           showJoinMeaning: true,
           showMatchPron: false,
@@ -2234,6 +2249,7 @@
       setVal(`trace-style-select`, appState.settings.traceStyle);
       setVal(`trace-hareke-select`, appState.settings.traceHareke);
       setVal(`trace-cols-select`, String(appState.settings.traceCols));
+      setVal(`trace-practice-mode`, appState.settings.tracePracticeMode || `half-free`);
       setVal(`max-items-select`, String(appState.settings.maxWordsPerSection));
 
       setChk(`chk-tracing`, appState.sections.tracing);
@@ -2243,6 +2259,7 @@
 
       setChk(`chk-highlight-nonjoin`, appState.settings.highlightNonJoin);
       setChk(`chk-join-meaning`, appState.settings.showJoinMeaning);
+      setChk(`chk-separate-join-sheet`, appState.settings.separateJoinSheet);
       setChk(`chk-match-pron`, appState.settings.showMatchPron);
       setChk(`chk-show-hareke`, appState.settings.showHareke);
       setChk(`chk-student-info`, appState.settings.showStudentInfo);
@@ -2314,8 +2331,17 @@
           </div>
         `);
 
+        const freeCount = (appState.settings.tracePracticeMode === `full-guide`) ? 0 : Math.min(3, Math.max(1, cols - 2));
+        const guideEndIdx = cols - freeCount;
         for (let c = 1; c < cols; c++) {
-          if (appState.settings.traceStyle === `dotted`) {
+          const isFreeCell = c >= guideEndIdx;
+          if (isFreeCell) {
+            cells.push(`
+              <div class="trace-cell is-free-write">
+                <span class="trace-baseline"></span>
+              </div>
+            `);
+          } else if (appState.settings.traceStyle === `dotted`) {
             cells.push(`
               <div class="trace-cell">
                 <span class="trace-baseline"></span>
@@ -2381,7 +2407,8 @@
       if (statSec) statSec.textContent = String(enabledCount);
       if (statLet) statLet.textContent = String(activeLetters.length);
       if (statWrd) statWrd.textContent = String(activeWords.length);
-      const totalSheets = (hasTwoLetterPages ? 2 : 1) + (appState.settings.includeAnswerKey ? 1 : 0);
+      const hasSeparateJoinPage = Boolean(sec.joining && activeWords.length > 0 && appState.settings.separateJoinSheet);
+      const totalSheets = (hasTwoLetterPages ? 2 : 1) + (hasSeparateJoinPage ? 1 : 0) + (appState.settings.includeAnswerKey ? 1 : 0);
       if (statPgs) statPgs.textContent = `${totalSheets} A4`;
 
       const fontClass = appState.settings.arabicFont === `scheherazade` ? `use-scheherazade` : ``;
@@ -2403,8 +2430,8 @@
           sheetBodyHtml += buildTracingSectionHtml(page1Letters, sectionIndex++);
         }
 
-        // 2. Harf Birleştirme (Isolated -> Joined)
-        if (sec.joining && activeWords.length > 0) {
+        // 2. Harf Birleştirme (Isolated -> Joined) — ayrı kağıt seçilmediyse ana sayfada
+        if (sec.joining && activeWords.length > 0 && !appState.settings.separateJoinSheet) {
           const cardsHtml = [];
           for (let i = 0; i < activeWords.length; i++) {
             const w = activeWords[i];
@@ -2585,6 +2612,70 @@
         `;
       }
 
+      // Optional Separate Joining Worksheet Page
+      let separateJoinPageHtml = ``;
+      if (hasSeparateJoinPage) {
+        const joinCards = [];
+        for (let i = 0; i < activeWords.length; i++) {
+          const w = activeWords[i];
+          const clusters = splitArabicClusters(w.ar, appState.settings.showHareke);
+          const tilesHtml = [];
+          for (let k = 0; k < clusters.length; k++) {
+            const cl = clusters[k];
+            if (cl.isSpace) {
+              tilesHtml.push(`<span class="letter-sep">/</span>`);
+            } else {
+              const njClass = (appState.settings.highlightNonJoin && cl.nonJoin) ? `is-non-join` : ``;
+              tilesHtml.push(`<span class="letter-tile ${njClass}">${escapeHtml(cl.text)}</span>`);
+            }
+          }
+          const meaningText = appState.settings.showJoinMeaning ? escapeHtml(w.tr) : `Kelimeyi birleştiriniz`;
+          joinCards.push(`
+            <div class="join-item">
+              <div class="join-letters-row">${tilesHtml.join(``)}</div>
+              <div class="join-write-box">
+                <span class="join-clue">${meaningText}</span>
+                <span class="join-clue">................................</span>
+              </div>
+            </div>
+          `);
+        }
+        const legendHtml = appState.settings.highlightNonJoin
+          ? `<div class="non-join-legend">
+              <span>💡 İpucu: Sarı kutudaki harfler kendisinden sonraki harfe bitişmez:</span>
+              <span class="non-join-chars">ا ، د ، ذ ، ر ، ز ، و</span>
+            </div>`
+          : ``;
+        const joinPageNum = (hasTwoLetterPages ? 3 : 2);
+        separateJoinPageHtml = `
+          <article class="a4-sheet answer-sheet ${fontClass}" id="a4-page-joining">
+            <div class="sheet-top-bar">
+              <div class="sheet-brand">
+                <div class="sheet-emblem" aria-hidden="true">أ ب</div>
+                <div class="sheet-title-wrap">
+                  <h2>${escapeHtml(appState.settings.title || `Arapça Çalışma Kağıdı`)} — Harf Birleştirme Kağıdı</h2>
+                  <p>${escapeHtml(appState.settings.subtitle || `Ali Ulvi Kahraman • Arapça Eğitim Portalı`)}</p>
+                </div>
+              </div>
+              <span class="sheet-meta-pill">${escapeHtml(gradeBadgeText)} • Birleştirme</span>
+            </div>
+            ${studentRowHtml}
+            <section class="ws-section">
+              <div class="ws-section-head">
+                <h3 class="ws-section-title"><span class="ws-num">1</span> Harf Birleştirme Çalışma Kağıdı</h3>
+                <span class="ws-hint">Ayrık harfleri kurallara göre birleştirip alt kutuya yazınız.</span>
+              </div>
+              ${legendHtml}
+              <div class="join-grid">${joinCards.join(``)}</div>
+            </section>
+            <div class="sheet-footer">
+              <span>Arapça Çalışma Kağıdı Üreticisi</span>
+              <span>aliulvikahraman.com.tr</span>
+            </div>
+          </article>
+        `;
+      }
+
       // Optional Answer Key Sheet
       let page2Html = ``;
       if (appState.settings.includeAnswerKey && enabledCount > 0 && activeWords.length > 0) {
@@ -2638,7 +2729,7 @@
         `;
       }
 
-      stage.innerHTML = page1Html + backLetterPageHtml + page2Html;
+      stage.innerHTML = page1Html + backLetterPageHtml + separateJoinPageHtml + page2Html;
     }
 
     function renderAll() {
