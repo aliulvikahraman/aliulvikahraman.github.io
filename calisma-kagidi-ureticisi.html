@@ -3011,6 +3011,10 @@
         appState.selectedWordIds.splice(idx, 1);
       } else {
         appState.selectedWordIds.push(wordId);
+        if (!appState.sections.joining && !appState.sections.splitting) {
+          appState.sections.joining = true;
+          syncControlsToState();
+        }
       }
       appState.activePreset = ``;
       renderWordChips();
@@ -3219,11 +3223,14 @@
       appState.grade = `custom`;
       appState.unit = `custom-1`;
       appState.selectedWordIds.push(newWord.id);
+      if (!appState.sections.joining && !appState.sections.splitting) {
+        appState.sections.joining = true;
+      }
       arEl.value = ``;
       trEl.value = ``;
       if (pronEl) pronEl.value = ``;
       renderAll();
-      showStatusMessage(`"${ar}" kelimesi eklendi ve seçildi.`, false);
+      showStatusMessage(`"${ar}" kelimesi eklendi ve Harf Birleştirme bölümüne eklendi.`, false);
       saveState();
     }
 
