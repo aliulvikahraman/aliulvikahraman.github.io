@@ -1413,7 +1413,49 @@
       }
     }
 
+    /* 2 Sayfa Arkalı Önlü (16 + 16 = 32 Kelime) Sığdırma Düzeni */
+    .a4-sheet.has-compact-join {
+      height: 1123px;
+      padding: 20px 26px;
+      gap: 10px;
+    }
+    .a4-sheet.has-compact-join .join-grid {
+      gap: 7px 10px;
+    }
+    .a4-sheet.has-compact-join .join-item {
+      padding: 6px 8px;
+      gap: 4px;
+      border-radius: 8px;
+    }
+    .a4-sheet.has-compact-join .letter-tile {
+      min-width: 24px;
+      height: 27px;
+      font-size: 1.12rem;
+    }
+    .a4-sheet.has-compact-join .join-write-box {
+      height: 30px;
+      padding: 0 8px;
+    }
+    @media print {
+      .a4-sheet.has-compact-join {
+        height: 282mm !important;
+        min-height: 282mm !important;
+        padding: 0 !important;
+        gap: 8px !important;
+      }
+      .a4-sheet.has-compact-join .join-grid {
+        gap: 5px 8px !important;
+      }
+      .a4-sheet.has-compact-join .join-item {
+        padding: 4px 7px !important;
+      }
+      .a4-sheet.has-compact-join .join-write-box {
+        height: 27px !important;
+      }
+    }
+
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
   <header class="portal-header no-print">
@@ -1434,9 +1476,13 @@
           <span aria-hidden="true">🔀</span>
           <span>Karıştır</span>
         </button>
-        <button type="button" class="btn-nav-print" onclick="printWorksheet()">
+        <button type="button" class="btn-nav" onclick="printWorksheet()">
           <span aria-hidden="true">🖨️</span>
-          <span>A4 Yazdır / PDF</span>
+          <span>Yazdır</span>
+        </button>
+        <button type="button" class="btn-nav-print" id="btn-header-pdf" onclick="downloadWorksheetPdf()">
+          <span aria-hidden="true">📄</span>
+          <span>PDF İndir</span>
         </button>
       </div>
     </div>
@@ -1697,12 +1743,13 @@
               </select>
             </div>
             <div class="field-group">
-              <label class="field-label" for="max-items-select">Kelime Limiti / Bölüm</label>
+              <label class="field-label" for="max-items-select">Kelime Kapasitesi (2 Sayfa)</label>
               <select class="select-control" id="max-items-select" onchange="updateSetting('maxWordsPerSection', Number(this.value))">
-                <option value="4">4 Kelime</option>
-                <option value="6" selected>6 Kelime</option>
-                <option value="8">8 Kelime</option>
-                <option value="10">10 Kelime</option>
+                <option value="8">8 Kelime (Tek Sayfa)</option>
+                <option value="16">16 Kelime (Tam 1 Sayfa)</option>
+                <option value="24">24 Kelime (Ön + Arka Yüz)</option>
+                <option value="32" selected>32 Kelime (2 Sayfa Tam Dolu • 16+16)</option>
+                <option value="999">Seçili Tüm Kelimeler</option>
               </select>
             </div>
           </div>
@@ -1745,9 +1792,13 @@
               <span aria-hidden="true">🔑</span>
               <span id="toolbar-key-label">Cevap Anahtarı Ekle</span>
             </button>
-            <button type="button" class="btn-accent" onclick="printWorksheet()">
+            <button type="button" class="btn-secondary" onclick="printWorksheet()">
               <span aria-hidden="true">🖨️</span>
-              <span>Yazdır / PDF Kaydet</span>
+              <span>Yazdır</span>
+            </button>
+            <button type="button" class="btn-accent" id="btn-toolbar-pdf" onclick="downloadWorksheetPdf()">
+              <span aria-hidden="true">📄</span>
+              <span>PDF İndir</span>
             </button>
           </div>
         </div>
@@ -2007,7 +2058,7 @@
           showHareke: true,
           showStudentInfo: true,
           includeAnswerKey: false,
-          maxWordsPerSection: 6
+          maxWordsPerSection: 32
         },
         shuffleSeed: 17
       };
@@ -2408,7 +2459,9 @@
       if (statLet) statLet.textContent = String(activeLetters.length);
       if (statWrd) statWrd.textContent = String(activeWords.length);
       const hasSeparateJoinPage = Boolean(sec.joining && activeWords.length > 0 && appState.settings.separateJoinSheet);
-      const totalSheets = (hasTwoLetterPages ? 2 : 1) + (hasSeparateJoinPage ? 1 : 0) + (appState.settings.includeAnswerKey ? 1 : 0);
+      const backJoinWords = (sec.joining && activeWords.length > 16) ? activeWords.slice(16, 32) : [];
+      const hasBackJoinPage = backJoinWords.length > 0;
+      const totalSheets = (hasTwoLetterPages ? 2 : 1) + (hasSeparateJoinPage ? 1 : 0) + (hasBackJoinPage ? 1 : 0) + (appState.settings.includeAnswerKey ? 1 : 0);
       if (statPgs) statPgs.textContent = `${totalSheets} A4`;
 
       const fontClass = appState.settings.arabicFont === `scheherazade` ? `use-scheherazade` : ``;
@@ -2430,11 +2483,12 @@
           sheetBodyHtml += buildTracingSectionHtml(page1Letters, sectionIndex++);
         }
 
-        // 2. Harf Birleştirme (Isolated -> Joined) — ayrı kağıt seçilmediyse ana sayfada
-        if (sec.joining && activeWords.length > 0 && !appState.settings.separateJoinSheet) {
+        // 2. Harf Birleştirme (Isolated -> Joined) — Ön Yüz (en fazla 16 kelime; 17-32 arası arka yüze geçer)
+        const page1JoinWords = activeWords.slice(0, 16);
+        if (sec.joining && page1JoinWords.length > 0 && !appState.settings.separateJoinSheet) {
           const cardsHtml = [];
-          for (let i = 0; i < activeWords.length; i++) {
-            const w = activeWords[i];
+          for (let i = 0; i < page1JoinWords.length; i++) {
+            const w = page1JoinWords[i];
             const clusters = splitArabicClusters(w.ar, appState.settings.showHareke);
             const tilesHtml = [];
             for (let k = 0; k < clusters.length; k++) {
@@ -2615,9 +2669,10 @@
       // Optional Separate Joining Worksheet Page
       let separateJoinPageHtml = ``;
       if (hasSeparateJoinPage) {
+        const firstJoinSlice = activeWords.slice(0, 16);
         const joinCards = [];
-        for (let i = 0; i < activeWords.length; i++) {
-          const w = activeWords[i];
+        for (let i = 0; i < firstJoinSlice.length; i++) {
+          const w = firstJoinSlice[i];
           const clusters = splitArabicClusters(w.ar, appState.settings.showHareke);
           const tilesHtml = [];
           for (let k = 0; k < clusters.length; k++) {
@@ -2648,7 +2703,7 @@
           : ``;
         const joinPageNum = (hasTwoLetterPages ? 3 : 2);
         separateJoinPageHtml = `
-          <article class="a4-sheet answer-sheet ${fontClass}" id="a4-page-joining">
+          <article class="a4-sheet answer-sheet ${fontClass} ${activeWords.length >= 9 ? `has-compact-join` : ``}" id="a4-page-joining">
             <div class="sheet-top-bar">
               <div class="sheet-brand">
                 <div class="sheet-emblem" aria-hidden="true">أ ب</div>
@@ -2670,6 +2725,68 @@
             </section>
             <div class="sheet-footer">
               <span>Arapça Çalışma Kağıdı Üreticisi</span>
+              <span>aliulvikahraman.com.tr</span>
+            </div>
+          </article>
+        `;
+      }
+
+      // Optional Back Join Page (17–32. Kelimeler — Arka Yüz)
+      let backJoinPageHtml = ``;
+      if (hasBackJoinPage && enabledCount > 0) {
+        const backJoinCards = [];
+        for (let i = 0; i < backJoinWords.length; i++) {
+          const w = backJoinWords[i];
+          const clusters = splitArabicClusters(w.ar, appState.settings.showHareke);
+          const tilesHtml = [];
+          for (let k = 0; k < clusters.length; k++) {
+            const cl = clusters[k];
+            if (cl.isSpace) {
+              tilesHtml.push(`<span class="letter-sep">/</span>`);
+            } else {
+              const njClass = (appState.settings.highlightNonJoin && cl.nonJoin) ? `is-non-join` : ``;
+              tilesHtml.push(`<span class="letter-tile ${njClass}">${escapeHtml(cl.text)}</span>`);
+            }
+          }
+          const meaningText = appState.settings.showJoinMeaning ? escapeHtml(w.tr) : `Kelimeyi birleştiriniz`;
+          backJoinCards.push(`
+            <div class="join-item">
+              <div class="join-letters-row">${tilesHtml.join(``)}</div>
+              <div class="join-write-box">
+                <span class="join-clue">${meaningText}</span>
+                <span class="join-clue">................................</span>
+              </div>
+            </div>
+          `);
+        }
+        const backLegendHtml = appState.settings.highlightNonJoin
+          ? `<div class="non-join-legend">
+              <span>💡 İpucu: Sarı kutudaki harfler kendisinden sonraki harfe bitişmez:</span>
+              <span class="non-join-chars">ا ، د ، ذ ، ر ، ز ، و</span>
+            </div>`
+          : ``;
+        backJoinPageHtml = `
+          <article class="a4-sheet answer-sheet ${fontClass} ${backJoinWords.length >= 9 ? `has-compact-join` : ``}" id="a4-page-joining-back">
+            <div class="sheet-top-bar">
+              <div class="sheet-brand">
+                <div class="sheet-emblem" aria-hidden="true">أ ب</div>
+                <div class="sheet-title-wrap">
+                  <h2>${escapeHtml(appState.settings.title || `Arapça Çalışma Kağıdı`)} — Harf Birleştirme (Arka Yüz)</h2>
+                  <p>${escapeHtml(appState.settings.subtitle || `Ali Ulvi Kahraman • Arapça Eğitim Portalı`)}</p>
+                </div>
+              </div>
+              <span class="sheet-meta-pill">${escapeHtml(gradeBadgeText)} • Arka Yüz (17–${16 + backJoinWords.length}. Kelime)</span>
+            </div>
+            <section class="ws-section">
+              <div class="ws-section-head">
+                <h3 class="ws-section-title"><span class="ws-num">2</span> Harf Birleştirme Alıştırması (Devam)</h3>
+                <span class="ws-hint">Ayrık harfleri kurallara göre birleştirip alt kutuya yazınız.</span>
+              </div>
+              ${backLegendHtml}
+              <div class="join-grid">${backJoinCards.join(``)}</div>
+            </section>
+            <div class="sheet-footer">
+              <span>Ali Ulvi Kahraman • Arapça Eğitim Portalı</span>
               <span>aliulvikahraman.com.tr</span>
             </div>
           </article>
@@ -2729,7 +2846,7 @@
         `;
       }
 
-      stage.innerHTML = page1Html + backLetterPageHtml + separateJoinPageHtml + page2Html;
+      stage.innerHTML = page1Html + backLetterPageHtml + separateJoinPageHtml + backJoinPageHtml + page2Html;
     }
 
     function renderAll() {
@@ -2748,7 +2865,7 @@
       if (matchingWords.length > 0) {
         appState.unit = matchingWords[0].unit;
         const unitWords = matchingWords.filter((w) => w.unit === appState.unit);
-        appState.selectedWordIds = unitWords.slice(0, 6).map((w) => w.id);
+        appState.selectedWordIds = unitWords.slice(0, 16).map((w) => w.id);
       }
       if (grade !== `custom`) {
         appState.settings.title = `${grade}. Sınıf Arapça — Çalışma Kağıdı`;
@@ -2763,7 +2880,7 @@
       appState.unit = unitId;
       appState.activePreset = ``;
       const unitWords = getAllWords().filter((w) => w.grade === appState.grade && w.unit === unitId);
-      appState.selectedWordIds = unitWords.slice(0, 6).map((w) => w.id);
+      appState.selectedWordIds = unitWords.slice(0, 16).map((w) => w.id);
       renderAll();
       saveState();
     }
@@ -3069,6 +3186,81 @@
       renderAll();
       showStatusMessage(`Çalışma kağıdı varsayılan ayarlara sıfırlandı.`, false);
       saveState();
+    }
+
+    async function downloadWorksheetPdf() {
+      const stage = document.getElementById(`paper-stage`);
+      if (!stage) return;
+      const sheets = Array.from(stage.querySelectorAll(`.a4-sheet`));
+      if (sheets.length === 0) return;
+
+      const rawTitle = (appState.settings.title || `Arapca-Calisma-Kagidi`).trim();
+      const safeSlug = rawTitle
+        .replace(/ğ/g, `g`).replace(/Ğ/g, `G`)
+        .replace(/ü/g, `u`).replace(/Ü/g, `U`)
+        .replace(/ş/g, `s`).replace(/Ş/g, `S`)
+        .replace(/ı/g, `i`).replace(/İ/g, `I`)
+        .replace(/ö/g, `o`).replace(/Ö/g, `O`)
+        .replace(/ç/g, `c`).replace(/Ç/g, `C`)
+        .replace(/[^a-zA-Z0-9_-]+/g, `-`)
+        .replace(/^-+|-+$/g, ``) || `Arapca-Calisma-Kagidi`;
+      const filename = `${safeSlug}.pdf`;
+
+      const btns = [document.getElementById(`btn-header-pdf`), document.getElementById(`btn-toolbar-pdf`)].filter(Boolean);
+      btns.forEach((b) => {
+        b.disabled = true;
+        b.innerHTML = `<span aria-hidden="true">⏳</span><span>PDF Hazırlanıyor...</span>`;
+      });
+
+      try {
+        if (typeof window.html2pdf === `function`) {
+          const cloneWrap = document.createElement(`div`);
+          cloneWrap.style.width = `794px`;
+          cloneWrap.style.background = `#FFFFFF`;
+          cloneWrap.style.margin = `0`;
+          cloneWrap.style.padding = `0`;
+
+          sheets.forEach((sheet, idx) => {
+            const copy = sheet.cloneNode(true);
+            copy.style.width = `794px`;
+            copy.style.maxWidth = `794px`;
+            copy.style.minHeight = `1122px`;
+            copy.style.height = `1122px`;
+            copy.style.margin = `0`;
+            copy.style.border = `none`;
+            copy.style.borderRadius = `0`;
+            copy.style.boxShadow = `none`;
+            if (idx > 0) {
+              copy.style.pageBreakBefore = `always`;
+              copy.style.breakBefore = `page`;
+            }
+            cloneWrap.appendChild(copy);
+          });
+
+          const opt = {
+            margin: 0,
+            filename: filename,
+            image: { type: `jpeg`, quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: `#FFFFFF`, logging: false },
+            jsPDF: { unit: `mm`, format: `a4`, orientation: `portrait` },
+            pagebreak: { mode: [`css`, `legacy`] }
+          };
+
+          await window.html2pdf().set(opt).from(cloneWrap).save();
+          showStatusMessage(`"${filename}" dosyası doğrudan PDF olarak indirildi.`, false);
+        } else {
+          showStatusMessage(`PDF yazdırma penceresi açılıyor ("PDF olarak kaydet" seçiniz).`, false);
+          window.print();
+        }
+      } catch (err) {
+        showStatusMessage(`PDF oluşturma sırasında yazdırma penceresine yönlendiriliyor...`, false);
+        window.print();
+      } finally {
+        btns.forEach((b) => {
+          b.disabled = false;
+          b.innerHTML = `<span aria-hidden="true">📄</span><span>PDF İndir</span>`;
+        });
+      }
     }
 
     function printWorksheet() {
