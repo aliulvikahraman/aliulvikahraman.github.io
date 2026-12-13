@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Müstakil Arap Harfleri Yazım Stüdyosu | AUK Arapça Portalı</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1649D8;
+      --blue-soft: #EEF3FF;
+      --coral: #F25C38;
+      --coral-soft: #FFF1ED;
+      --gold: #F59E0B;
+      --gold-soft: #FFF8EB;
+      --cyan: #06B6D4;
+      --cyan-soft: #ECFAFD;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .top-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--coral) 35%, var(--gold) 68%, var(--cyan) 100%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .brand-text strong { display: block; font-size: 0.98rem; font-weight: 800; }
+    .brand-text span { display: block; font-size: 0.76rem; font-weight: 700; color: var(--cyan); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--blue); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 9px 14px; font-size: 0.84rem; border-radius: 10px; }
+
+    main { padding: 34px 0 56px; }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .page-head h1 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; }
+    .page-head p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+
+    .studio-shell {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
+    }
+
+    .studio-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cyan-soft);
+      color: #0E7490;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .studio-controls-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .studio-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .studio-pill:hover { border-color: var(--blue); color: var(--blue); }
+    .studio-pill.active { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
+
+    .letter-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+      direction: rtl;
+    }
+
+    .letter-key {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .letter-key:hover { border-color: var(--blue); background: var(--blue-soft); transform: translateY(-2px); }
+    .letter-key.active { background: var(--blue); border-color: var(--blue); color: #FFFFFF; box-shadow: 0 8px 18px rgba(22, 73, 216, 0.24); }
+
+    .letter-key .lk-glyph {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .letter-key .lk-name {
+      direction: ltr;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .letter-key.active .lk-name { color: #DBEAFE; }
+
+    .studio-workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .studio-info-card, .studio-canvas-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .selected-letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    .sl-title { font-size: 1.45rem; font-weight: 800; color: var(--text); }
+    .sl-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+
+    .sl-big-glyph {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--blue);
+      background: var(--blue-soft);
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hareke-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+    .hareke-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .hareke-box .hb-ar {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .hareke-box .hb-tr { font-size: 0.78rem; font-weight: 700; color: var(--coral); }
+
+    .stroke-steps-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .stroke-steps-box h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+    .stroke-steps-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .stroke-steps-list li { font-size: 0.88rem; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; }
+
+    .step-num {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .join-note {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .canvas-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .canvas-header-row h4 { font-size: 1rem; font-weight: 800; }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: #FFFFFF;
+      border: 2px dashed #CBD5E1;
+      border-radius: 18px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #harfTuval { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+    .canvas-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+    .canvas-actions-left, .canvas-actions-right { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 1020px) {
+      .letter-picker-grid { grid-template-columns: repeat(7, 1fr); }
+      .studio-workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .letter-picker-grid { grid-template-columns: repeat(4, 1fr); }
+      .hareke-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ribbon"></div>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="AUK Portal Logosu" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <strong>ALİ ULVİ KAHRAMAN</strong>
+          <span>MÜSTAKİL HARF YAZIM STÜDYOSU</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="sozluk.html" class="btn btn-outline btn-sm">📖 Sesli Sözlük</a>
+        <a href="index.html" class="btn btn-primary btn-sm">← Ana Sayfa</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Müstakil Arap Harfleri Yazım Stüdyosu</h1>
+          <p>28 harfin tek başına yazılışını, harekeli hallerini ve kalem hareketini adım adım izleyip tuvalde uygulayın.</p>
+        </div>
+      </div>
+
+      <div class="studio-shell">
+        <div class="studio-top-bar">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <span class="studio-mode-badge">✍️ Müstakil Harf Yazımı (28 Harf)</span>
+            <div class="studio-controls-row" id="studioPenSelector">
+              <button type="button" class="studio-pill active" data-pen="kamis" onclick="setPenStyle('kamis', this)">Kalem: Kamış / Kaligrafi</button>
+              <button type="button" class="studio-pill" data-pen="dolma" onclick="setPenStyle('dolma', this)">Dolma Kalem</button>
+              <button type="button" class="studio-pill" data-pen="firca" onclick="setPenStyle('firca', this)">Fırça / Yumuşak</button>
+              <button type="button" class="studio-pill" data-pen="ince" onclick="setPenStyle('ince', this)">İnce Tükenmez</button>
+            </div>
+          </div>
+          <div class="studio-controls-row" id="studioGroupFilter">
+            <button type="button" class="studio-pill active" data-group="all" onclick="setStudioGroup('all', this)">Tümü (28)</button>
+            <button type="button" class="studio-pill" data-group="kopuk" onclick="setStudioGroup('kopuk', this)">Kopuk Harfler (6)</button>
+            <button type="button" class="studio-pill" data-group="ikiz" onclick="setStudioGroup('ikiz', this)">Noktalı İkizler</button>
+            <button type="button" class="studio-pill" data-group="bogaz" onclick="setStudioGroup('bogaz', this)">Boğaz &amp; Peltek</button>
+          </div>
+        </div>
+
+        <div class="letter-picker-grid" id="letterPickerGrid"></div>
+
+        <div class="studio-workspace">
+          <div class="studio-info-card">
+            <div>
+              <div class="selected-letter-header">
+                <div>
+                  <div class="sl-title" id="slTitle">Elif (ا)</div>
+                  <div class="sl-sub" id="slMeta">1. Harf • Müstakil Yazım • Ses: İnce</div>
+                </div>
+                <div class="sl-big-glyph" id="slBigGlyph">ا</div>
+              </div>
+              <div class="hareke-strip" id="harekeStrip" style="margin-top: 14px;"></div>
+            </div>
+
+            <div class="stroke-steps-box">
+              <h4>Müstakil Yazım Adımları</h4>
+              <ul class="stroke-steps-list" id="strokeStepsList"></ul>
+            </div>
+
+            <div class="join-note" id="joinNote"></div>
+          </div>
+
+          <div class="studio-canvas-card">
+            <div class="canvas-header-row">
+              <h4 id="canvasTitle">Çizim Tuvali: Müstakil Harf</h4>
+              <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--muted); cursor: pointer;">
+                  <input type="checkbox" id="refLineToggle" checked onchange="redrawStudioCanvas()" />
+                  Satır Çizgisi
+                </label>
+                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--muted); cursor: pointer;">
+                  <input type="checkbox" id="guideToggle" checked onchange="redrawStudioCanvas()" />
+                  Kılavuz Harfi Göster
+                </label>
+              </div>
+            </div>
+
+            <div class="canvas-stage">
+              <canvas id="harfTuval"></canvas>
+            </div>
+
+            <div class="canvas-actions">
+              <div class="canvas-actions-left">
+                <button type="button" class="btn btn-primary btn-sm" onclick="playLetterAnimation()">▶ Yazımı İzle</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearUserStrokes()">🧹 Temizle</button>
+              </div>
+              <div class="canvas-actions-right">
+                <button type="button" class="btn btn-outline btn-sm" onclick="stepLetter(-1)">← Önceki</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="stepLetter(1)">Sonraki →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Ali Ulvi Kahraman · Arapça Eğitim Portalı (aliulvikahraman.com.tr)
+    </div>
+  </footer>
+
+  <script>
+    function letterAnchor(w, h) {
+      const cx = w * 0.50;
+      const cy = h * 0.62;
+      const s = Math.min(w, h) * 0.58;
+      return { cx, cy, s };
+    }
+
+    // Her harf için:
+    // - tracePolys: kılavuz harfin üzerinde birebir geçen çoklu nokta zincirleri [ [x, y], ... ]
+    //   değerler (dx, dy) 's' birimiyle (cx + dx*s, cy + dy*s) hesaplanır.
+    // - dots: nokta / hemze işaretleri [ { x, y, r } ]
+    const MUSTAKIL_HARFLER = [
+      { id: "elif", glyph: "ا", name: "Elif", order: 1, kalinlik: "İnce", kopuk: true, groups: ["kopuk"],
+        hareke: [{ ar: "أَ", tr: "e / a" }, { ar: "إِ", tr: "i / ı" }, { ar: "أُ", tr: "ö / u" }, { ar: "ا", tr: "uzatma" }],
+        steps: ["Yukarıdan aşağıya satır çizgisine dik ve düz inilir.", "Alt ucu kesikli satır çizgisinde biter."],
+        tracePolys: [
+          [[0.00, -0.68], [0.00, -0.45], [0.00, -0.22], [0.00, 0.00]]
+        ],
+        dots: []
+      },
+      { id: "be", glyph: "ب", name: "Be", order: 2, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "بَ", tr: "be / ba" }, { ar: "بِ", tr: "bi / bı" }, { ar: "بُ", tr: "bö / bu" }, { ar: "بْ", tr: "b" }],
+        steps: ["Sağ üstten satır çizgisine inip sağdan sola yatay taban çekilir, solda hafif yukarı kıvrılır.", "Satır çizgisinin altına tek nokta konur."],
+        tracePolys: [
+          [[0.35, -0.32], [0.35, -0.10], [0.31, 0.00], [0.15, 0.00], [0.00, 0.00], [-0.15, 0.00], [-0.31, 0.00], [-0.35, -0.10], [-0.35, -0.32]]
+        ],
+        dots: [{ x: 0.00, y: 0.16, r: 0.036 }]
+      },
+      { id: "te", glyph: "ت", name: "Te", order: 3, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "تَ", tr: "te / ta" }, { ar: "تِ", tr: "ti / tı" }, { ar: "تُ", tr: "tö / tu" }, { ar: "تْ", tr: "t" }],
+        steps: ["Sağdan sola yatay tekne gövdesi çizilip uçları yukarı kıvrılır.", "Üst kısmına yan yana iki nokta konur."],
+        tracePolys: [
+          [[0.35, -0.32], [0.35, -0.10], [0.31, 0.00], [0.15, 0.00], [0.00, 0.00], [-0.15, 0.00], [-0.31, 0.00], [-0.35, -0.10], [-0.35, -0.32]]
+        ],
+        dots: [{ x: 0.07, y: -0.22, r: 0.033 }, { x: -0.07, y: -0.22, r: 0.033 }]
+      },
+      { id: "se", glyph: "ث", name: "Se", order: 4, kalinlik: "Peltek / İnce", kopuk: false, groups: ["ikiz", "bogaz"],
+        hareke: [{ ar: "ثَ", tr: "se / sa" }, { ar: "ثِ", tr: "si / sı" }, { ar: "ثُ", tr: "sö / su" }, { ar: "ثْ", tr: "s" }],
+        steps: ["Sağdan sola yatay tekne gövdesi çizilir.", "Üst kısma üçgen şeklinde üç nokta konur."],
+        tracePolys: [
+          [[0.35, -0.32], [0.35, -0.10], [0.31, 0.00], [0.15, 0.00], [0.00, 0.00], [-0.15, 0.00], [-0.31, 0.00], [-0.35, -0.10], [-0.35, -0.32]]
+        ],
+        dots: [{ x: 0.08, y: -0.20, r: 0.031 }, { x: -0.08, y: -0.20, r: 0.031 }, { x: 0.00, y: -0.35, r: 0.031 }]
+      },
+      { id: "cim", glyph: "ج", name: "Cim", order: 5, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "جَ", tr: "ce / ca" }, { ar: "جِ", tr: "ci / cı" }, { ar: "جُ", tr: "cö / cu" }, { ar: "جْ", tr: "c" }],
+        steps: ["Satır üzerinde sağdan sola yatay üst çizgi çekilir.", "Ortadan satır altına geniş çanak çizilip içine nokta konur."],
+        tracePolys: [
+          [[0.25, -0.38], [0.06, -0.38], [-0.14, -0.38], [-0.21, -0.20], [-0.20, 0.04], [-0.11, 0.24], [0.04, 0.32], [0.19, 0.27], [0.29, 0.12], [0.33, -0.03]]
+        ],
+        dots: [{ x: 0.07, y: -0.12, r: 0.034 }]
+      },
+      { id: "ha", glyph: "ح", name: "Ha", order: 6, kalinlik: "Boğaz / İnce", kopuk: false, groups: ["ikiz", "bogaz"],
+        hareke: [{ ar: "حَ", tr: "ha / he" }, { ar: "حِ", tr: "hı / hi" }, { ar: "حُ", tr: "hu / hü" }, { ar: "حْ", tr: "h" }],
+        steps: ["Satır üzerinde sağdan sola yatay çizgi çekilir.", "Ortadan satır altına geniş çanak çizilir; noktasızdır."],
+        tracePolys: [
+          [[0.25, -0.38], [0.06, -0.38], [-0.14, -0.38], [-0.21, -0.20], [-0.20, 0.04], [-0.11, 0.24], [0.04, 0.32], [0.19, 0.27], [0.29, 0.12], [0.33, -0.03]]
+        ],
+        dots: []
+      },
+      { id: "hı", glyph: "خ", name: "Hı", order: 7, kalinlik: "Kalın (Boğaz)", kopuk: false, groups: ["ikiz", "bogaz"],
+        hareke: [{ ar: "خَ", tr: "ha (kalın)" }, { ar: "خِ", tr: "hı (kalın)" }, { ar: "خُ", tr: "hu (kalın)" }, { ar: "خْ", tr: "h (kalın)" }],
+        steps: ["Üst yatay çizgi ve satır altına inen geniş çanak çizilir.", "Üst çizginin üzerine bir nokta konur."],
+        tracePolys: [
+          [[0.25, -0.38], [0.06, -0.38], [-0.14, -0.38], [-0.21, -0.20], [-0.20, 0.04], [-0.11, 0.24], [0.04, 0.32], [0.19, 0.27], [0.29, 0.12], [0.33, -0.03]]
+        ],
+        dots: [{ x: 0.04, y: -0.60, r: 0.034 }]
+      },
+      { id: "dal", glyph: "د", name: "Dal", order: 8, kalinlik: "İnce", kopuk: true, groups: ["kopuk", "ikiz"],
+        hareke: [{ ar: "دَ", tr: "de / da" }, { ar: "دِ", tr: "di / dı" }, { ar: "دُ", tr: "dö / du" }, { ar: "دْ", tr: "d" }],
+        steps: ["Üstten aşağı-sola eğimli inilir.", "Satır çizgisinde kırılıp sola yatay uzatılır."],
+        tracePolys: [
+          [[0.04, -0.36], [0.11, -0.20], [0.15, -0.06], [0.12, 0.00], [-0.04, 0.00], [-0.19, 0.00]]
+        ],
+        dots: []
+      },
+      { id: "zel", glyph: "ذ", name: "Zel", order: 9, kalinlik: "Peltek / İnce", kopuk: true, groups: ["kopuk", "ikiz", "bogaz"],
+        hareke: [{ ar: "ذَ", tr: "ze / za" }, { ar: "ذِ", tr: "zi / zı" }, { ar: "ذُ", tr: "zö / zu" }, { ar: "ذْ", tr: "z" }],
+        steps: ["Dal harfinin kırık çizgisi çekilir.", "Üst kısmın üzerine bir nokta konur."],
+        tracePolys: [
+          [[0.04, -0.36], [0.11, -0.20], [0.15, -0.06], [0.12, 0.00], [-0.04, 0.00], [-0.19, 0.00]]
+        ],
+        dots: [{ x: 0.05, y: -0.57, r: 0.033 }]
+      },
+      { id: "ra", glyph: "ر", name: "Ra", order: 10, kalinlik: "Duruma Göre Kalın/İnce", kopuk: true, groups: ["kopuk", "ikiz"],
+        hareke: [{ ar: "رَ", tr: "ra / re" }, { ar: "رِ", tr: "ri / rı" }, { ar: "رُ", tr: "ru / rü" }, { ar: "رْ", tr: "r" }],
+        steps: ["Satırın hemen üzerinden başlanır.", "Satır altına sola kıvrımlı kavis çizilir."],
+        tracePolys: [
+          [[0.08, -0.22], [0.07, -0.04], [0.02, 0.14], [-0.08, 0.27], [-0.19, 0.34]]
+        ],
+        dots: []
+      },
+      { id: "ze", glyph: "ز", name: "Ze", order: 11, kalinlik: "İnce", kopuk: true, groups: ["kopuk", "ikiz"],
+        hareke: [{ ar: "زَ", tr: "ze / za" }, { ar: "زِ", tr: "zi / zı" }, { ar: "زُ", tr: "zö / zu" }, { ar: "زْ", tr: "z" }],
+        steps: ["Satırdan aşağı sola kıvrımlı ra kavisi çizilir.", "Üstüne tek bir nokta konur."],
+        tracePolys: [
+          [[0.08, -0.22], [0.07, -0.04], [0.02, 0.14], [-0.08, 0.27], [-0.19, 0.34]]
+        ],
+        dots: [{ x: 0.07, y: -0.47, r: 0.033 }]
+      },
+      { id: "sin", glyph: "س", name: "Sin", order: 12, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "سَ", tr: "se / sa" }, { ar: "سِ", tr: "si / sı" }, { ar: "سُ", tr: "sö / su" }, { ar: "سْ", tr: "s" }],
+        steps: ["Sağdan sola iki küçük diş çizilir.", "Satır altına inen geniş çanak tamamlanır."],
+        tracePolys: [
+          [[0.35, -0.18], [0.34, -0.03], [0.28, 0.00], [0.23, -0.03], [0.22, -0.17], [0.21, -0.03], [0.15, 0.00], [0.10, -0.03], [0.08, -0.15], [0.07, 0.14], [-0.02, 0.28], [-0.17, 0.29], [-0.28, 0.14], [-0.31, -0.04]]
+        ],
+        dots: []
+      },
+      { id: "şin", glyph: "ش", name: "Şın", order: 13, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "شَ", tr: "şe / şa" }, { ar: "شِ", tr: "şi / şı" }, { ar: "شُ", tr: "şö / şu" }, { ar: "شْ", tr: "ş" }],
+        steps: ["Sin gövdesi ve çanağı çizilir.", "Üzerine üçgen şeklinde üç nokta konur."],
+        tracePolys: [
+          [[0.35, -0.18], [0.34, -0.03], [0.28, 0.00], [0.23, -0.03], [0.22, -0.17], [0.21, -0.03], [0.15, 0.00], [0.10, -0.03], [0.08, -0.15], [0.07, 0.14], [-0.02, 0.28], [-0.17, 0.29], [-0.28, 0.14], [-0.31, -0.04]]
+        ],
+        dots: [{ x: 0.28, y: -0.33, r: 0.030 }, { x: 0.14, y: -0.33, r: 0.030 }, { x: 0.21, y: -0.47, r: 0.030 }]
+      },
+      { id: "sad", glyph: "ص", name: "Sad", order: 14, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "صَ", tr: "sa (kalın)" }, { ar: "صِ", tr: "sı (kalın)" }, { ar: "صُ", tr: "su (kalın)" }, { ar: "صْ", tr: "s (kalın)" }],
+        steps: ["Satır üzerinde kapalı yatay göz oluşturulur.", "Satır altına geniş çanak çizilir."],
+        tracePolys: [
+          [[0.09, -0.05], [0.17, -0.22], [0.31, -0.23], [0.36, -0.10], [0.31, 0.00], [0.17, 0.00], [0.08, 0.00], [0.06, 0.16], [-0.03, 0.29], [-0.19, 0.30], [-0.29, 0.15], [-0.32, -0.03]]
+        ],
+        dots: []
+      },
+      { id: "dad", glyph: "ض", name: "Dad", order: 15, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "ضَ", tr: "da (kalın)" }, { ar: "ضِ", tr: "dı (kalın)" }, { ar: "ضُ", tr: "du (kalın)" }, { ar: "ضْ", tr: "d (kalın)" }],
+        steps: ["Sad gövdesi ve çanağı çizilir.", "Gözün üzerine tek nokta konur."],
+        tracePolys: [
+          [[0.09, -0.05], [0.17, -0.22], [0.31, -0.23], [0.36, -0.10], [0.31, 0.00], [0.17, 0.00], [0.08, 0.00], [0.06, 0.16], [-0.03, 0.29], [-0.19, 0.30], [-0.29, 0.15], [-0.32, -0.03]]
+        ],
+        dots: [{ x: 0.24, y: -0.47, r: 0.033 }]
+      },
+      { id: "tı", glyph: "ط", name: "Tı", order: 16, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "طَ", tr: "ta (kalın)" }, { ar: "طِ", tr: "tı (kalın)" }, { ar: "طُ", tr: "tu (kalın)" }, { ar: "طْ", tr: "t (kalın)" }],
+        steps: ["Satır üzerinde kapalı yatay göz çizilir.", "Sağ yandan yukarı dikey çizgi çekilir."],
+        tracePolys: [
+          [[-0.15, 0.00], [-0.04, -0.15], [0.14, -0.18], [0.27, -0.12], [0.28, -0.02], [0.14, 0.00], [-0.14, 0.00]],
+          [[0.22, 0.00], [0.22, -0.32], [0.22, -0.64]]
+        ],
+        dots: []
+      },
+      { id: "zı", glyph: "ظ", name: "Zı", order: 17, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "ظَ", tr: "za (kalın)" }, { ar: "ظِ", tr: "zı (kalın)" }, { ar: "ظُ", tr: "zu (kalın)" }, { ar: "ظْ", tr: "z (kalın)" }],
+        steps: ["Tı gövdesi ve dikey çizgisi çizilir.", "Sol üst yanına bir nokta konur."],
+        tracePolys: [
+          [[-0.15, 0.00], [-0.04, -0.15], [0.14, -0.18], [0.27, -0.12], [0.28, -0.02], [0.14, 0.00], [-0.14, 0.00]],
+          [[0.22, 0.00], [0.22, -0.32], [0.22, -0.64]]
+        ],
+        dots: [{ x: 0.08, y: -0.49, r: 0.033 }]
+      },
+      { id: "ayn", glyph: "ع", name: "Ayn", order: 18, kalinlik: "Boğaz / İnce", kopuk: false, groups: ["ikiz", "bogaz"],
+        hareke: [{ ar: "عَ", tr: "a / e" }, { ar: "عِ", tr: "ı / i" }, { ar: "عُ", tr: "u / ü" }, { ar: "عْ", tr: "ayn" }],
+        steps: ["Satır üzerinde sağa kavis yapıp sola kıvrılır.", "Satır altına geniş çanak çizilir."],
+        tracePolys: [
+          [[0.04, -0.40], [0.18, -0.40], [0.20, -0.28], [0.06, -0.18], [-0.12, -0.09], [-0.20, 0.06], [-0.14, 0.24], [0.03, 0.32], [0.21, 0.26], [0.31, 0.08], [0.33, -0.02]]
+        ],
+        dots: []
+      },
+      { id: "ğayn", glyph: "غ", name: "Ğayn", order: 19, kalinlik: "Kalın (Boğaz)", kopuk: false, groups: ["ikiz", "bogaz"],
+        hareke: [{ ar: "غَ", tr: "ğa / ğö" }, { ar: "غِ", tr: "ğı / ği" }, { ar: "غُ", tr: "ğu / ğü" }, { ar: "غْ", tr: "ğ" }],
+        steps: ["Ayn gövdesi ve çanağı çizilir.", "Üst kısmın üzerine nokta konur."],
+        tracePolys: [
+          [[0.04, -0.40], [0.18, -0.40], [0.20, -0.28], [0.06, -0.18], [-0.12, -0.09], [-0.20, 0.06], [-0.14, 0.24], [0.03, 0.32], [0.21, 0.26], [0.31, 0.08], [0.33, -0.02]]
+        ],
+        dots: [{ x: 0.11, y: -0.60, r: 0.034 }]
+      },
+      { id: "fe", glyph: "ف", name: "Fe", order: 20, kalinlik: "İnce", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "فَ", tr: "fe / fa" }, { ar: "فِ", tr: "fi / fı" }, { ar: "فُ", tr: "fö / fu" }, { ar: "فْ", tr: "f" }],
+        steps: ["Satır üzerinde küçük yuvarlak göz çizilip satıra inilir.", "Sola yatay uzanıp sonda kıvrılır ve üstüne nokta konur."],
+        tracePolys: [
+          [[0.25, -0.28], [0.32, -0.26], [0.33, -0.15], [0.25, -0.11], [0.17, -0.16], [0.19, -0.26], [0.25, -0.28], [0.27, -0.04], [0.23, 0.00], [0.00, 0.00], [-0.26, 0.00], [-0.36, -0.04], [-0.37, -0.19]]
+        ],
+        dots: [{ x: 0.25, y: -0.47, r: 0.033 }]
+      },
+      { id: "kaf", glyph: "ق", name: "Kaf", order: 21, kalinlik: "Kalın", kopuk: false, groups: ["ikiz"],
+        hareke: [{ ar: "قَ", tr: "ka (kalın)" }, { ar: "قِ", tr: "kı (kalın)" }, { ar: "قُ", tr: "ku (kalın)" }, { ar: "قْ", tr: "k (kalın)" }],
+        steps: ["Satır üzerinde yuvarlak göz ve satır altına derin çanak çizilir.", "Üzerine yan yana iki nokta konur."],
+        tracePolys: [
+          [[0.25, -0.28], [0.32, -0.26], [0.33, -0.15], [0.25, -0.11], [0.17, -0.16], [0.19, -0.26], [0.25, -0.28], [0.27, 0.06], [0.20, 0.24], [0.02, 0.30], [-0.19, 0.26], [-0.32, 0.11], [-0.34, -0.08]]
+        ],
+        dots: [{ x: 0.20, y: -0.47, r: 0.031 }, { x: 0.30, y: -0.47, r: 0.031 }]
+      },
+      { id: "kef", glyph: "ك", name: "Kef", order: 22, kalinlik: "İnce", kopuk: false, groups: [],
+        hareke: [{ ar: "كَ", tr: "ke / ka" }, { ar: "كِ", tr: "ki / kı" }, { ar: "كُ", tr: "kö / ku" }, { ar: "كْ", tr: "k" }],
+        steps: ["Dikey gövde ve yatay taban çizilir.", "İçine küçük işaret eklenir."],
+        tracePolys: [
+          [[0.25, -0.60], [0.25, -0.30], [0.25, -0.03], [0.18, 0.00], [-0.10, 0.00], [-0.32, 0.00], [-0.36, -0.18]],
+          [[0.07, -0.24], [-0.01, -0.32], [0.07, -0.41]]
+        ],
+        dots: []
+      },
+      { id: "lam", glyph: "ل", name: "Lam", order: 23, kalinlik: "İnce", kopuk: false, groups: [],
+        hareke: [{ ar: "لَ", tr: "le / la" }, { ar: "لِ", tr: "li / lı" }, { ar: "لُ", tr: "lö / lu" }, { ar: "لْ", tr: "l" }],
+        steps: ["Üstten aşağı dikey çizgi satır altına inilir.", "Sola kıvrımlı yuvarlak çanakla tamamlanır."],
+        tracePolys: [
+          [[0.20, -0.68], [0.20, -0.35], [0.20, 0.04], [0.14, 0.22], [-0.02, 0.29], [-0.19, 0.23], [-0.30, 0.07], [-0.31, -0.07]]
+        ],
+        dots: []
+      },
+      { id: "mim", glyph: "م", name: "Mim", order: 24, kalinlik: "İnce", kopuk: false, groups: [],
+        hareke: [{ ar: "مَ", tr: "me / ma" }, { ar: "مِ", tr: "mi / mı" }, { ar: "مُ", tr: "mö / mu" }, { ar: "مْ", tr: "m" }],
+        steps: ["Satır üzerinde küçük kapalı halka çizilir.", "Satır altına dikey kuyruk çekilir."],
+        tracePolys: [
+          [[0.07, -0.13], [0.15, -0.22], [0.22, -0.15], [0.19, -0.05], [0.10, -0.03], [0.05, -0.10], [0.07, -0.13], [0.07, 0.12], [0.07, 0.36]]
+        ],
+        dots: []
+      },
+      { id: "nun", glyph: "ن", name: "Nun", order: 25, kalinlik: "İnce", kopuk: false, groups: [],
+        hareke: [{ ar: "نَ", tr: "ne / na" }, { ar: "نِ", tr: "ni / nı" }, { ar: "نُ", tr: "nö / nu" }, { ar: "نْ", tr: "n" }],
+        steps: ["Satır çizgisinden aşağı geniş ve derin çanak çizilir.", "Çanağın ortasının üstüne nokta konur."],
+        tracePolys: [
+          [[0.29, -0.16], [0.28, 0.05], [0.20, 0.24], [0.00, 0.31], [-0.20, 0.24], [-0.28, 0.05], [-0.29, -0.16]]
+        ],
+        dots: [{ x: 0.00, y: -0.27, r: 0.034 }]
+      },
+      { id: "vav", glyph: "و", name: "Vav", order: 26, kalinlik: "İnce", kopuk: true, groups: ["kopuk"],
+        hareke: [{ ar: "وَ", tr: "ve / va" }, { ar: "وِ", tr: "vi / vı" }, { ar: "وُ", tr: "vö / vu" }, { ar: "و", tr: "uzatma" }],
+        steps: ["Satır üzerinde küçük yuvarlak baş çizilir.", "Satır altına sola kıvrımlı kuyruk eklenir."],
+        tracePolys: [
+          [[0.07, -0.23], [0.15, -0.22], [0.16, -0.11], [0.08, -0.07], [0.01, -0.12], [0.03, -0.21], [0.07, -0.23], [0.08, -0.02], [0.04, 0.16], [-0.06, 0.28], [-0.19, 0.35]]
+        ],
+        dots: []
+      },
+      { id: "he", glyph: "ه", name: "He", order: 27, kalinlik: "Boğaz / İnce", kopuk: false, groups: ["bogaz"],
+        hareke: [{ ar: "هَ", tr: "he / ha" }, { ar: "هِ", tr: "hi / hı" }, { ar: "هُ", tr: "hö / hu" }, { ar: "هْ", tr: "h" }],
+        steps: ["Satır üzerinde yuvarlak dış halka çizilir.", "İçinde küçük iç göz tamamlanır."],
+        tracePolys: [
+          [[0.07, -0.19], [0.19, -0.18], [0.23, -0.06], [0.17, 0.04], [0.02, 0.04], [-0.09, -0.05], [-0.06, -0.16], [0.07, -0.19], [0.14, -0.12], [0.12, -0.04], [0.04, -0.04], [0.01, -0.12], [0.07, -0.19]]
+        ],
+        dots: []
+      },
+      { id: "ye", glyph: "ي", name: "Ye", order: 28, kalinlik: "İnce", kopuk: false, groups: [],
+        hareke: [{ ar: "يَ", tr: "ye / ya" }, { ar: "يِ", tr: "yi / yı" }, { ar: "يُ", tr: "yö / yu" }, { ar: "ي", tr: "uzatma" }],
+        steps: ["Satır üzerinde sola küçük kavis yapıp satır altına geniş çanak çizilir.", "Altına yan yana iki nokta konur."],
+        tracePolys: [
+          [[0.23, -0.19], [0.07, -0.19], [0.03, -0.12], [0.08, -0.05], [0.20, 0.00], [0.25, 0.13], [0.18, 0.27], [0.01, 0.33], [-0.18, 0.29], [-0.30, 0.15], [-0.33, 0.03]]
+        ],
+        dots: [{ x: 0.08, y: 0.44, r: 0.032 }, { x: -0.05, y: 0.44, r: 0.032 }]
+      }
+    ];
+
+    const PEN_STYLES = {
+      kamis: { label: "Kamış / Kaligrafi", color: "#1649D8", width: 7.0, cap: "round", join: "round", shadow: "rgba(22,73,216,0.14)", blur: 1.5 },
+      dolma: { label: "Dolma Kalem", color: "#0F172A", width: 5.8, cap: "round", join: "round", shadow: "rgba(15,23,42,0.12)", blur: 1 },
+      firca: { label: "Fırça / Yumuşak", color: "#0E7490", width: 8.5, cap: "round", join: "round", shadow: "rgba(14,116,144,0.20)", blur: 4 },
+      ince:  { label: "İnce Tükenmez", color: "#334155", width: 3.0, cap: "round", join: "round", shadow: "none", blur: 0 }
+    };
+
+    let currentLetterIndex = 0;
+    let currentStudioGroup = 'all';
+    let currentPenStyle = 'kamis';
+    let userStrokes = [];
+    let isDrawing = false;
+    let currentStroke = [];
+    let animFrameId = null;
+
+    function setPenStyle(penKey, btnEl) {
+      if (!PEN_STYLES[penKey]) return;
+      currentPenStyle = penKey;
+      document.querySelectorAll('#studioPenSelector .studio-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      redrawStudioCanvas();
+    }
+
+    function setStudioGroup(group, btnEl) {
+      currentStudioGroup = group;
+      document.querySelectorAll('#studioGroupFilter .studio-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderLetterPicker();
+      const visible = getVisibleLetters();
+      if (visible.length > 0 && !visible.some(h => h.id === MUSTAKIL_HARFLER[currentLetterIndex].id)) {
+        const idx = MUSTAKIL_HARFLER.findIndex(h => h.id === visible[0].id);
+        selectStudioLetter(idx, false);
+      }
+    }
+
+    function getVisibleLetters() {
+      if (currentStudioGroup === 'all') return MUSTAKIL_HARFLER;
+      return MUSTAKIL_HARFLER.filter(h => h.groups.includes(currentStudioGroup));
+    }
+
+    function renderLetterPicker() {
+      const grid = document.getElementById('letterPickerGrid');
+      const visible = getVisibleLetters();
+      const activeId = MUSTAKIL_HARFLER[currentLetterIndex].id;
+      grid.innerHTML = visible.map(h => {
+        const realIdx = MUSTAKIL_HARFLER.findIndex(item => item.id === h.id);
+        const isActive = h.id === activeId;
+        return `
+          <button type="button" class="letter-key ${isActive ? 'active' : ''}" onclick="selectStudioLetter(${realIdx}, true)">
+            <span class="lk-glyph">${h.glyph}</span>
+            <span class="lk-name">${h.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectStudioLetter(idx, autoPlay) {
+      if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+      currentLetterIndex = (idx + MUSTAKIL_HARFLER.length) % MUSTAKIL_HARFLER.length;
+      userStrokes = [];
+      renderLetterPicker();
+      renderLetterInfo();
+      redrawStudioCanvas();
+      if (autoPlay) playLetterAnimation();
+    }
+
+    function stepLetter(delta) { selectStudioLetter(currentLetterIndex + delta, true); }
+
+    function renderLetterInfo() {
+      const h = MUSTAKIL_HARFLER[currentLetterIndex];
+      document.getElementById('slTitle').textContent = `${h.name} (${h.glyph})`;
+      document.getElementById('slMeta').textContent = `${h.order}. Harf • Müstakil Yazım • Ses: ${h.kalinlik}`;
+      document.getElementById('slBigGlyph').textContent = h.glyph;
+      document.getElementById('canvasTitle').textContent = `Çizim Tuvali: Müstakil "${h.name}" (${h.glyph})`;
+      document.getElementById('harekeStrip').innerHTML = h.hareke.map(hr => `
+        <div class="hareke-box"><div class="hb-ar">${hr.ar}</div><div class="hb-tr">${hr.tr}</div></div>
+      `).join('');
+      document.getElementById('strokeStepsList').innerHTML = h.steps.map((st, i) => `
+        <li><span class="step-num">${i + 1}</span><span>${st}</span></li>
+      `).join('');
+      const joinEl = document.getElementById('joinNote');
+      joinEl.textContent = h.kopuk
+        ? `Kopuk Harf Bilgisi: "${h.name}" (${h.glyph}) müstakil yazılır ve kendinden sonraki harfe bitişmez.`
+        : `Yazım İpucu: Önce müstakil "${h.name}" (${h.glyph}) harfinin gövdesini çizin, sonra noktalarını/işaretini ekleyin.`;
+    }
+
+    function setupCanvas() {
+      const canvas = document.getElementById('harfTuval');
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawStudioCanvas();
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+        isDrawing = true;
+        currentStroke = [getPos(e)];
+        userStrokes.push(currentStroke);
+        redrawStudioCanvas();
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const pt = getPos(e);
+        const prev = currentStroke[currentStroke.length - 1];
+        if (prev) {
+          const dx = pt.x - prev.x;
+          const dy = pt.y - prev.y;
+          if (dx * dx + dy * dy < 3) return;
+        }
+        currentStroke.push(pt);
+        redrawStudioCanvas();
+      });
+
+      window.addEventListener('pointerup', () => { isDrawing = false; currentStroke = []; });
+    }
+
+    function clearUserStrokes() {
+      if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+      userStrokes = [];
+      redrawStudioCanvas();
+    }
+
+    function applyPenToCtx(ctx, scaleFactor = 1, overrideColor = null) {
+      const pen = PEN_STYLES[currentPenStyle] || PEN_STYLES.kamis;
+      ctx.strokeStyle = overrideColor || pen.color;
+      ctx.fillStyle = overrideColor || pen.color;
+      ctx.lineWidth = Math.max(2, pen.width * scaleFactor);
+      ctx.lineCap = pen.cap;
+      ctx.lineJoin = pen.join;
+      if (pen.blur > 0 && pen.shadow !== "none") {
+        ctx.shadowColor = pen.shadow;
+        ctx.shadowBlur = pen.blur;
+      } else {
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    // Bir poligonal nokta zincirinin (pts) uzunluk bazlı 'ratio' (0..1) kadarını çizer
+    function drawPolyRatio(ctx, pts, cx, cy, s, ratio = 1) {
+      if (!pts || pts.length < 2) return;
+      const canvasPts = pts.map(p => ({ x: cx + p[0] * s, y: cy + p[1] * s }));
+
+      // Toplam uzunluğu hesapla
+      let totalLen = 0;
+      const segLens = [];
+      for (let i = 0; i < canvasPts.length - 1; i++) {
+        const dx = canvasPts[i + 1].x - canvasPts[i].x;
+        const dy = canvasPts[i + 1].y - canvasPts[i].y;
+        const len = Math.hypot(dx, dy);
+        segLens.push(len);
+        totalLen += len;
+      }
+      if (totalLen <= 0.001) return;
+
+      const targetLen = totalLen * Math.max(0, Math.min(1, ratio));
+      const drawn = [canvasPts[0]];
+      let acc = 0;
+
+      for (let i = 0; i < segLens.length; i++) {
+        const segLen = segLens[i];
+        if (acc + segLen <= targetLen + 1e-6) {
+          drawn.push(canvasPts[i + 1]);
+          acc += segLen;
+        } else {
+          const rem = Math.max(0, targetLen - acc);
+          const t = segLen > 0 ? rem / segLen : 0;
+          drawn.push({
+            x: canvasPts[i].x + (canvasPts[i + 1].x - canvasPts[i].x) * t,
+            y: canvasPts[i].y + (canvasPts[i + 1].y - canvasPts[i].y) * t
+          });
+          break;
+        }
+      }
+
+      if (drawn.length < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(drawn[0].x, drawn[0].y);
+      for (let i = 1; i < drawn.length - 1; i++) {
+        const xc = (drawn[i].x + drawn[i + 1].x) / 2;
+        const yc = (drawn[i].y + drawn[i + 1].y) / 2;
+        ctx.quadraticCurveTo(drawn[i].x, drawn[i].y, xc, yc);
+      }
+      const last = drawn[drawn.length - 1];
+      ctx.lineTo(last.x, last.y);
+      ctx.stroke();
+    }
+
+    function redrawStudioCanvas(animState = null) {
+      const canvas = document.getElementById('harfTuval');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      const letter = MUSTAKIL_HARFLER[currentLetterIndex];
+      const showGuide = document.getElementById('guideToggle')?.checked ?? true;
+      const showRefLine = document.getElementById('refLineToggle')?.checked ?? true;
+      const { cx, cy, s } = letterAnchor(w, h);
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Çok hafif satır referans çizgisi
+      if (showRefLine) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.moveTo(28, cy);
+        ctx.lineTo(w - 28, cy);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Alttaki silik filigran kılavuz harf
+      if (showGuide) {
+        ctx.save();
+        ctx.font = `700 ${s}px 'Noto Naskh Arabic', 'Amiri', serif`;
+        ctx.fillStyle = 'rgba(22, 73, 216, 0.12)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(letter.glyph, cx, cy);
+        ctx.restore();
+      }
+
+      // 3. Animasyonlu çizim: filigran harfin üstünden sabit/akıcı hızla takip eder
+      if (animState && letter.tracePolys) {
+        ctx.save();
+        applyPenToCtx(ctx, s / 215);
+        const polys = letter.tracePolys;
+        const dots = letter.dots || [];
+        const totalSteps = polys.length + (dots.length > 0 ? 1 : 0);
+        const scaled = animState.progress * totalSteps;
+
+        for (let pIdx = 0; pIdx < polys.length; pIdx++) {
+          if (scaled <= pIdx) break;
+          const ratio = Math.min(1, Math.max(0.02, scaled - pIdx));
+          drawPolyRatio(ctx, polys[pIdx], cx, cy, s, ratio);
+        }
+
+        if (dots.length > 0 && scaled > polys.length) {
+          const dotProgress = Math.min(1, scaled - polys.length);
+          dots.forEach((d, idx) => {
+            const threshold = idx / Math.max(1, dots.length);
+            if (dotProgress >= threshold) {
+              ctx.beginPath();
+              ctx.arc(cx + d.x * s, cy + d.y * s, Math.max(3.5, d.r * s), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        }
+        ctx.restore();
+      }
+
+      // 4. Kullanıcının serbest el çizimleri
+      ctx.save();
+      applyPenToCtx(ctx, 1, '#0F172A');
+      userStrokes.forEach(stroke => {
+        if (!stroke || !stroke.length) return;
+        if (stroke.length === 1) {
+          ctx.beginPath();
+          ctx.arc(stroke[0].x, stroke[0].y, Math.max(2.5, ctx.lineWidth * 0.5), 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length - 1; i++) {
+          const xc = (stroke[i].x + stroke[i + 1].x) / 2;
+          const yc = (stroke[i].y + stroke[i + 1].y) / 2;
+          ctx.quadraticCurveTo(stroke[i].x, stroke[i].y, xc, yc);
+        }
+        const last = stroke[stroke.length - 1];
+        ctx.lineTo(last.x, last.y);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function playLetterAnimation() {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      const duration = 1700, startTime = performance.now();
+      function tick(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        redrawStudioCanvas({ progress });
+        if (progress < 1) animFrameId = requestAnimationFrame(tick);
+        else animFrameId = null;
+      }
+      animFrameId = requestAnimationFrame(tick);
+    }
+
+    renderLetterPicker();
+    renderLetterInfo();
+    setupCanvas();
+    playLetterAnimation();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>Tahta Yarışması | Ali Ulvi Kahraman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Ali Ulvi Kahraman | Arapça Eğitim Portalı Renk Paleti + Showroom Yüzey Rolleri */
+      --bg: #F4F7FB;
+      --background: #F4F7FB;
+      --stage-bg: #F8FAFC;
+      --card: #FFFFFF;
+      --surface-container-low: #F8FAFC;
+      --surface-container: #EEF3FF;
+      --surface-container-high: #E2E8F0;
+
+      /* Metin ve Kenarlık */
+      --text: #0F172A;
+      --on-surface: #0F172A;
+      --muted: #64748B;
+      --on-surface-variant: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --outline: #CBD5E1;
+      --outline-variant: #E2E8F0;
+
+      /* Ana Mavi */
+      --primary: #1649D8;
+      --primary-dark: #0F35A3;
+      --primary-grad-end: #1E3A8A;
+      --primary-soft: #EEF3FF;
+      --on-primary: #FFFFFF;
+      --primary-container: #EEF3FF;
+      --on-primary-container: #0F35A3;
+
+      /* İkincil Turkuaz */
+      --cyan: #06B6D4;
+      --cyan-soft: #ECFEFF;
+      --cyan-text: #0E7490;
+
+      /* Vurgu Mercan & Durum Renkleri */
+      --coral: #F25C38;
+      --coral-end: #EA580C;
+      --coral-soft: #FFF1ED;
+      --secondary: #F25C38;
+      --tertiary: #0F172A;
+
+      --emerald: #10B981;
+      --emerald-soft: #ECFDF5;
+      --emerald-text: #047857;
+      --emerald-dark: #065F46;
+      --positive: #10B981;
+
+      --amber: #F59E0B;
+      --amber-soft: #FFFDF5;
+      --amber-border: #FCD34D;
+      --amber-border-soft: #FDE68A;
+      --amber-text: #92400E;
+      --warning: #F59E0B;
+
+      --error: #DC2626;
+      --error-soft: #FEF2F2;
+      --error-border: #FCA5A5;
+      --on-error: #FFFFFF;
+
+      /* Cam & Gölge Efektleri */
+      --glass-bg: rgba(255, 255, 255, 0.16);
+      --glass-nav: rgba(255, 255, 255, 0.14);
+      --glass-nav-hover: rgba(255, 255, 255, 0.24);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --header-subtext: rgba(255, 255, 255, 0.86);
+
+      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --shadow-header: 0 4px 20px rgba(22, 73, 216, 0.2);
+      --shadow-tile: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-primary: 0 8px 20px -6px rgba(22, 73, 216, 0.45);
+      --shadow-coral: 0 8px 20px -6px rgba(242, 92, 56, 0.48);
+      --shadow-emerald: 0 8px 20px -6px rgba(16, 185, 129, 0.38);
+      --tile-shadow-hover: 0 8px 28px rgba(15, 23, 42, 0.10);
+
+      /* Çark Dilimi Renkleri */
+      --slice-1: #1649D8;
+      --slice-2: #06B6D4;
+      --slice-3: #F25C38;
+      --slice-4: #10B981;
+      --slice-5: #F59E0B;
+      --slice-6: #0F35A3;
+      --slice-7: #0E7490;
+      --slice-8: #EA580C;
+      --slice-9: #047857;
+      --slice-10: #1E3A8A;
+
+      /* Yazı Tipleri */
+      --font-headline: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-arabic: 'Noto Naskh Arabic', 'Scheherazade New', Tahoma, sans-serif;
+
+      /* Boyut Hiyerarşisi */
+      --display-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      --headline-size: 1.05rem;
+      --subhead-size: 0.95rem;
+      --body-size: clamp(0.9rem, 0.86rem + 0.15vw, 1rem);
+      --label-size: 0.76rem;
+
+      /* Köşe Yuvarlaklıkları */
+      --radius-card: 20px;
+      --radius-stage: 18px;
+      --radius-screen: 16px;
+      --radius-btn: 12px;
+      --radius-key: 11px;
+      --radius-badge: 12px;
+      --radius-pill: 999px;
+
+      /* Boşluk Ölçeği */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Odak & Geçiş */
+      --focus: #1649D8;
+      --focus-ring: 0 0 0 3px rgba(22, 73, 216, 0.28);
+      --focus-ring-light: 0 0 0 3px rgba(255, 255, 255, 0.55);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset -- required on every artifact */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Üst Başlık (Portal Kimliği) */
+    .portal-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-grad-end) 100%);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-header);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-badge);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-arabic);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      color: var(--on-primary);
+      user-select: none;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-primary);
+    }
+
+    .brand-text p {
+      margin: 2px 0 0 0;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--header-subtext);
+      line-height: 1.35;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-btn);
+      background: var(--glass-nav);
+      border: 1px solid var(--glass-border);
+      color: var(--on-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      background: var(--glass-nav-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav:focus-visible {
+      outline: 3px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    .btn-nav.is-active {
+      background: var(--on-primary);
+      color: var(--primary-dark);
+      border-color: var(--on-primary);
+    }
+
+    .portal-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-btn);
+      background: var(--glass-bg);
+      color: var(--on-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    /* Ana Sayfa Gridi */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Kontrol Şeridi (Sınıf, Şube, Soru Türü) */
+    .control-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--stage-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-primary);
+    }
+
+    .select-control {
+      min-height: 44px;
+      width: 100%;
+      padding: 0 var(--space-lg) 0 var(--space-md);
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background-color: var(--stage-bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .unit-summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-btn);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .unit-summary-strip strong {
+      font-weight: 800;
+    }
+
+    /* Ana Yarışma Alanı (Çark + Soru) */
+    .arena-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+    }
+
+    .badge-chip.primary {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .badge-chip.coral {
+      background: var(--coral-soft);
+      color: var(--coral-end);
+    }
+
+    .badge-chip.emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+    }
+
+    .badge-chip.amber {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    /* Çark Sahnesi */
+    .wheel-stage {
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-stage);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      position: relative;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: min(100%, 370px);
+      aspect-ratio: 1 / 1;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid var(--coral);
+      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.25));
+    }
+
+    canvas#wheel-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .wheel-hub-btn {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 4px solid var(--card);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--on-primary);
+      font-family: var(--font-arabic);
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-primary);
+      transition: transform var(--dur-micro) var(--ease-out);
+      z-index: 3;
+    }
+
+    .wheel-hub-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+    }
+
+    .wheel-hub-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .wheel-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary-coral {
+      min-height: 52px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--radius-btn);
+      border: 0;
+      background: linear-gradient(135deg, var(--coral) 0%, var(--coral-end) 100%);
+      color: var(--on-primary);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-coral);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary-coral:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-coral:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary-blue {
+      min-height: 48px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--radius-btn);
+      border: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--on-primary);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary-blue:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-blue:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-soft {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .btn-soft:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-emerald {
+      min-height: 46px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-btn);
+      border: 0;
+      background: var(--emerald);
+      color: var(--on-primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--emerald-text);
+    }
+
+    .selected-student-banner {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-btn);
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .selected-student-banner.is-picked {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+
+    .student-picked-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      min-height: 44px;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Öğrenci Liste Düzenleyici */
+    .roster-drawer {
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-screen);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .roster-drawer[hidden] {
+      display: none;
+    }
+
+    .roster-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .inline-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--emerald-text);
+      min-height: 1.2em;
+    }
+
+    .inline-status.is-error {
+      color: var(--error);
+    }
+
+    /* Soru Sahnesi */
+    .question-stage {
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-stage);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      min-height: 430px;
+    }
+
+    .empty-prompt-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-md);
+      padding: var(--space-xl) var(--space-md);
+    }
+
+    .empty-arabic-mark {
+      font-family: var(--font-arabic);
+      font-size: clamp(2.6rem, 4vw, 3.6rem);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.3;
+    }
+
+    .empty-prompt-desc {
+      margin: 0;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    .question-active {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-active[hidden] {
+      display: none;
+    }
+
+    .question-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-chips {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    /* Süre Sayacı */
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .timer-box.is-urgent {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-end);
+    }
+
+    .timer-mini-btn {
+      min-width: 32px;
+      min-height: 32px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 8px;
+    }
+
+    .question-prompt-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.22rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Arapça Gösterim Kutuları */
+    .arabic-showcase {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-screen);
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-align: center;
+      box-shadow: var(--shadow-tile);
+    }
+
+    .arabic-main-word {
+      font-family: var(--font-arabic);
+      font-size: clamp(2.8rem, 4.8vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+      direction: rtl;
+    }
+
+    .arabic-sub-sentence {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--text);
+      direction: rtl;
+    }
+
+    .pronunciation-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Harf Birleştirme Ayrık Kutuları (Portal Standardı) */
+    .letters-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      direction: rtl;
+      width: 100%;
+      padding: var(--space-xs) 0;
+    }
+
+    .letter-tile {
+      min-width: 64px;
+      min-height: 76px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-btn);
+      background: var(--card);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-tile);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .letter-tile.is-non-joiner {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .letter-glyph {
+      font-family: var(--font-arabic);
+      font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .non-joiner-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--amber-text);
+      background: var(--amber-border-soft);
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .non-joiner-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--amber-text);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border-soft);
+      border-radius: var(--radius-btn);
+      padding: 6px 12px;
+    }
+
+    .joined-reveal-box {
+      width: 100%;
+      background: var(--emerald-soft);
+      border: 2px solid var(--emerald);
+      border-radius: var(--radius-screen);
+      padding: var(--space-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .joined-reveal-box[hidden] {
+      display: none;
+    }
+
+    .joined-word {
+      font-family: var(--font-arabic);
+      font-size: clamp(2.9rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+      direction: rtl;
+    }
+
+    .joined-meaning {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+    }
+
+    /* Çoktan Seçmeli Tahta Seçenekleri */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 58px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-btn);
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      box-shadow: var(--shadow-tile);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-key);
+      background: var(--surface-container);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-text-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.45;
+      direction: rtl;
+      flex: 1;
+      text-align: right;
+    }
+
+    /* Öğretmen & Dönüt Çubuğu */
+    .feedback-panel {
+      border-radius: var(--radius-btn);
+      padding: var(--space-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .feedback-panel[hidden] {
+      display: none;
+    }
+
+    .feedback-panel.is-success {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-end);
+    }
+
+    .teacher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--border);
+    }
+
+    .teacher-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Alt Bölüm: Puan Tablosu & Müfredat Özeti */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .score-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .score-item {
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .score-item.is-leader {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .score-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .score-pts {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 440px) {
+      .curriculum-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .unit-tile {
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .unit-tile.is-current {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .unit-tile-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .unit-tile-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Alt Bilgi (Portal Kimliği) */
+    .portal-footer {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      margin-top: var(--space-md);
+    }
+
+    /* Duyarlı Tasarım */
+    @media (max-width: 1024px) {
+      .arena-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .wheel-wrapper {
+        min-height: 240px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="portal-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-badge" dir="rtl" aria-hidden="true">أ ب</div>
+        <div class="brand-text">
+          <h1>Tahta Yarışması</h1>
+          <p>5–8. Sınıf Öğrenci Seçme Çarkı ve Akıllı Tahta Arapça Soru Entegrasyonu</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Araç Kontrolleri">
+        <a href="harf-studyosu.html" class="btn-nav" style="text-decoration:none;">✍️ Harf Yazım</a>
+        <a href="harf-birlestirme-atolyesi.html" class="btn-nav" style="text-decoration:none;">🧩 Harf Birleştirme</a>
+        <a href="index.html" class="btn-nav" style="text-decoration:none;">🏠 Ana Portal</a>
+        <button type="button" class="btn-nav is-active" id="btn-sound-toggle" onclick="toggleSound()">🔊 Ses Açık</button>
+        <button type="button" class="btn-nav" id="btn-scroll-scores" onclick="scrollToScores()">🏆 Puan</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Üst Kontrol Şeridi -->
+    <section class="control-bar" aria-label="Sınıf, Şube ve Soru Modu Seçimi">
+      <div class="control-group">
+        <span class="control-label">Sınıf Düzeyi Seçin</span>
+        <div class="pill-row" role="group" aria-label="Sınıf Düzeyleri">
+          <button type="button" class="pill-btn active" data-grade="5" onclick="selectGrade(5)">5. Sınıf</button>
+          <button type="button" class="pill-btn" data-grade="6" onclick="selectGrade(6)">6. Sınıf</button>
+          <button type="button" class="pill-btn" data-grade="7" onclick="selectGrade(7)">7. Sınıf</button>
+          <button type="button" class="pill-btn" data-grade="8" onclick="selectGrade(8)">8. Sınıf</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="branch-select">Şube Seçimi</label>
+        <select id="branch-select" class="select-control" onchange="selectBranch(this.value)"></select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="mode-select">Soru Türü Filtresi</label>
+        <select id="mode-select" class="select-control" onchange="selectQuestionMode(this.value)">
+          <option value="all">🎲 Karışık (Kelime + Harf Birleştirme + Müfredat)</option>
+          <option value="vocab">📖 Sesli/Harekeli Kelime ve Anlam</option>
+          <option value="join">🧩 Harf Birleştirme Atölyesi</option>
+          <option value="curriculum">📚 Müfredat ve Dilbilgisi Sorusu</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="unit-summary-strip" id="unit-summary-strip">
+      <span><strong>5. Sınıf Müfredatı:</strong> Merhaba, Sınıfım, Ailem • Örnek Şube Listesi (Düzenlenebilir)</span>
+      <span id="pool-count-badge">Havuzda 14 Soru Hazır</span>
+    </div>
+
+    <!-- Çark + Soru Ana Sahnesi -->
+    <section class="arena-grid" aria-label="Çark ve Soru Sahnesi">
+
+      <!-- Sol Kart: Öğrenci Seçme Çarkı -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 Öğrenci Seçme Çarkı</h2>
+          <span class="badge-chip primary" id="wheel-count-chip">12 Öğrenci Çarkta</span>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-wrapper">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheel-canvas" width="420" height="420" onclick="spinWheel()" aria-label="Öğrenci Seçme Çarkı"></canvas>
+            <button type="button" class="wheel-hub-btn" id="wheel-hub-btn" onclick="spinWheel()" aria-label="Çarkı Çevir">أ ب</button>
+          </div>
+
+          <div class="wheel-actions">
+            <button type="button" class="btn-primary-coral" id="btn-spin" onclick="spinWheel()">
+              🎯 Çarkı Çevir ve Öğrenci Seç!
+            </button>
+          </div>
+
+          <div class="selected-student-banner" id="selected-student-banner">
+            <div>
+              <div class="control-label">Seçilen Öğrenci</div>
+              <div class="student-picked-name" id="selected-student-name">Henüz öğrenci seçilmedi</div>
+            </div>
+            <button type="button" class="btn-soft" id="btn-next-question-same" onclick="loadQuestionForCurrent(true)" disabled>
+              🔄 Farklı Soru Getir
+            </button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-eliminate" onchange="toggleEliminateMode(this.checked)">
+            Seçilen öğrenciyi turda çarktan çıkar
+          </label>
+          <button type="button" class="btn-soft" id="btn-restore-all" onclick="restoreAllStudents()" disabled>
+            ♻️ Çıkanları Geri Al
+          </button>
+        </div>
+
+        <div class="toggle-row">
+          <button type="button" class="btn-soft" id="btn-toggle-roster" onclick="toggleRosterDrawer()">
+            ✏️ Öğrenci Listesini Düzenle
+          </button>
+          <span class="inline-status" id="roster-status-msg" aria-live="polite"></span>
+        </div>
+
+        <!-- Öğretmen Liste Düzenleyici -->
+        <div class="roster-drawer" id="roster-drawer" hidden>
+          <label class="control-label" for="roster-textarea">
+            Şube Öğrenci İsimleri (Her satıra bir isim veya virgülle ayırarak yazın)
+          </label>
+          <textarea id="roster-textarea" class="roster-textarea" rows="5"></textarea>
+          <div class="teacher-actions">
+            <button type="button" class="btn-primary-blue" onclick="saveRosterFromTextarea()">
+              💾 Listeyi Çarka Uygula
+            </button>
+            <button type="button" class="btn-soft" onclick="resetRosterToSample()">
+              ↩️ Örnek Listeye Dön
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sağ Kart: Etkileşimli Tahta Sorusu -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧩 Akıllı Tahta Soru Sahnesi</h2>
+          <div class="meta-chips">
+            <div class="timer-box" id="timer-box">
+              <span id="timer-display">⏱️ 20 sn</span>
+              <button type="button" class="timer-mini-btn" id="btn-timer-toggle" onclick="toggleTimer()">Başlat</button>
+              <button type="button" class="timer-mini-btn" onclick="resetTimer()">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-stage" id="question-stage">
+          <!-- Başlangıç Bekleme Durumu -->
+          <div class="empty-prompt-box" id="question-empty">
+            <div class="empty-arabic-mark" dir="rtl" aria-hidden="true">سُؤَال</div>
+            <h3 class="question-prompt-title">Yarışmaya Başlamak İçin Çarkı Çevirin</h3>
+            <p class="empty-prompt-desc">
+              Sol taraftaki çarktan rastgele bir öğrenci seçildiğinde, aktif sınıf seviyesine uygun Arapça kelime, harf birleştirme veya müfredat sorusu burada otomatik açılır.
+            </p>
+            <button type="button" class="btn-primary-blue" onclick="openSampleQuestion()">
+              ⚡ Çark Çevirmeden Örnek Soru Aç
+            </button>
+          </div>
+
+          <!-- Aktif Soru İçeriği -->
+          <div id="question-active" class="question-active" hidden>
+            <div class="question-meta-bar">
+              <div class="meta-chips">
+                <span class="badge-chip primary" id="q-student-chip">👤 Yarışmacı: —</span>
+                <span class="badge-chip" id="q-unit-chip">5. Sınıf • Ünite</span>
+                <span class="badge-chip coral" id="q-type-chip">📖 Kelime</span>
+              </div>
+              <button type="button" class="btn-soft" id="btn-toggle-phonetic" onclick="togglePhoneticHint()">
+                🗣️ Okunuşu Göster
+              </button>
+            </div>
+
+            <h3 class="question-prompt-title" id="q-prompt-text">Soru metni</h3>
+
+            <!-- Arapça Gösterim / Harf Birleştirme Alanı -->
+            <div class="arabic-showcase" id="q-arabic-showcase">
+              <div id="q-arabic-content"></div>
+              <div class="pronunciation-pill" id="q-phonetic-pill" hidden></div>
+            </div>
+
+            <!-- Harf Birleştirme Açıklama ve Bitişik Sonuç -->
+            <div class="non-joiner-legend" id="q-nonjoiner-legend" hidden>
+              <span>⚠️ Sarı çerçeveli harfler (ا ، أ ، د ، ذ ، ر ، ز ، و ، ة) kendinden sonraki harfe bitişmez!</span>
+            </div>
+
+            <div class="joined-reveal-box" id="q-joined-reveal" hidden>
+              <div class="control-label">Doğru Bitişik Yazılışı</div>
+              <div class="joined-word" id="q-joined-word" dir="rtl"></div>
+              <div class="joined-meaning" id="q-joined-meaning"></div>
+            </div>
+
+            <!-- Seçenekler (A, B, C, D) -->
+            <div class="options-grid" id="q-options-grid"></div>
+
+            <!-- Dönüt Alanı -->
+            <div class="feedback-panel" id="q-feedback-panel" hidden>
+              <strong id="q-feedback-title"></strong>
+              <span id="q-feedback-detail"></span>
+            </div>
+
+            <!-- Öğretmen Tahta Kontrol Çubuğu -->
+            <div class="teacher-bar">
+              <div class="teacher-actions">
+                <button type="button" class="btn-emerald" id="btn-teacher-correct" onclick="teacherAwardPoints(10)">
+                  ✅ Tahtada Doğru (+10)
+                </button>
+                <button type="button" class="btn-soft" id="btn-teacher-reveal" onclick="revealAnswerOnly()">
+                  👁️ Cevabı Aç
+                </button>
+                <button type="button" class="btn-soft" id="btn-teacher-wrong" onclick="teacherMarkWrong()">
+                  ❌ Yanlış
+                </button>
+              </div>
+              <button type="button" class="btn-primary-coral" onclick="spinWheel()">
+                🎯 Sıradaki Öğrenci
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Alt Bölüm: Puan Tablosu ve Müfredat Havuzu -->
+    <section class="bottom-grid" id="scores-section" aria-label="Puan Tablosu ve Müfredat">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 Sınıf Yarışma Puan Tablosu</h2>
+          <div class="teacher-actions">
+            <button type="button" class="btn-soft" onclick="exportScoresCsv()">📥 CSV İndir</button>
+            <button type="button" class="btn-soft" id="btn-reset-scores" onclick="resetScoresWithConfirm(this)">🗑️ Skorları Sıfırla</button>
+          </div>
+        </div>
+        <div id="score-board-list" class="score-list"></div>
+      </article>
+
+      <article class="card card-wrapper">
+        <div class="card-header">
+          <h2 class="card-title">📚 5–8. Sınıf Müfredat Kapsamı</h2>
+          <span class="badge-chip emerald">Türkiye Yüzyılı Maarif Modeli</span>
+        </div>
+        <div class="curriculum-grid" id="curriculum-grid"></div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="portal-footer">
+    Ali Ulvi Kahraman • Arapça Eğitim Portalı
+  </footer>
+
+  <script src="sozluk.js" onerror="window.__sozlukYuklenemedi = true;"></script>
+  <script>
+    /* ========================================================================
+       1. MÜFREDAT VERİ BANKASI (5–8. SINIFLAR)
+       ======================================================================== */
+    const NON_JOINERS = ['ا', 'أ', 'إ', 'آ', 'د', 'ذ', 'ر', 'ز', 'و', 'ة'];
+
+    const GRADE_INFO = {
+      5: {
+        title: `5. Sınıf Arapça`,
+        units: `Sınıf Eşyaları, Ailem ve Tanışma`,
+        branches: [`5-A`, `5-B`, `5-C`, `5-D`, `5-E`, `5-F`, `5-G`],
+        desc: `Sınıf içi eşyalar, aile bireyleri, selamlaşma ve bitişmeyen harflerle birleştirme.`
+      },
+      6: {
+        title: `6. Sınıf Arapça`,
+        units: `Okul, Akrabalar ve Sayılar`,
+        branches: [`6-A`, `6-B`],
+        desc: `Okul ve derslik kelimeleri, akrabalık isimleri, sayılar ve soru kalıpları.`
+      },
+      7: {
+        title: `7. Sınıf Arapça`,
+        units: `Meslekler, Alışveriş ve Mevsimler`,
+        branches: [`7-A`, `7-B`, `7-D`],
+        desc: `Meslekler, alışveriş-kırtasiye ifadeleri, mevsimler (فَصْل) ve hava durumu.`
+      },
+      8: {
+        title: `8. Sınıf Arapça`,
+        units: `Fiiller, Cümle Yapısı ve Kelime Kökleri`,
+        branches: [`8-A`, `8-B`],
+        desc: `Mazi/müzari fiiller, zamirler, isim cümlesi ve kök/anlam çözümleme.`
+      }
+    };
+
+    const SAMPLE_ROSTERS = {
+      '5-A': [`Ahmet Yılmaz`, `Zeynep Kaya`, `Ömer Demir`, `Elif Şahin`, `Yusuf Çelik`, `Meryem Aydın`, `Kerem Arslan`, `Esma Koç`, `Hamza Kurt`, `Hümeyra Özkan`, `Bilal Yıldız`, `Sümeyye Aksoy`],
+      '5-B': [`Ali Emre`, `Fatma Nur`, `Mustafa Can`, `Hatice Sude`, `Berat Eren`, `Nisa İrem`, `Furkan Efe`, `Zehra Betül`, `Taha Yasin`, `Rümeysa Gül`],
+      '5-C': [`Mehmet Akif`, `Ravza Su`, `İbrahim Halil`, `Beyza Nur`, `Enes Malik`, `Ayşe Mina`, `Salih Eymen`, `Rabia Azra`, `Osman Talha`, `Hafsa İkra`],
+      '5-D': [`Yunus Emre`, `Büşra Nur`, `Abdullah Efe`, `Erva Naz`, `Musa Kağan`, `Şevval Su`, `Emirhan Berk`, `Merve Sena`, `Kadir Tuna`, `Asya Deniz`],
+      '5-E': [`Hasan Hüseyin`, `Kübra Nur`, `Samet Arda`, `İrem Naz`, `Umut Can`, `Dilara Su`, `Furkan Mert`, `Ebrar Sude`, `Cihan Efe`, `Nursena Ay`],
+      '5-F': [`Burak Efe`, `Ceylin Naz`, `Kaan Mert`, `Yağmur Su`, `Selim Han`, `Melisa Nur`, `Arda Deniz`, `Defne İrem`, `Ege Yılmaz`, `Ece Kaya`],
+      '5-G': [`Tarik Eren`, `Azra Nur`, `Mert Ali`, `Sena Gül`, `Poyraz Efe`, `İkra Su`, `Alperen Can`, `Hiranur Ay`, `Kuzey Demir`, `Beren Şahin`],
+      '6-A': [`Ömer Faruk`, `Zeynep Sude`, `Yusuf İslam`, `Elif Berra`, `Ahmet Selim`, `Meryem Sena`, `Muhammed Efe`, `Asel Naz`, `Furkan Talha`, `Nisa Nur`, `Kerem Kaya`, `Hanne Su`],
+      '6-B': [`Enes Berk`, `Fatma Zehra`, `Burak Can`, `Rabia İrem`, `İsmail Emre`, `Beyza Gül`, `Eymen Arda`, `Sümeyye Nur`, `Taha Efe`, `Azra Betül`],
+      '7-A': [`Hamza Yiğit`, `Şeyma Nur`, `Mert Kaan`, `Hatice Kübra`, `Batuhan Efe`, `Merve Sude`, `Alper Can`, `Nehir Su`, `Orhan Veli`, `İlayda Naz`, `Furkan Deniz`, `Esra Gül`],
+      '7-B': [`Emre Kaya`, `Sinem Nur`, `Yasin Efe`, `Ebrar Su`, `Tuna Demir`, `Melike Naz`, `Serkan Can`, `Büşra Ay`, `Cemil Arda`, `Ceren Yıldız`],
+      '7-C': [`Berat Can`, `Zehra İrem`, `Kadir Efe`, `Rümeysa Su`, `Volkan Mert`, `Aylin Nur`, `Oğuzhan Alp`, `Tuana Naz`, `Halil İbrahim`, `Sıla Gül`],
+      '7-D': [`Uğur Can`, `Duru Naz`, `Sinan Efe`, `Gülşen Nur`, `Tarık Alp`, `Selin Su`, `Emir Kaan`, `Eda Yılmaz`, `Eren Demir`, `Aslı Şahin`],
+      '8-A': [`Abdülkadir Efe`, `Hümeyra Nur`, `Mehmet Salih`, `Zeynep İkra`, `Furkan Talha`, `Elif Sude`, `Yusuf Kerem`, `Meryem Betül`, `Ahmet Arda`, `Esma Gül`, `Ömer Eymen`, `Nisa Sena`],
+      '8-B': [`Mustafa Kemal`, `Ayşe Sude`, `İbrahim Efe`, `Fatma Betül`, `Ali Kaan`, `Hatice Nur`, `Enes Yılmaz`, `Beyza Kaya`, `Hasan Demir`, `Rabia Çelik`]
+    };
+
+    /* Soru Tipleri: 'vocab' (Kelime), 'join' (Harf Birleştirme), 'curriculum' (Müfredat/Dilbilgisi) */
+    const QUESTIONS_BANK = {
+      5: [
+        {
+          id: `5-v1`, type: `vocab`, unit: `Merhaba`,
+          prompt: `Ekrandaki Arapça selamlaşma ifadesinin Türkçe karşılığı hangisidir?`,
+          arabic: `السَّلَامُ عَلَيْكُمْ`,
+          phonetic: `es-selâmu aleykum`,
+          options: [`Allah'ın selamı üzerinize olsun`, `Güle güle`, `Benim adım Ali`, `Nasılsın?`],
+          correct: 0,
+          explain: `«السَّلَامُ عَلَيْكُمْ» (es-selâmu aleykum) Arapçada selamlaşma ifadesidir.`
+        },
+        {
+          id: `5-v2`, type: `vocab`, unit: `Sınıfım`,
+          prompt: `«قَلَم» kelimesinin Türkçe anlamı nedir?`,
+          arabic: `قَلَم`,
+          phonetic: `kalem`,
+          options: [`Defter`, `Kalem`, `Silgi`, `Çanta`],
+          correct: 1,
+          explain: `«قَلَم» kelimesi Türkçeye de geçmiş olan "kalem" anlamına gelir.`
+        },
+        {
+          id: `5-v3`, type: `vocab`, unit: `Sınıfım`,
+          prompt: `«سَبُّورَة» kelimesi sınıftaki hangi eşyayı ifade eder?`,
+          arabic: `سَبُّورَة`,
+          phonetic: `sebbûra`,
+          options: [`Sıra`, `Pencere`, `Yazı tahtası`, `Kitaplık`],
+          correct: 2,
+          explain: `«سَبُّورَة» (sebbûra) sınıftaki yazı tahtası demektir.`
+        },
+        {
+          id: `5-v4`, type: `vocab`, unit: `Ailem`,
+          prompt: `«أُسْرَتِي» kelimesinin anlamı aşağıdakilerden hangisidir?`,
+          arabic: `أُسْرَتِي`,
+          phonetic: `usratî`,
+          options: [`Okulum`, `Ailem`, `Sınıfım`, `Evim`],
+          correct: 1,
+          explain: `«أُسْرَة» (aile) kelimesinin sonuna «ـي» (benim) eklenince «أُسْرَتِي» (ailem) olur.`
+        },
+        {
+          id: `5-v5`, type: `vocab`, unit: `Ailem`,
+          prompt: `«أُخْت» kelimesinin Türkçe karşılığı hangisidir?`,
+          arabic: `أُخْت`,
+          phonetic: `uht`,
+          options: [`Erkek kardeş`, `Baba`, `Kız kardeş`, `Anne`],
+          correct: 2,
+          explain: `«أُخْت» kız kardeş, «أَخ» ise erkek kardeş demektir.`
+        },
+        {
+          id: `5-j1`, type: `join`, unit: `Sınıfım`,
+          prompt: `Ayrık verilen harfleri sağdan sola doğru birleştirin. Doğru bitişik yazılışı hangisidir?`,
+          letters: [`كِ`, `تَ`, `ا`, `ب`],
+          joined: `كِتَاب`,
+          phonetic: `kitâb`,
+          meaning: `Kitap`,
+          options: [`كِتَاب`, `مَكْتَب`, `كَتَب`, `كُتُب`],
+          correct: 0,
+          explain: `«كِ» ve «تَ» bitişir, «ا» kendinden sonraki «ب» harfine bitişmez. Doğrusu: كِتَاب (kitap).`
+        },
+        {
+          id: `5-j2`, type: `join`, unit: `Sınıfım`,
+          prompt: `Verilen ayrık harfleri tahtada veya seçeneklerden birleştirin:`,
+          letters: [`مَ`, `دْ`, `رَ`, `سَ`, `ة`],
+          joined: `مَدْرَسَة`,
+          phonetic: `medrese`,
+          meaning: `Okul`,
+          options: [`مَدْرَسَة`, `مُدَرِّس`, `مَرْسَدَة`, `مَدْرَس`],
+          correct: 0,
+          explain: `«دْ» ve «رَ» harfleri kendinden sonraya bitişmez; bu yüzden «رَ» ve «سَ» ayrı başlar: مَدْرَسَة (okul).`
+        },
+        {
+          id: `5-j3`, type: `join`, unit: `Ailem`,
+          prompt: `Ayrık harfleri birleştirerek kelimeyi oluşturun:`,
+          letters: [`أَ`, `ب`],
+          joined: `أَب`,
+          phonetic: `eb`,
+          meaning: `Baba`,
+          options: [`أَب`, `أَخ`, `أُمّ`, `بَاب`],
+          correct: 0,
+          explain: `Elif («أَ») kendinden sonraki «ب» harfine bitişmez: أَب (baba).`
+        },
+        {
+          id: `5-j4`, type: `join`, unit: `Sınıfım`,
+          prompt: `Ayrık verilen harflerin doğru birleşmiş hali hangisidir?`,
+          letters: [`دَ`, `فْ`, `تَ`, `ر`],
+          joined: `دَفْتَر`,
+          phonetic: `defter`,
+          meaning: `Defter`,
+          options: [`دَفْتَر`, `دَفْتَرَة`, `ذَفْتَر`, `فَتْدَر`],
+          correct: 0,
+          explain: `«دَ» kendinden sonraya bitişmez; «فْ»، «تَ» ve «ر» birbiriyle bitişir: دَفْتَر (defter).`
+        },
+        {
+          id: `5-j5`, type: `join`, unit: `Sınıfım`,
+          prompt: `Ayrık harfleri birleştirin:`,
+          letters: [`بَ`, `ا`, `ب`],
+          joined: `بَاب`,
+          phonetic: `bâb`,
+          meaning: `Kapı`,
+          options: [`بَاب`, `بَب`, `تَاب`, `نَاب`],
+          correct: 0,
+          explain: `Ortadaki «ا» (Elif) sağdan «بَ» harfine bitişir, soldan «ب» harfine bitişmez: بَاب (kapı).`
+        },
+        {
+          id: `5-c1`, type: `curriculum`, unit: `Merhaba`,
+          prompt: `«مَا اسْمُكَ؟» sorusuna uygun cevap aşağıdakilerden hangisidir?`,
+          arabic: `مَا اسْمُكَ؟`,
+          phonetic: `mâ ismuke?`,
+          options: [`اِسْمِي يُوسُف.`, `أَنَا بِخَيْرٍ.`, `صَبَاحُ الْخَيْرِ.`, `إِلَى اللِّقَاءِ.`],
+          correct: 0,
+          explain: `«مَا اسْمُكَ؟» (Adın ne?) sorusuna «اِسْمِي ...» (Benim adım ...) şeklinde cevap verilir.`
+        },
+        {
+          id: `5-c2`, type: `curriculum`, unit: `Merhaba`,
+          prompt: `Sabah okula gelen bir öğrenci öğretmenine hangi ifadeyle selam verir?`,
+          arabic: `صَبَاحُ الْخَيْرِ`,
+          phonetic: `sabâhu'l-hayr`,
+          options: [`صَبَاحُ الْخَيْرِ`, `مَسَاءُ الْخَيْرِ`, `تُصْبِحُ عَلَى خَيْرٍ`, `شُكْرًا جَزِيلًا`],
+          correct: 0,
+          explain: `«صَبَاحُ الْخَيْرِ» "Hayırlı sabahlar / Günaydın" demektir.`
+        },
+        {
+          id: `5-c3`, type: `curriculum`, unit: `Ailem`,
+          prompt: `«هٰذِهِ أُمِّي» cümlesinin Türkçe karşılığı nedir?`,
+          arabic: `هٰذِهِ أُمِّي`,
+          phonetic: `hâzihî ummî`,
+          options: [`Bu benim babamdır`, `Bu benim annemdir`, `Bu benim dedemdir`, `Bu benim sınıfımdır`],
+          correct: 1,
+          explain: `«هٰذِهِ» müennes (dişil) işaret ismidir ve «أُمِّي» (annem) kelimesiyle kullanılır.`
+        },
+        {
+          id: `5-c4`, type: `curriculum`, unit: `Sınıfım`,
+          prompt: `«كَيْفَ حَالُكَ؟» sorusuna verilen en yaygın olumlu cevap hangisidir?`,
+          arabic: `كَيْفَ حَالُكَ؟`,
+          phonetic: `keyfe hâluke?`,
+          options: [`بِخَيْرٍ، وَالْحَمْدُ لِلّٰهِ`, `مَعَ السَّلَامَةِ`, `أَهْلًا وَسَهْلًا`, `مِنْ فَضْلِكَ`],
+          correct: 0,
+          explain: `«كَيْفَ حَالُكَ؟» (Nasılsın?) sorusuna «بِخَيْرٍ، وَالْحَمْدُ لِلّٰهِ» (İyiyim, Allah'a hamdolsun) denir.`
+        }
+      ],
+      6: [
+        {
+          id: `6-v1`, type: `vocab`, unit: `Akrabalarım`,
+          prompt: `«جَدَّة» kelimesinin Türkçe anlamı nedir?`,
+          arabic: `جَدَّة`,
+          phonetic: `cedde`,
+          options: [`Teyze`, `Hala`, `Nine / Büyükanne`, `Kuzen`],
+          correct: 2,
+          explain: `«جَدّ» dede, «جَدَّة» ise nine/büyükanne demektir.`
+        },
+        {
+          id: `6-v2`, type: `vocab`, unit: `Akrabalarım`,
+          prompt: `«خَال» kelimesi hangi akrabayı ifade eder?`,
+          arabic: `خَال`,
+          phonetic: `hâl`,
+          options: [`Amca`, `Dayı`, `Enişte`, `Kardeş`],
+          correct: 1,
+          explain: `«خَال» dayı, «عَمّ» ise amca demektir.`
+        },
+        {
+          id: `6-v3`, type: `vocab`, unit: `Haydi Okula`,
+          prompt: `«مُعَلِّم» kelimesinin Türkçe karşılığı hangisidir?`,
+          arabic: `مُعَلِّم`,
+          phonetic: `muallim`,
+          options: [`Öğrenci`, `Müdür`, `Öğretmen`, `Doktor`],
+          correct: 2,
+          explain: `«مُعَلِّم» erkek öğretmen, «مُعَلِّمَة» kadın öğretmen anlamına gelir.`
+        },
+        {
+          id: `6-v4`, type: `vocab`, unit: `Haydi Okula`,
+          prompt: `«حَقِيبَة» kelimesi hangi okul eşyasını ifade eder?`,
+          arabic: `حَقِيبَة`,
+          phonetic: `hakîbe`,
+          options: [`Okul çantası`, `Cetvel`, `Kalemtıraş`, `Sıra`],
+          correct: 0,
+          explain: `«حَقِيبَة» çanta / okul çantası demektir.`
+        },
+        {
+          id: `6-v5`, type: `vocab`, unit: `Sayılar`,
+          prompt: `«خَمْسَة» sayısı Türkçede hangi rakama karşılık gelir?`,
+          arabic: `خَمْسَة`,
+          phonetic: `hamse`,
+          options: [`3 (Üç)`, `5 (Beş)`, `7 (Yedi)`, `9 (Dokuz)`],
+          correct: 1,
+          explain: `«وَاحِد (1)، اِثْنَان (2)، ثَلَاثَة (3)، أَرْبَعَة (4)، خَمْسَة (5)»`
+        },
+        {
+          id: `6-j1`, type: `join`, unit: `Akrabalarım`,
+          prompt: `Ayrık verilen harfleri birleştirin:`,
+          letters: [`عَ`, `مَّ`, `ة`],
+          joined: `عَمَّة`,
+          phonetic: `amme`,
+          meaning: `Hala`,
+          options: [`عَمَّة`, `عَمّ`, `خَالَة`, `جَدَّة`],
+          correct: 0,
+          explain: `«عَ»، «مَّ» ve «ة» harflerinin tümü birbirine bitişir: عَمَّة (hala).`
+        },
+        {
+          id: `6-j2`, type: `join`, unit: `Haydi Okula`,
+          prompt: `Verilen ayrık harflerin doğru birleşmiş şekli hangisidir?`,
+          letters: [`طَ`, `ا`, `لِ`, `ب`],
+          joined: `طَالِب`,
+          phonetic: `tâlib`,
+          meaning: `Öğrenci`,
+          options: [`طَالِب`, `طَلَب`, `مُعَلِّم`, `طَابِل`],
+          correct: 0,
+          explain: `«طَ» Elif'e bitişir, «ا» kendinden sonraki «لِ» harfine bitişmez: طَالِب (öğrenci).`
+        },
+        {
+          id: `6-j3`, type: `join`, unit: `Haydi Okula`,
+          prompt: `Ayrık harfleri birleştirerek okul kelimesini oluşturun:`,
+          letters: [`مُ`, `عَ`, `لِّ`, `م`],
+          joined: `مُعَلِّم`,
+          phonetic: `muallim`,
+          meaning: `Öğretmen`,
+          options: [`مُعَلِّم`, `مَعْلُوم`, `عَالِم`, `مُتَعَلِّم`],
+          correct: 0,
+          explain: `Bu kelimedeki tüm harfler kendinden sonraki harfe bitişir: مُعَلِّم (öğretmen).`
+        },
+        {
+          id: `6-j4`, type: `join`, unit: `Sayılar`,
+          prompt: `Ayrık harfleri birleştirin (Sayı):`,
+          letters: [`عَ`, `شَ`, `رَ`, `ة`],
+          joined: `عَشَرَة`,
+          phonetic: `aşera`,
+          meaning: `On (10)`,
+          options: [`عَشَرَة`, `عَشْرُون`, `سَبْعَة`, `تِسْعَة`],
+          correct: 0,
+          explain: `«رَ» harfi kendinden sonraki «ة» harfine bitişmez: عَشَرَة (10).`
+        },
+        {
+          id: `6-c1`, type: `curriculum`, unit: `Sayılar`,
+          prompt: `«ثَلَاثَة + أَرْبَعَة» işleminin Arapça sonucu hangisidir?`,
+          arabic: `٣ + ٤ = ؟`,
+          phonetic: `selâse + erbaa`,
+          options: [`سِتَّة (6)`, `سَبْعَة (7)`, `ثَمَانِيَة (8)`, `تِسْعَة (9)`],
+          correct: 1,
+          explain: `3 (ثَلَاثَة) + 4 (أَرْبَعَة) = 7 (سَبْعَة).`
+        },
+        {
+          id: `6-c2`, type: `curriculum`, unit: `Haydi Okula`,
+          prompt: `«أَيْنَ الْكِتَابُ؟» sorusunun anlamı nedir?`,
+          arabic: `أَيْنَ الْكِتَابُ؟`,
+          phonetic: `eyne'l-kitâbu?`,
+          options: [`Kitap kimin?`, `Kitap nerede?`, `Bu kitap mı?`, `Kaç kitap var?`],
+          correct: 1,
+          explain: `«أَيْنَ» soru edatı "nerede?" anlamına gelir.`
+        },
+        {
+          id: `6-c3`, type: `curriculum`, unit: `Akrabalarım`,
+          prompt: `«هٰذَا عَمِّي، هُوَ ...» boşluğa anlamca hangisi gelebilir?`,
+          arabic: `هٰذَا عَمِّي`,
+          phonetic: `hâzâ ammî`,
+          options: [`جَمِيلَة`, `طَبِيبٌ`, `أُمِّي`, `أُخْتِي`],
+          correct: 1,
+          explain: `«عَمِّي» (amcam) müzekker olduğu için «هُوَ طَبِيبٌ» (O doktordur) ifadesi uyumludur.`
+        },
+        {
+          id: `6-c4`, type: `curriculum`, unit: `Haydi Okula`,
+          prompt: `«الْيَوْمُ يَوْمُ الْإِثْنَيْنِ» cümlesi hangi günü belirtir?`,
+          arabic: `يَوْمُ الْإِثْنَيْنِ`,
+          phonetic: `yevmu'l-isneyn`,
+          options: [`Pazar`, `Pazartesi`, `Salı`, `Cuma`],
+          correct: 1,
+          explain: `«يَوْمُ الْإِثْنَيْنِ» Pazartesi günüdür.`
+        }
+      ],
+      7: [
+        {
+          id: `7-v1`, type: `vocab`, unit: `Meslekler`,
+          prompt: `«مُهَنْدِس» kelimesinin Türkçe anlamı nedir?`,
+          arabic: `مُهَنْدِس`,
+          phonetic: `muhendis`,
+          options: [`Mimar`, `Mühendis`, `Öğretmen`, `Polis`],
+          correct: 1,
+          explain: `«مُهَنْدِس» Türkçeye de geçmiş olan "mühendis" anlamına gelir.`
+        },
+        {
+          id: `7-v2`, type: `vocab`, unit: `Meslekler`,
+          prompt: `«شُرْطِيّ» kelimesi hangi mesleği ifade eder?`,
+          arabic: `شُرْطِيّ`,
+          phonetic: `şurtî`,
+          options: [`İtfaiyeci`, `Polis`, `Aşçı`, `Çiftçi`],
+          correct: 1,
+          explain: `«شُرْطِيّ» polis memuru demektir.`
+        },
+        {
+          id: `7-v3`, type: `vocab`, unit: `Alışveriş`,
+          prompt: `«تُفَّاح» kelimesinin Türkçe karşılığı hangisidir?`,
+          arabic: `تُفَّاح`,
+          phonetic: `tuffâh`,
+          options: [`Portakal`, `Muz`, `Elma`, `Üzüm`],
+          correct: 2,
+          explain: `«تُفَّاح» elma demektir.`
+        },
+        {
+          id: `7-v4`, type: `vocab`, unit: `Hava Durumu`,
+          prompt: `«الْجَوُّ مُمْطِرٌ» ifadesinde «مُمْطِر» ne anlama gelir?`,
+          arabic: `مُمْطِر`,
+          phonetic: `mumtir`,
+          options: [`Güneşli`, `Yağmurlu`, `Rüzgarlı`, `Karlı`],
+          correct: 1,
+          explain: `«مَطَر» yağmur, «مُمْطِر» ise yağmurlu demektir.`
+        },
+        {
+          id: `7-v5`, type: `vocab`, unit: `Hava Durumu`,
+          prompt: `«حَارّ» ve «بَارِد» kelimeleri sırasıyla ne demektir?`,
+          arabic: `حَارّ / بَارِد`,
+          phonetic: `hârr / bârid`,
+          options: [`Sıcak / Soğuk`, `Bulutlu / Açık`, `Kış / Yaz`, `Gece / Gündüz`],
+          correct: 0,
+          explain: `«حَارّ» sıcak, «بَارِد» soğuk anlamına gelen zıt anlamlı sıfatlardır.`
+        },
+        {
+          id: `7-j1`, type: `join`, unit: `Meslekler`,
+          prompt: `Ayrık verilen harfleri birleştirin:`,
+          letters: [`طَ`, `بِ`, `ي`, `ب`],
+          joined: `طَبِيب`,
+          phonetic: `tabîb`,
+          meaning: `Doktor`,
+          options: [`طَبِيب`, `طَالِب`, `طَيِّب`, `تَبِيب`],
+          correct: 0,
+          explain: `Tüm harfler birbirine bitişir: طَبِيب (doktor).`
+        },
+        {
+          id: `7-j2`, type: `join`, unit: `Alışveriş`,
+          prompt: `Ayrık harflerin doğru birleşmiş hali hangisidir?`,
+          letters: [`سُ`, `و`, `ق`],
+          joined: `سُوق`,
+          phonetic: `sûk`,
+          meaning: `Çarşı / Pazar`,
+          options: [`سُوق`, `شُوق`, `سَوْق`, `سِوَق`],
+          correct: 0,
+          explain: `«و» kendinden sonraki «ق» harfine bitişmez: سُوق (çarşı).`
+        },
+        {
+          id: `7-j3`, type: `join`, unit: `Hava Durumu`,
+          prompt: `Ayrık harfleri birleştirerek hava durumu kelimesini bulun:`,
+          letters: [`بَ`, `ا`, `رِ`, `د`],
+          joined: `بَارِد`,
+          phonetic: `bârid`,
+          meaning: `Soğuk`,
+          options: [`بَارِد`, `بَرْد`, `وَارِد`, `بَازِد`],
+          correct: 0,
+          explain: `«ا» ve «رِ» harfleri kendinden sonraya bitişmez: بَارِد (soğuk).`
+        },
+        {
+          id: `7-j4`, type: `join`, unit: `Hava Durumu`,
+          prompt: `Ayrık harfleri birleştirin:`,
+          letters: [`شَ`, `مْ`, `س`],
+          joined: `شَمْس`,
+          phonetic: `şems`,
+          meaning: `Güneş`,
+          options: [`شَمْس`, `شَمَس`, `سَمْش`, `شَمْش`],
+          correct: 0,
+          explain: `Üç harfin tamamı birbirine bitişir: شَمْس (güneş).`
+        },
+        {
+          id: `7-c1`, type: `curriculum`, unit: `Alışveriş`,
+          prompt: `Pazarda bir ürünün fiyatını sormak için hangi soru kullanılır?`,
+          arabic: `بِكَمْ هٰذَا؟`,
+          phonetic: `bikem hâzâ?`,
+          options: [`بِكَمْ هٰذَا؟`, `أَيْنَ السُّوقُ؟`, `مَاذَا تَعْمَلُ؟`, `مَتَى تَذْهَبُ؟`],
+          correct: 0,
+          explain: `«بِكَمْ هٰذَا؟» "Bu ne kadar / kaç lira?" anlamına gelir.`
+        },
+        {
+          id: `7-c2`, type: `curriculum`, unit: `Meslekler`,
+          prompt: `«مَاذَا تَعْمَلُ؟» sorusuna bir öğretmenin vereceği doğru cevap hangisidir?`,
+          arabic: `مَاذَا تَعْمَلُ؟`,
+          phonetic: `mâzâ ta'melu?`,
+          options: [`أَنَا مُعَلِّمٌ.`, `أَنَا فِي الْمَطْبَخِ.`, `الْجَوُّ بَارِدٌ.`, `أُرِيدُ تُفَّاحًا.`],
+          correct: 0,
+          explain: `«مَاذَا تَعْمَلُ؟» (Ne iş yapıyorsun?) sorusuna meslek söylenerek «أَنَا مُعَلِّمٌ» diye cevap verilir.`
+        },
+        {
+          id: `7-c3`, type: `curriculum`, unit: `Hava Durumu`,
+          prompt: `«فَصْلُ الشِّتَاءِ» hangi mevsimi ifade eder?`,
+          arabic: `فَصْلُ الشِّتَاءِ`,
+          phonetic: `faslu'ş-şitâ`,
+          options: [`İlkbahar`, `Yaz`, `Sonbahar`, `Kış`],
+          correct: 3,
+          explain: `«الشِّتَاء» kış, «الصَّيْف» yaz, «الرَّبِيع» ilkbahar, «الْخَرِيف» sonbahardır.`
+        },
+        {
+          id: `7-c4`, type: `curriculum`, unit: `Alışveriş`,
+          prompt: `«أُرِيدُ كِيلُو بُرْتُقَال، مِنْ فَضْلِكَ» cümlesi nerede söylenir?`,
+          arabic: `أُرِيدُ كِيلُو بُرْتُقَال`,
+          phonetic: `urîdu kîlû burtukâl`,
+          options: [`Hastanede`, `Manavda / Pazarda`, `Kütüphanede`, `Sınıfta`],
+          correct: 1,
+          explain: `«Bir kilo portakal istiyorum, lütfen» ifadesi alışverişte kullanılır.`
+        }
+      ],
+      8: [
+        {
+          id: `8-v1`, type: `vocab`, unit: `Metin Çözümleme`,
+          prompt: `«مَكْتَبَة» kelimesinin Türkçe anlamı nedir?`,
+          arabic: `مَكْتَبَة`,
+          phonetic: `mektebe`,
+          options: [`Mutfak`, `Kütüphane / Kitabevi`, `Oyun alanı`, `Laboratuvar`],
+          correct: 1,
+          explain: `«ك-ت-ب» kökünden türeyen «مَكْتَبَة» mekan ismi olup kütüphane/kitabevi demektir.`
+        },
+        {
+          id: `8-v2`, type: `vocab`, unit: `Metin Çözümleme`,
+          prompt: `«صَدِيق» kelimesinin Türkçe karşılığı hangisidir?`,
+          arabic: `صَدِيق`,
+          phonetic: `sadîk`,
+          options: [`Komşu`, `Misafir`, `Arkadaş`, `Öğretmen`],
+          correct: 2,
+          explain: `«صَدِيق» arkadaş, dost demektir.`
+        },
+        {
+          id: `8-v3`, type: `vocab`, unit: `Dilbilgisi`,
+          prompt: `«يَقْرَأُ» fiilinin zamanı ve anlamı nedir?`,
+          arabic: `يَقْرَأُ`,
+          phonetic: `yekrau`,
+          options: [`Okudu (Mazi)`, `Okuyor / Okur (Müzari)`, `Oku! (Emir)`, `Okumadı (Olumsuz)`],
+          correct: 1,
+          explain: `Başında muzaraat harfi «يَـ» bulunan «يَقْرَأُ» müzari (şimdiki/geniş zaman) fiildir.`
+        },
+        {
+          id: `8-v4`, type: `vocab`, unit: `Genel Tekrar`,
+          prompt: `«رِحْلَة» kelimesinin Türkçe anlamı hangisidir?`,
+          arabic: `رِحْلَة`,
+          phonetic: `rihle`,
+          options: [`Yolculuk / Gezi`, `Sınav`, `Ödev`, `Tatil`],
+          correct: 0,
+          explain: `«رِحْلَة» yolculuk, gezi demektir.`
+        },
+        {
+          id: `8-j1`, type: `join`, unit: `Dilbilgisi`,
+          prompt: `Ayrık verilen mazi fiil harflerini birleştirin:`,
+          letters: [`دَ`, `رَ`, `سَ`],
+          joined: `دَرَسَ`,
+          phonetic: `derese`,
+          meaning: `Ders çalıştı / Okudu`,
+          options: [`دَرَسَ`, `دُرُوس`, `مَدْرَسَة`, `رَسَدَ`],
+          correct: 0,
+          explain: `«دَ» ve «رَ» kendinden sonraya bitişmediği için üç harf de ayrı yazılır: دَرَسَ.`
+        },
+        {
+          id: `8-j2`, type: `join`, unit: `Dilbilgisi`,
+          prompt: `Ayrık verilen müzari fiil harflerini birleştirin:`,
+          letters: [`يَ`, `كْ`, `تُ`, `بُ`],
+          joined: `يَكْتُبُ`,
+          phonetic: `yektubu`,
+          meaning: `Yazıyor`,
+          options: [`يَكْتُبُ`, `كَتَبَ`, `كِتَاب`, `مَكْتُوب`],
+          correct: 0,
+          explain: `Dört harfin tümü birbirine bitişir: يَكْتُبُ (yazıyor).`
+        },
+        {
+          id: `8-j3`, type: `join`, unit: `Metin Çözümleme`,
+          prompt: `Ayrık harfleri birleştirerek kelimeyi bulun:`,
+          letters: [`جَ`, `رِ`, `ي`, `دَ`, `ة`],
+          joined: `جَرِيدَة`,
+          phonetic: `cerîde`,
+          meaning: `Gazete`,
+          options: [`جَرِيدَة`, `جَدِيدَة`, `حَدِيقَة`, `مَدِينَة`],
+          correct: 0,
+          explain: `«رِ» ve «دَ» harfleri kendinden sonraya bitişmez: جَرِيدَة (gazete).`
+        },
+        {
+          id: `8-j4`, type: `join`, unit: `Genel Tekrar`,
+          prompt: `Ayrık harfleri birleştirin:`,
+          letters: [`مُ`, `سْ`, `تَ`, `قْ`, `بَ`, `ل`],
+          joined: `مُسْتَقْبَل`,
+          phonetic: `mustakbel`,
+          meaning: `Gelecek`,
+          options: [`مُسْتَقْبَل`, `اِسْتِقْبَال`, `مَقْبُول`, `قَبْلَ`],
+          correct: 0,
+          explain: `Altı harfin tamamı kendinden sonraki harfe bitişir: مُسْتَقْبَل (gelecek).`
+        },
+        {
+          id: `8-c1`, type: `curriculum`, unit: `Dilbilgisi`,
+          prompt: `«نَحْنُ ... إِلَى الْمَدْرَسَةِ» cümlesinde boşluğa hangi müzari fiil gelmelidir?`,
+          arabic: `نَحْنُ ... إِلَى الْمَدْرَسَةِ`,
+          phonetic: `nahnu ... ile'l-medrese`,
+          options: [`أَذْهَبُ`, `تَذْهَبُ`, `نَذْهَبُ`, `يَذْهَبُ`],
+          correct: 2,
+          explain: `«نَحْنُ» (biz) zamiriyle başlayan cümlede fiil «نَـ» harfiyle başlar: نَذْهَبُ (gidiyoruz).`
+        },
+        {
+          id: `8-c2`, type: `curriculum`, unit: `Dilbilgisi`,
+          prompt: `«ذَهَبَتْ زَيْنَبُ إِلَى الْمَكْتَبَةِ» cümlesinde fiil neden «ـتْ» eki almıştır?`,
+          arabic: `ذَهَبَتْ زَيْنَبُ`,
+          phonetic: `zehebet Zeyneb`,
+          options: [`Çoğul olduğu için`, `Öznesi müennes (kadın) olduğu için`, `Gelecek zaman olduğu için`, `Emir fiil olduğu için`],
+          correct: 1,
+          explain: `Mazi fiilde müennes (dişil) tekil özne için fiilin sonuna cezimli «ـتْ» eklenir.`
+        },
+        {
+          id: `8-c3`, type: `curriculum`, unit: `Metin Çözümleme`,
+          prompt: `«الطَّالِبُ الْمُجْتَهِدُ يُحِبُّ الْقِرَاءَةَ» cümlesinin doğru tercümesi hangisidir?`,
+          arabic: `الطَّالِبُ الْمُجْتَهِدُ يُحِبُّ الْقِرَاءَةَ`,
+          phonetic: `et-tâlibu'l-muctehidu yuhibbu'l-kırâe`,
+          options: [`Çalışkan öğrenci okumayı sever.`, `Öğretmen sınıfa girdi.`, `Öğrenci ödevini yazıyor.`, `Kütüphane okula yakındır.`],
+          correct: 0,
+          explain: `«الطَّالِبُ الْمُجْتَهِدُ» (çalışkan öğrenci), «يُحِبُّ» (sever), «الْقِرَاءَةَ» (okumayı).`
+        },
+        {
+          id: `8-c4`, type: `curriculum`, unit: `Genel Tekrar`,
+          prompt: `Aşağıdakilerden hangisi bir isim cümlesidir (Mübteda + Haber)?`,
+          arabic: `الْجُمْلَةُ الِاسْمِيَّةُ`,
+          phonetic: `el-cumletu'l-ismiyye`,
+          options: [`كَتَبَ الطَّالِبُ الدَّرْسَ`, `الْعِلْمُ نُورٌ`, `يَذْهَبُ أَحْمَدُ`, `اِقْرَأْ كِتَابَكَ`],
+          correct: 1,
+          explain: `İsimle başlayan cümleye isim cümlesi denir: «الْعِلْمُ نُورٌ» (İlim nurdur).`
+        }
+      ]
+    };
+
+    /* ========================================================================
+       2. UYGULAMA DURUMU VE VARSAYILANLAR
+       ======================================================================== */
+    let state = {
+      grade: 5,
+      branch: `5-A`,
+      questionMode: `all`,
+      soundEnabled: true,
+      eliminateMode: true,
+      customRosters: {},
+      eliminatedByBranch: {},
+      scoresByBranch: {},
+      currentStudent: null,
+      currentQuestion: null,
+      questionAnswered: false,
+      phoneticVisible: false,
+      usedQuestionIds: []
+    };
+
+    let wheelAngle = 0;
+    let wheelSpinning = false;
+    let wheelAnimId = null;
+    let lastTickSlice = -1;
+
+    let timerSeconds = 20;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    let audioCtx = null;
+
+    /* ========================================================================
+       3. SES SENTEZLEYİCİ (WEB AUDIO API — HARİCİ DOSYA YOK)
+       ======================================================================== */
+    function ensureAudioCtx() {
+      if (!state.soundEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === `suspended`) audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, gainVal) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || `sine`;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(gainVal || 0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }
+
+    function playTickSound() {
+      playTone(620, 0.035, `triangle`, 0.05);
+    }
+
+    function playWinFanfare() {
+      if (!state.soundEnabled) return;
+      setTimeout(function() { playTone(523.25, 0.12, `sine`, 0.09); }, 0);
+      setTimeout(function() { playTone(659.25, 0.12, `sine`, 0.09); }, 90);
+      setTimeout(function() { playTone(783.99, 0.24, `sine`, 0.10); }, 180);
+    }
+
+    function playWrongTone() {
+      playTone(210, 0.22, `sawtooth`, 0.05);
+    }
+
+    function playPickChime() {
+      playTone(587.33, 0.14, `sine`, 0.08);
+      setTimeout(function() { playTone(880, 0.22, `sine`, 0.08); }, 100);
+    }
+
+    /* ========================================================================
+       4. KALICILIK (GEMINI NOTEBOOK SHIM API)
+       ======================================================================== */
+    const STORAGE_KEY = `auk_tahta_yarismasi_v1`;
+
+    function buildStatePayload() {
+      return {
+        grade: state.grade,
+        branch: state.branch,
+        questionMode: state.questionMode,
+        soundEnabled: state.soundEnabled,
+        eliminateMode: state.eliminateMode,
+        customRosters: state.customRosters,
+        eliminatedByBranch: state.eliminatedByBranch,
+        scoresByBranch: state.scoresByBranch
+      };
+    }
+
+    function saveAppState() {
+      const payload = buildStatePayload();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(payload).catch(function() {});
+      }
+    }
+
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.grade && GRADE_INFO[saved.grade]) state.grade = Number(saved.grade);
+      if (saved.branch) state.branch = String(saved.branch);
+      if (saved.questionMode) state.questionMode = String(saved.questionMode);
+      if (typeof saved.soundEnabled === `boolean`) state.soundEnabled = saved.soundEnabled;
+      if (typeof saved.eliminateMode === `boolean`) state.eliminateMode = saved.eliminateMode;
+      if (saved.customRosters && typeof saved.customRosters === `object`) state.customRosters = saved.customRosters;
+      if (saved.eliminatedByBranch && typeof saved.eliminatedByBranch === `object`) state.eliminatedByBranch = saved.eliminatedByBranch;
+      if (saved.scoresByBranch && typeof saved.scoresByBranch === `object`) state.scoresByBranch = saved.scoresByBranch;
+    }
+
+    async function loadAppState() {
+      try {
+        const rawLocal = localStorage.getItem(STORAGE_KEY);
+        if (rawLocal) {
+          applySavedState(JSON.parse(rawLocal));
+        }
+      } catch (e) {}
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            applySavedState(saved);
+          }
+        } catch (e) {}
+      }
+    }
+
+    /* ========================================================================
+       5. YARDIMCI FONKSİYONLAR
+       ======================================================================== */
+    function getBranchRoster(branch) {
+      if (state.customRosters[branch] && Array.isArray(state.customRosters[branch]) && state.customRosters[branch].length > 0) {
+        return state.customRosters[branch];
+      }
+      return SAMPLE_ROSTERS[branch] || [`Öğrenci 1`, `Öğrenci 2`, `Öğrenci 3`, `Öğrenci 4`];
+    }
+
+    function getActiveWheelStudents() {
+      const full = getBranchRoster(state.branch);
+      if (!state.eliminateMode) return full;
+      const eliminated = state.eliminatedByBranch[state.branch] || [];
+      const active = full.filter(function(name) {
+        return eliminated.indexOf(name) === -1;
+      });
+      return active.length > 0 ? active : full;
+    }
+
+
+    function normalizeFaslMeaning(ar, tr) {
+      const plain = String(ar || ``).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, ``).trim();
+      const t = String(tr || ``).trim();
+      if ((plain === `فصل` || plain === `الفصل`) && t && !t.toLocaleLowerCase(`tr-TR`).includes(`mevsim`)) {
+        return t + ` / Mevsim`;
+      }
+      return t;
+    }
+
+    function buildDictionaryQuestions(grade) {
+      const sources = [
+        window.sozlukVerisi, window.sozluk, window.SOZLUK,
+        window.kelimeler, window.KELIMELER, window.words, window.vocabulary
+      ];
+      let rawList = null;
+      for (let i = 0; i < sources.length; i++) {
+        if (Array.isArray(sources[i]) && sources[i].length > 0) {
+          rawList = sources[i];
+          break;
+        }
+      }
+      if (!rawList) return [];
+
+      const gradeItems = rawList.map(function(entry) {
+        const ar = String(entry.ar || entry.arapca || entry.arabic || entry.kelime || entry.word || ``).trim();
+        const trRaw = String(entry.tr || entry.turkce || entry.turkish || entry.anlam || entry.meaning || ``).trim();
+        const tr = normalizeFaslMeaning(ar, trRaw);
+        const okunus = String(entry.okunus || entry.telaffuz || entry.transliteration || entry.reading || ``).trim();
+        const rawG = String(entry.sinif || entry.grade || entry.level || entry.duzey || `5`);
+        const m = rawG.match(/[5-8]/);
+        const g = m ? Number(m[0]) : 5;
+        const unit = String(entry.unite || entry.unit || entry.konu || entry.grup || `Kelime Grubu`).trim();
+        return { ar: ar, tr: tr, okunus: okunus, grade: g, unit: unit };
+      }).filter(function(w) {
+        return w.ar.length > 0 && w.tr.length > 0 && !w.ar.includes(` `) && w.grade === grade;
+      });
+
+      const allMeanings = rawList.map(function(entry) {
+        const ar = String(entry.ar || entry.arapca || entry.arabic || entry.kelime || entry.word || ``).trim();
+        const trRaw = String(entry.tr || entry.turkce || entry.turkish || entry.anlam || entry.meaning || ``).trim();
+        return normalizeFaslMeaning(ar, trRaw);
+      }).filter(function(t, idx, arr) {
+        return t.length > 0 && arr.indexOf(t) === idx;
+      });
+
+      const generated = [];
+      for (let i = 0; i < gradeItems.length && generated.length < 8; i++) {
+        const item = gradeItems[i];
+        const distractors = allMeanings.filter(function(m) { return m !== item.tr; });
+        if (distractors.length < 3) continue;
+        const opts = [item.tr];
+        for (let d = 0; d < distractors.length && opts.length < 4; d++) {
+          const cand = distractors[(i * 3 + d * 5) % distractors.length];
+          if (opts.indexOf(cand) === -1) opts.push(cand);
+        }
+        if (opts.length < 4) continue;
+        generated.push({
+          id: `dict-` + grade + `-` + i,
+          type: `vocab`,
+          unit: item.unit,
+          prompt: `«` + item.ar + `» kelimesinin Türkçe anlamı hangisidir?`,
+          arabic: item.ar,
+          phonetic: item.okunus || item.tr,
+          options: opts,
+          correct: 0,
+          explain: `«` + item.ar + `» kelimesinin anlamı: ` + item.tr + (item.okunus ? ` (Okunuşu: ` + item.okunus + `)` : ``) + `.`
+        });
+      }
+      return generated;
+    }
+
+    function getFilteredQuestions() {
+      const basePool = QUESTIONS_BANK[state.grade] || [];
+      const dictPool = buildDictionaryQuestions(state.grade);
+      const combined = basePool.concat(dictPool);
+      if (state.questionMode === `all`) return combined;
+      return combined.filter(function(q) {
+        return q.type === state.questionMode;
+      });
+    }
+
+    function getSliceColors() {
+      const cs = getComputedStyle(document.documentElement);
+      return [
+        cs.getPropertyValue(`--slice-1`).trim(),
+        cs.getPropertyValue(`--slice-2`).trim(),
+        cs.getPropertyValue(`--slice-3`).trim(),
+        cs.getPropertyValue(`--slice-4`).trim(),
+        cs.getPropertyValue(`--slice-5`).trim(),
+        cs.getPropertyValue(`--slice-6`).trim(),
+        cs.getPropertyValue(`--slice-7`).trim(),
+        cs.getPropertyValue(`--slice-8`).trim(),
+        cs.getPropertyValue(`--slice-9`).trim(),
+        cs.getPropertyValue(`--slice-10`).trim()
+      ];
+    }
+
+    function hasNonJoinerChar(glyph) {
+      for (let i = 0; i < NON_JOINERS.length; i++) {
+        if (glyph.indexOf(NON_JOINERS[i]) !== -1) return true;
+      }
+      return false;
+    }
+
+    /* ========================================================================
+       6. ÇARK ÇİZİMİ VE FİZİK ANİMASYONU
+       ======================================================================== */
+    function drawWheel() {
+      const canvas = document.getElementById(`wheel-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const displayW = canvas.clientWidth || 360;
+      const displayH = canvas.clientHeight || 360;
+      if (canvas.width !== Math.round(displayW * dpr) || canvas.height !== Math.round(displayH * dpr)) {
+        canvas.width = Math.round(displayW * dpr);
+        canvas.height = Math.round(displayH * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const cx = displayW / 2;
+      const cy = displayH / 2;
+      const radius = Math.min(cx, cy) - 8;
+
+      ctx.clearRect(0, 0, displayW, displayH);
+
+      const students = getActiveWheelStudents();
+      const count = students.length;
+      const colors = getSliceColors();
+      const cs = getComputedStyle(document.documentElement);
+      const borderCol = cs.getPropertyValue(`--card`).trim();
+      const onPrimary = cs.getPropertyValue(`--on-primary`).trim();
+
+      if (count === 0) {
+        ctx.restore();
+        return;
+      }
+
+      const arc = (Math.PI * 2) / count;
+
+      for (let i = 0; i < count; i++) {
+        const startAngle = wheelAngle + i * arc;
+        const endAngle = startAngle + arc;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = borderCol;
+        ctx.stroke();
+
+        /* Öğrenci Adı */
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + arc / 2);
+        ctx.textAlign = `right`;
+        ctx.textBaseline = `middle`;
+        ctx.fillStyle = onPrimary;
+        const fontSize = count > 14 ? 11 : (count > 10 ? 12.5 : 14);
+        ctx.font = `700 ` + fontSize + `px "Plus Jakarta Sans", sans-serif`;
+        const label = students[i].length > 14 ? students[i].slice(0, 13) + `…` : students[i];
+        ctx.fillText(label, radius - 16, 0);
+        ctx.restore();
+      }
+
+      /* Dış Halka */
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = borderCol;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function getPointerSliceIndex(angle, count) {
+      const arc = (Math.PI * 2) / count;
+      /* İşaretçi üstte (-Math.PI / 2) konumundadır */
+      let rel = (-Math.PI / 2 - angle) % (Math.PI * 2);
+      if (rel < 0) rel += Math.PI * 2;
+      return Math.floor(rel / arc) % count;
+    }
+
+    function spinWheel() {
+      if (wheelSpinning) return;
+      const fullRoster = getBranchRoster(state.branch);
+      if (state.eliminateMode && (state.eliminatedByBranch[state.branch] || []).length >= fullRoster.length) {
+        state.eliminatedByBranch[state.branch] = [];
+        setRosterStatus(``, false);
+      }
+      const students = getActiveWheelStudents();
+      if (students.length === 0) return;
+
+      ensureAudioCtx();
+      wheelSpinning = true;
+      updateWheelButtonsState();
+
+      const reduceMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      const extraSpins = (4 + Math.random() * 2) * Math.PI * 2;
+      const randomOffset = Math.random() * Math.PI * 2;
+      const startAngle = wheelAngle;
+      const targetAngle = startAngle + extraSpins + randomOffset;
+
+      if (reduceMotion) {
+        wheelAngle = targetAngle;
+        drawWheel();
+        finishSpin();
+        return;
+      }
+
+      const duration = 2900;
+      const startTime = performance.now();
+      lastTickSlice = -1;
+
+      function animateFrame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        /* Cubic-out yavaşlama */
+        const ease = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + (targetAngle - startAngle) * ease;
+
+        const currentSlice = getPointerSliceIndex(wheelAngle, students.length);
+        if (currentSlice !== lastTickSlice) {
+          lastTickSlice = currentSlice;
+          playTickSound();
+        }
+
+        drawWheel();
+
+        if (t < 1) {
+          wheelAnimId = requestAnimationFrame(animateFrame);
+        } else {
+          finishSpin();
+        }
+      }
+
+      if (wheelAnimId) cancelAnimationFrame(wheelAnimId);
+      wheelAnimId = requestAnimationFrame(animateFrame);
+    }
+
+    function finishSpin() {
+      wheelSpinning = false;
+      const students = getActiveWheelStudents();
+      const idx = getPointerSliceIndex(wheelAngle, students.length);
+      const picked = students[idx];
+
+      state.currentStudent = picked;
+
+      if (state.eliminateMode) {
+        if (!state.eliminatedByBranch[state.branch]) {
+          state.eliminatedByBranch[state.branch] = [];
+        }
+        if (state.eliminatedByBranch[state.branch].indexOf(picked) === -1) {
+          state.eliminatedByBranch[state.branch].push(picked);
+        }
+        const full = getBranchRoster(state.branch);
+        if (state.eliminatedByBranch[state.branch].length >= full.length) {
+          /* Tüm sınıf seçildiyse bir sonraki tur için bilgilendir */
+          setRosterStatus(`Tüm öğrenciler seçildi! Sonraki turda çark otomatik yenilenir.`, false);
+        }
+      }
+
+      playPickChime();
+      saveAppState();
+      updateWheelUI();
+      drawWheel();
+      loadQuestionForCurrent(false);
+    }
+
+    /* ========================================================================
+       7. SORU MOTORU VE TAHTA ETKİLEŞİMİ
+       ======================================================================== */
+    function pickNextQuestion() {
+      const pool = getFilteredQuestions();
+      if (pool.length === 0) return null;
+
+      let candidates = pool.filter(function(q) {
+        return state.usedQuestionIds.indexOf(q.id) === -1;
+      });
+      if (candidates.length === 0) {
+        state.usedQuestionIds = [];
+        candidates = pool;
+      }
+
+      const rawChosen = candidates[Math.floor(Math.random() * candidates.length)];
+      state.usedQuestionIds.push(rawChosen.id);
+
+      /* Seçenekleri her seferinde adil karıştır */
+      const indexed = rawChosen.options.map(function(text, i) {
+        return { text: text, isCorrect: i === rawChosen.correct };
+      });
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = tmp;
+      }
+
+      const cloned = Object.assign({}, rawChosen);
+      cloned.options = indexed.map(function(item) { return item.text; });
+      cloned.correct = indexed.findIndex(function(item) { return item.isCorrect; });
+      return cloned;
+    }
+
+    function openSampleQuestion() {
+      if (!state.currentStudent) {
+        state.currentStudent = `Örnek Tur (Sınıf)`;
+      }
+      loadQuestionForCurrent(false);
+    }
+
+    function loadQuestionForCurrent(keepSameStudent) {
+      const q = pickNextQuestion();
+      if (!q) return;
+
+      state.currentQuestion = q;
+      state.questionAnswered = false;
+      state.phoneticVisible = false;
+
+      if (!keepSameStudent) {
+        resetTimer();
+      }
+      renderActiveQuestion();
+    }
+
+    function renderActiveQuestion() {
+      const emptyEl = document.getElementById(`question-empty`);
+      const activeEl = document.getElementById(`question-active`);
+      if (!emptyEl || !activeEl || !state.currentQuestion) return;
+
+      emptyEl.hidden = true;
+      activeEl.hidden = false;
+
+      const q = state.currentQuestion;
+      const studentChip = document.getElementById(`q-student-chip`);
+      const unitChip = document.getElementById(`q-unit-chip`);
+      const typeChip = document.getElementById(`q-type-chip`);
+      const promptEl = document.getElementById(`q-prompt-text`);
+      const arabicContent = document.getElementById(`q-arabic-content`);
+      const phoneticPill = document.getElementById(`q-phonetic-pill`);
+      const phoneticBtn = document.getElementById(`btn-toggle-phonetic`);
+      const legendEl = document.getElementById(`q-nonjoiner-legend`);
+      const joinedBox = document.getElementById(`q-joined-reveal`);
+      const joinedWordEl = document.getElementById(`q-joined-word`);
+      const joinedMeaningEl = document.getElementById(`q-joined-meaning`);
+      const optionsGrid = document.getElementById(`q-options-grid`);
+      const feedbackPanel = document.getElementById(`q-feedback-panel`);
+
+      if (studentChip) studentChip.textContent = `👤 Yarışmacı: ` + (state.currentStudent || `Sınıf`);
+      if (unitChip) unitChip.textContent = state.grade + `. Sınıf • ` + q.unit;
+      if (typeChip) {
+        if (q.type === `vocab`) typeChip.textContent = `📖 Kelime & Anlam`;
+        else if (q.type === `join`) typeChip.textContent = `🧩 Harf Birleştirme`;
+        else typeChip.textContent = `📚 Müfredat Sorusu`;
+      }
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      if (phoneticPill) {
+        phoneticPill.hidden = !state.phoneticVisible;
+        phoneticPill.textContent = `Okunuş: ` + (q.phonetic || ``);
+      }
+      if (phoneticBtn) {
+        phoneticBtn.textContent = state.phoneticVisible ? `🙈 Okunuşu Gizle` : `🗣️ Okunuşu Göster`;
+      }
+
+      if (feedbackPanel) {
+        feedbackPanel.hidden = true;
+        feedbackPanel.className = `feedback-panel`;
+      }
+
+      if (joinedBox) joinedBox.hidden = true;
+
+      /* Arapça İçerik Render */
+      if (arabicContent) {
+        arabicContent.innerHTML = ``;
+        if (q.type === `join` && Array.isArray(q.letters)) {
+          const row = document.createElement(`div`);
+          row.className = `letters-row`;
+          row.setAttribute(`dir`, `rtl`);
+          for (let i = 0; i < q.letters.length; i++) {
+            const tile = document.createElement(`div`);
+            const isNJ = hasNonJoinerChar(q.letters[i]);
+            tile.className = `letter-tile` + (isNJ ? ` is-non-joiner` : ``);
+
+            const glyphSpan = document.createElement(`span`);
+            glyphSpan.className = `letter-glyph`;
+            glyphSpan.textContent = q.letters[i];
+            tile.appendChild(glyphSpan);
+
+            if (isNJ) {
+              const tag = document.createElement(`span`);
+              tag.className = `non-joiner-tag`;
+              tag.textContent = `Bitişmez`;
+              tile.appendChild(tag);
+            }
+            row.appendChild(tile);
+          }
+          arabicContent.appendChild(row);
+          if (legendEl) legendEl.hidden = false;
+          if (joinedWordEl) joinedWordEl.textContent = q.joined;
+          if (joinedMeaningEl) joinedMeaningEl.textContent = q.phonetic + ` — ` + q.meaning;
+        } else {
+          if (legendEl) legendEl.hidden = true;
+          const wordDiv = document.createElement(`div`);
+          wordDiv.className = (q.arabic && q.arabic.length > 14) ? `arabic-sub-sentence` : `arabic-main-word`;
+          wordDiv.setAttribute(`dir`, `rtl`);
+          wordDiv.textContent = q.arabic || ``;
+          arabicContent.appendChild(wordDiv);
+        }
+      }
+
+      /* Seçenekler */
+      if (optionsGrid) {
+        optionsGrid.innerHTML = ``;
+        const letters = [`A`, `B`, `C`, `D`];
+        for (let i = 0; i < q.options.length; i++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.setAttribute(`onclick`, `submitOptionAnswer(` + i + `)`);
+
+          const badge = document.createElement(`span`);
+          badge.className = `option-letter`;
+          badge.textContent = letters[i];
+          btn.appendChild(badge);
+
+          const textSpan = document.createElement(`span`);
+          const optText = q.options[i];
+          const isArabicOpt = /[\u0600-\u06FF]/.test(optText);
+          if (isArabicOpt) {
+            textSpan.className = `option-text-arabic`;
+            textSpan.setAttribute(`dir`, `rtl`);
+          }
+          textSpan.textContent = optText;
+          btn.appendChild(textSpan);
+
+          optionsGrid.appendChild(btn);
+        }
+      }
+
+      const btnNextSame = document.getElementById(`btn-next-question-same`);
+      if (btnNextSame) btnNextSame.disabled = false;
+    }
+
+    function submitOptionAnswer(idx) {
+      if (!state.currentQuestion || state.questionAnswered) return;
+      state.questionAnswered = true;
+      stopTimer();
+
+      const q = state.currentQuestion;
+      const isCorrect = idx === q.correct;
+      const optionBtns = document.querySelectorAll(`#q-options-grid .option-btn`);
+
+      for (let i = 0; i < optionBtns.length; i++) {
+        optionBtns[i].disabled = true;
+        if (i === q.correct) {
+          optionBtns[i].classList.add(`is-correct`);
+        } else if (i === idx && !isCorrect) {
+          optionBtns[i].classList.add(`is-wrong`);
+        }
+      }
+
+      if (q.type === `join`) {
+        const joinedBox = document.getElementById(`q-joined-reveal`);
+        if (joinedBox) joinedBox.hidden = false;
+      }
+
+      if (isCorrect) {
+        const pts = q.type === `join` ? 15 : 10;
+        addStudentPoints(state.currentStudent, pts);
+        playWinFanfare();
+        showFeedback(true, `🎉 Harika! Doğru Cevap (+` + pts + ` Puan)`, q.explain);
+      } else {
+        playWrongTone();
+        showFeedback(false, `💡 Doğru Cevap: ` + q.options[q.correct], q.explain);
+      }
+    }
+
+    function revealAnswerOnly() {
+      if (!state.currentQuestion) return;
+      const q = state.currentQuestion;
+      state.questionAnswered = true;
+      stopTimer();
+
+      const optionBtns = document.querySelectorAll(`#q-options-grid .option-btn`);
+      for (let i = 0; i < optionBtns.length; i++) {
+        optionBtns[i].disabled = true;
+        if (i === q.correct) {
+          optionBtns[i].classList.add(`is-correct`);
+        }
+      }
+      if (q.type === `join`) {
+        const joinedBox = document.getElementById(`q-joined-reveal`);
+        if (joinedBox) joinedBox.hidden = false;
+      }
+      showFeedback(true, `👁️ Doğru Cevap Açıldı: ` + q.options[q.correct], q.explain);
+    }
+
+    function teacherAwardPoints(pts) {
+      if (!state.currentQuestion) return;
+      if (!state.questionAnswered) {
+        revealAnswerOnly();
+      }
+      addStudentPoints(state.currentStudent, pts);
+      playWinFanfare();
+      showFeedback(true, `✅ Tahtada Doğru Kabul Edildi (+` + pts + ` Puan)`, state.currentQuestion.explain);
+    }
+
+    function teacherMarkWrong() {
+      if (!state.currentQuestion) return;
+      if (!state.questionAnswered) {
+        revealAnswerOnly();
+      }
+      playWrongTone();
+      showFeedback(false, `❌ Yanlış Cevap — Doğrusu: ` + state.currentQuestion.options[state.currentQuestion.correct], state.currentQuestion.explain);
+    }
+
+    function showFeedback(isSuccess, title, detail) {
+      const panel = document.getElementById(`q-feedback-panel`);
+      const titleEl = document.getElementById(`q-feedback-title`);
+      const detailEl = document.getElementById(`q-feedback-detail`);
+      if (!panel || !titleEl || !detailEl) return;
+
+      panel.hidden = false;
+      panel.className = `feedback-panel ` + (isSuccess ? `is-success` : `is-wrong`);
+      titleEl.textContent = title;
+      detailEl.textContent = detail;
+    }
+
+    function togglePhoneticHint() {
+      state.phoneticVisible = !state.phoneticVisible;
+      const pill = document.getElementById(`q-phonetic-pill`);
+      const btn = document.getElementById(`btn-toggle-phonetic`);
+      if (pill && state.currentQuestion) {
+        pill.hidden = !state.phoneticVisible;
+        pill.textContent = `Okunuş: ` + (state.currentQuestion.phonetic || ``);
+      }
+      if (btn) {
+        btn.textContent = state.phoneticVisible ? `🙈 Okunuşu Gizle` : `🗣️ Okunuşu Göster`;
+      }
+    }
+
+    /* ========================================================================
+       8. PUAN TABLOSU & SÜRE SAYACI
+       ======================================================================== */
+    function addStudentPoints(studentName, pts) {
+      if (!studentName || studentName === `Örnek Tur (Sınıf)`) return;
+      if (!state.scoresByBranch[state.branch]) {
+        state.scoresByBranch[state.branch] = {};
+      }
+      const prev = state.scoresByBranch[state.branch][studentName] || 0;
+      state.scoresByBranch[state.branch][studentName] = prev + pts;
+      saveAppState();
+      renderScoreBoard();
+    }
+
+    function renderScoreBoard() {
+      const container = document.getElementById(`score-board-list`);
+      if (!container) return;
+
+      const roster = getBranchRoster(state.branch);
+      const branchScores = state.scoresByBranch[state.branch] || {};
+      const entries = roster.map(function(name) {
+        return { name: name, pts: branchScores[name] || 0 };
+      });
+
+      entries.sort(function(a, b) {
+        return b.pts - a.pts;
+      });
+
+      const hasAnyPoints = entries.some(function(item) { return item.pts > 0; });
+      container.innerHTML = ``;
+
+      for (let i = 0; i < entries.length; i++) {
+        const item = entries[i];
+        const card = document.createElement(`div`);
+        const isLeader = hasAnyPoints && i < 3 && item.pts > 0;
+        card.className = `score-item` + (isLeader ? ` is-leader` : ``);
+
+        const rankIcon = (hasAnyPoints && item.pts > 0)
+          ? (i === 0 ? `🥇 ` : (i === 1 ? `🥈 ` : (i === 2 ? `🥉 ` : ``)))
+          : ``;
+
+        const nameSpan = document.createElement(`span`);
+        nameSpan.className = `score-name`;
+        nameSpan.textContent = rankIcon + item.name;
+
+        const ptsSpan = document.createElement(`span`);
+        ptsSpan.className = `score-pts`;
+        ptsSpan.textContent = item.pts + ` Puan`;
+
+        card.appendChild(nameSpan);
+        card.appendChild(ptsSpan);
+        container.appendChild(card);
+      }
+    }
+
+    function resetScoresWithConfirm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `⚠️ Emin misiniz? Tekrar Tıklayın`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `🗑️ Skorları Sıfırla`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `🗑️ Skorları Sıfırla`;
+      state.scoresByBranch[state.branch] = {};
+      saveAppState();
+      renderScoreBoard();
+    }
+
+    function exportScoresCsv() {
+      const roster = getBranchRoster(state.branch);
+      const branchScores = state.scoresByBranch[state.branch] || {};
+      const lines = [`Şube,Öğrenci,Puan`];
+      for (let i = 0; i < roster.length; i++) {
+        const name = roster[i].replace(/,/g, ` `);
+        const pts = branchScores[roster[i]] || 0;
+        lines.push(state.branch + `,` + name + `,` + pts);
+      }
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+
+      const fileName = `tahta-yarismasi-` + state.branch.toLowerCase() + `-puanlar.csv`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: fileName
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        stopTimer();
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 20;
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(function() {
+          timerSeconds -= 1;
+          if (timerSeconds <= 0) {
+            timerSeconds = 0;
+            stopTimer();
+            playWrongTone();
+          } else if (timerSeconds <= 5) {
+            playTickSound();
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      timerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      stopTimer();
+      timerSeconds = 20;
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById(`timer-display`);
+      const box = document.getElementById(`timer-box`);
+      const btn = document.getElementById(`btn-timer-toggle`);
+      if (display) display.textContent = `⏱️ ` + timerSeconds + ` sn`;
+      if (box) {
+        if (timerSeconds <= 5) box.classList.add(`is-urgent`);
+        else box.classList.remove(`is-urgent`);
+      }
+      if (btn) btn.textContent = timerRunning ? `Duraklat` : `Başlat`;
+    }
+
+    /* ========================================================================
+       9. SINIF, ŞUBE VE LİSTE YÖNETİMİ
+       ======================================================================== */
+    function selectGrade(grade) {
+      if (!GRADE_INFO[grade]) return;
+      state.grade = grade;
+      const branches = GRADE_INFO[grade].branches;
+      if (branches.indexOf(state.branch) === -1) {
+        state.branch = branches[0];
+      }
+      state.usedQuestionIds = [];
+      saveAppState();
+      syncAllUI();
+      if (state.currentQuestion) {
+        loadQuestionForCurrent(true);
+      }
+    }
+
+    function selectBranch(branch) {
+      state.branch = branch;
+      state.currentStudent = null;
+      saveAppState();
+      syncAllUI();
+    }
+
+    function selectQuestionMode(mode) {
+      state.questionMode = mode;
+      state.usedQuestionIds = [];
+      saveAppState();
+      updateSummaryStrip();
+      if (state.currentQuestion) {
+        loadQuestionForCurrent(true);
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById(`btn-sound-toggle`);
+      if (btn) {
+        btn.textContent = state.soundEnabled ? `🔊 Ses Açık` : `🔇 Sessiz`;
+        if (state.soundEnabled) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      }
+      saveAppState();
+    }
+
+    function toggleEliminateMode(checked) {
+      state.eliminateMode = Boolean(checked);
+      saveAppState();
+      updateWheelUI();
+      drawWheel();
+    }
+
+    function restoreAllStudents() {
+      state.eliminatedByBranch[state.branch] = [];
+      saveAppState();
+      updateWheelUI();
+      drawWheel();
+      setRosterStatus(`Tüm şube öğrencileri tekrar çarka eklendi.`, false);
+    }
+
+    function toggleRosterDrawer() {
+      const drawer = document.getElementById(`roster-drawer`);
+      const textarea = document.getElementById(`roster-textarea`);
+      if (!drawer) return;
+      drawer.hidden = !drawer.hidden;
+      if (!drawer.hidden && textarea) {
+        textarea.value = getBranchRoster(state.branch).join(`\n`);
+      }
+    }
+
+    function setRosterStatus(msg, isError) {
+      const el = document.getElementById(`roster-status-msg`);
+      if (!el) return;
+      el.textContent = msg;
+      if (isError) el.classList.add(`is-error`);
+      else el.classList.remove(`is-error`);
+    }
+
+    function saveRosterFromTextarea() {
+      const textarea = document.getElementById(`roster-textarea`);
+      if (!textarea) return;
+      const raw = textarea.value;
+      const names = raw
+        .split(/[\n,]+/)
+        .map(function(s) { return s.trim(); })
+        .filter(function(s) { return s.length > 0; });
+
+      if (names.length < 2) {
+        setRosterStatus(`Çark için en az 2 öğrenci ismi girmelisiniz.`, true);
+        return;
+      }
+
+      state.customRosters[state.branch] = names;
+      state.eliminatedByBranch[state.branch] = [];
+      saveAppState();
+      updateWheelUI();
+      drawWheel();
+      renderScoreBoard();
+      setRosterStatus(state.branch + ` listesi güncellendi (` + names.length + ` öğrenci).`, false);
+    }
+
+    function resetRosterToSample() {
+      delete state.customRosters[state.branch];
+      state.eliminatedByBranch[state.branch] = [];
+      const textarea = document.getElementById(`roster-textarea`);
+      if (textarea) {
+        textarea.value = getBranchRoster(state.branch).join(`\n`);
+      }
+      saveAppState();
+      updateWheelUI();
+      drawWheel();
+      renderScoreBoard();
+      setRosterStatus(`Örnek şube listesi geri yüklendi.`, false);
+    }
+
+    function scrollToScores() {
+      const el = document.getElementById(`scores-section`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    /* ========================================================================
+       10. ARAYÜZ SENKRONİZASYONU
+       ======================================================================== */
+    function updateWheelButtonsState() {
+      const spinBtn = document.getElementById(`btn-spin`);
+      const hubBtn = document.getElementById(`wheel-hub-btn`);
+      if (spinBtn) spinBtn.disabled = wheelSpinning;
+      if (hubBtn) hubBtn.disabled = wheelSpinning;
+    }
+
+    function updateWheelUI() {
+      const activeStudents = getActiveWheelStudents();
+      const fullStudents = getBranchRoster(state.branch);
+      const chip = document.getElementById(`wheel-count-chip`);
+      const banner = document.getElementById(`selected-student-banner`);
+      const nameEl = document.getElementById(`selected-student-name`);
+      const restoreBtn = document.getElementById(`btn-restore-all`);
+      const chkEliminate = document.getElementById(`chk-eliminate`);
+
+      if (chip) {
+        chip.textContent = activeStudents.length + ` / ` + fullStudents.length + ` Öğrenci Çarkta`;
+      }
+      if (nameEl) {
+        nameEl.textContent = state.currentStudent
+          ? state.currentStudent + ` (` + state.branch + `)`
+          : `Henüz öğrenci seçilmedi`;
+      }
+      if (banner) {
+        if (state.currentStudent) banner.classList.add(`is-picked`);
+        else banner.classList.remove(`is-picked`);
+      }
+      if (restoreBtn) {
+        const eliminated = state.eliminatedByBranch[state.branch] || [];
+        restoreBtn.disabled = eliminated.length === 0;
+      }
+      if (chkEliminate) {
+        chkEliminate.checked = state.eliminateMode;
+      }
+    }
+
+    function updateSummaryStrip() {
+      const strip = document.getElementById(`unit-summary-strip`);
+      const poolCountBadge = document.getElementById(`pool-count-badge`);
+      const info = GRADE_INFO[state.grade];
+      const pool = getFilteredQuestions();
+      const isCustom = Boolean(state.customRosters[state.branch]);
+
+      if (strip && strip.firstElementChild && info) {
+        strip.firstElementChild.innerHTML = `<strong>` + info.title + `:</strong> ` + info.units + ` • ` + (isCustom ? `Özel Öğretmen Listesi` : `Örnek Şube Listesi (Düzenlenebilir)`);
+      }
+      if (poolCountBadge) {
+        poolCountBadge.textContent = `Havuzda ` + pool.length + ` Soru Hazır`;
+      }
+    }
+
+    function renderCurriculumGrid() {
+      const grid = document.getElementById(`curriculum-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      const grades = [5, 6, 7, 8];
+      for (let i = 0; i < grades.length; i++) {
+        const g = grades[i];
+        const info = GRADE_INFO[g];
+        const tile = document.createElement(`div`);
+        tile.className = `unit-tile` + (g === state.grade ? ` is-current` : ``);
+
+        const title = document.createElement(`div`);
+        title.className = `unit-tile-title`;
+        title.textContent = info.title + ` (` + info.branches.join(`, `) + `)`;
+
+        const desc = document.createElement(`div`);
+        desc.className = `unit-tile-desc`;
+        desc.textContent = info.units + ` — ` + info.desc;
+
+        tile.appendChild(title);
+        tile.appendChild(desc);
+        grid.appendChild(tile);
+      }
+    }
+
+    function syncAllUI() {
+      /* Sınıf Butonları */
+      const gradeBtns = document.querySelectorAll(`.pill-btn[data-grade]`);
+      for (let i = 0; i < gradeBtns.length; i++) {
+        const g = Number(gradeBtns[i].getAttribute(`data-grade`));
+        if (g === state.grade) gradeBtns[i].classList.add(`active`);
+        else gradeBtns[i].classList.remove(`active`);
+      }
+
+      /* Şube Select */
+      const branchSelect = document.getElementById(`branch-select`);
+      if (branchSelect) {
+        const branches = GRADE_INFO[state.grade].branches;
+        branchSelect.innerHTML = ``;
+        for (let i = 0; i < branches.length; i++) {
+          const opt = document.createElement(`option`);
+          opt.value = branches[i];
+          opt.textContent = branches[i] + ` Şubesi`;
+          branchSelect.appendChild(opt);
+        }
+        branchSelect.value = state.branch;
+      }
+
+      /* Soru Türü Select */
+      const modeSelect = document.getElementById(`mode-select`);
+      if (modeSelect) modeSelect.value = state.questionMode;
+
+      /* Ses Butonu */
+      const soundBtn = document.getElementById(`btn-sound-toggle`);
+      if (soundBtn) {
+        soundBtn.textContent = state.soundEnabled ? `🔊 Ses Açık` : `🔇 Sessiz`;
+        if (state.soundEnabled) soundBtn.classList.add(`is-active`);
+        else soundBtn.classList.remove(`is-active`);
+      }
+
+      /* Liste Düzenleyici Açık ise Yenile */
+      const drawer = document.getElementById(`roster-drawer`);
+      const textarea = document.getElementById(`roster-textarea`);
+      if (drawer && !drawer.hidden && textarea) {
+        textarea.value = getBranchRoster(state.branch).join(`\n`);
+      }
+
+      updateSummaryStrip();
+      updateWheelUI();
+      drawWheel();
+      renderScoreBoard();
+      renderCurriculumGrid();
+      updateTimerUI();
+    }
+
+    /* ========================================================================
+       11. BAŞLANGIÇ
+       ======================================================================== */
+    window.addEventListener(`resize`, function() {
+      drawWheel();
+    });
+
+    (async function initApp() {
+      await loadAppState();
+      syncAllUI();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
