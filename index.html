@@ -959,11 +959,11 @@
       overflow: hidden;
       border-radius: 20px;
       padding: 18px 20px;
+      min-height: 112px;
       border: 1.8px solid transparent;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: flex-start;
       text-align: left;
       cursor: pointer;
       font-family: inherit;
@@ -981,6 +981,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      max-width: calc(100% - 16px);
     }
 
     .qg-top-tag {
@@ -1012,44 +1013,26 @@
     .qg-hint {
       font-size: 0.78rem;
       font-weight: 600;
-      opacity: 0.8;
+      opacity: 0.82;
       margin-top: 2px;
-    }
-
-    .qg-arrow-badge {
-      position: relative;
-      z-index: 2;
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.88);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      font-weight: 800;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
-      transition: transform 0.2s ease;
-    }
-
-    .quick-grade-item:hover .qg-arrow-badge {
-      transform: translateX(2px);
     }
 
     .qg-watermark {
       position: absolute;
-      right: 12px;
-      bottom: -8px;
+      right: 14px;
+      bottom: 4px;
       font-family: 'Amiri', 'Noto Naskh Arabic', serif;
-      font-size: 3.35rem;
+      font-size: 2.35rem;
       font-weight: 700;
-      line-height: 1;
-      opacity: 0.14;
+      line-height: 1.05;
+      opacity: 0.16;
       pointer-events: none;
       user-select: none;
       z-index: 1;
       direction: rtl;
+      text-align: right;
+      max-width: 56%;
+      white-space: nowrap;
     }
 
     /* 5. SINIF - TURKUAZ / CYAN TONU */
@@ -1113,6 +1096,12 @@
       }
       .quick-grade-item {
         padding: 15px 18px;
+        min-height: 100px;
+      }
+      .qg-watermark {
+        font-size: 2.05rem;
+        right: 12px;
+        bottom: 6px;
       }
     }
 
@@ -1631,7 +1620,6 @@
               </div>
               <span class="qg-hint">5A–5G Çarklar &amp; Üniteler</span>
             </div>
-            <span class="qg-arrow-badge">→</span>
             <span class="qg-watermark">الْخَامِسُ</span>
           </button>
 
@@ -1644,7 +1632,6 @@
               </div>
               <span class="qg-hint">6A–6B Çarklar &amp; Üniteler</span>
             </div>
-            <span class="qg-arrow-badge">→</span>
             <span class="qg-watermark">السَّادِسُ</span>
           </button>
 
@@ -1657,7 +1644,6 @@
               </div>
               <span class="qg-hint">7A–7D Çarklar &amp; Üniteler</span>
             </div>
-            <span class="qg-arrow-badge">→</span>
             <span class="qg-watermark">السَّابِعُ</span>
           </button>
 
@@ -1670,7 +1656,6 @@
               </div>
               <span class="qg-hint">Metinler &amp; Tekrar Oyunları</span>
             </div>
-            <span class="qg-arrow-badge">→</span>
             <span class="qg-watermark">الثَّامِنُ</span>
           </button>
         </div>
