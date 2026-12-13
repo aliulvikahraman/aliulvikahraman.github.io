@@ -227,25 +227,28 @@
     .header-nav {
       display: flex;
       align-items: center;
-      gap: var(--space-sm);
+      gap: 10px;
       flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .btn-nav {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
-      min-height: 44px;
-      padding: 0 var(--space-md);
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 14px;
       border-radius: var(--radius-btn);
-      background: var(--glass-nav);
-      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: var(--on-primary);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.83rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-nav:hover {
@@ -294,11 +297,11 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
-      padding: var(--space-md) var(--space-lg);
+      padding: 18px 22px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: var(--space-md);
-      align-items: end;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: center;
     }
 
     .control-group {
@@ -494,20 +497,20 @@
 
     .wheel-hub-btn {
       position: absolute;
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       border: 4px solid var(--card);
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: var(--on-primary);
       font-family: var(--font-arabic);
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: var(--shadow-primary);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
       transition: transform var(--dur-micro) var(--ease-out);
       z-index: 3;
     }
@@ -1201,6 +1204,13 @@
       }
     }
 
+    @media (max-width: 900px) {
+      .control-bar {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
     @media (max-width: 640px) {
       .page-grid {
         padding: var(--space-sm);
@@ -1250,7 +1260,7 @@
   <main class="page-grid">
 
     <!-- Üst Kontrol Şeridi -->
-    <section class="control-bar" aria-label="Sınıf, Şube ve Soru Modu Seçimi">
+    <section class="control-bar" aria-label="Sınıf Düzeyi, Çark Mevcudu ve Soru Modu Seçimi">
       <div class="control-group">
         <span class="control-label">Sınıf Düzeyi Seçin</span>
         <div class="pill-row" role="group" aria-label="Sınıf Düzeyleri">
@@ -1262,8 +1272,11 @@
       </div>
 
       <div class="control-group">
-        <label class="control-label" for="branch-select">Şube Seçimi</label>
-        <select id="branch-select" class="select-control" onchange="selectBranch(this.value)"></select>
+        <span class="control-label">Çark Mevcudu (Hızlı Seçim)</span>
+        <div class="pill-row" role="group" aria-label="Çark Mevcudu Seçenekleri">
+          <button type="button" class="pill-btn" data-roster-count="20" onclick="selectRosterCount(20)">🔢 20 Sıra (1–20)</button>
+          <button type="button" class="pill-btn active" data-roster-count="22" onclick="selectRosterCount(22)">🔢 22 Sıra (1–22)</button>
+        </div>
       </div>
 
       <div class="control-group">
@@ -1336,15 +1349,21 @@
         <!-- Öğretmen Liste Düzenleyici -->
         <div class="roster-drawer" id="roster-drawer" hidden>
           <label class="control-label" for="roster-textarea">
-            Şube Öğrenci İsimleri (Her satıra bir isim veya virgülle ayırarak yazın)
+            Sınıf Sıra Listesi (Varsayılan 1–22 Sıra; dilerseniz satır satır düzenleyebilirsiniz)
           </label>
           <textarea id="roster-textarea" class="roster-textarea" rows="5"></textarea>
           <div class="teacher-actions">
             <button type="button" class="btn-primary-blue" onclick="saveRosterFromTextarea()">
               💾 Listeyi Çarka Uygula
             </button>
+            <button type="button" class="btn-soft" onclick="applyQuickSequenceCount(20)">
+              🔢 20 Sıra (1–20)
+            </button>
+            <button type="button" class="btn-soft" onclick="applyQuickSequenceCount(22)">
+              🔢 22 Sıra (1–22)
+            </button>
             <button type="button" class="btn-soft" onclick="resetRosterToSample()">
-              ↩️ Örnek Listeye Dön
+              ↩️ Varsayılana Dön (1–22)
             </button>
           </div>
         </div>
@@ -1478,45 +1497,38 @@
       5: {
         title: `5. Sınıf Arapça`,
         units: `Sınıf Eşyaları, Ailem ve Tanışma`,
-        branches: [`5-A`, `5-B`, `5-C`, `5-D`, `5-E`, `5-F`, `5-G`],
         desc: `Sınıf içi eşyalar, aile bireyleri, selamlaşma ve bitişmeyen harflerle birleştirme.`
       },
       6: {
         title: `6. Sınıf Arapça`,
         units: `Okul, Akrabalar ve Sayılar`,
-        branches: [`6-A`, `6-B`],
         desc: `Okul ve derslik kelimeleri, akrabalık isimleri, sayılar ve soru kalıpları.`
       },
       7: {
         title: `7. Sınıf Arapça`,
         units: `Meslekler, Alışveriş ve Mevsimler`,
-        branches: [`7-A`, `7-B`, `7-D`],
         desc: `Meslekler, alışveriş-kırtasiye ifadeleri, mevsimler (فَصْل) ve hava durumu.`
       },
       8: {
         title: `8. Sınıf Arapça`,
         units: `Fiiller, Cümle Yapısı ve Kelime Kökleri`,
-        branches: [`8-A`, `8-B`],
         desc: `Mazi/müzari fiiller, zamirler, isim cümlesi ve kök/anlam çözümleme.`
       }
     };
 
+    function makeSlotRoster(count) {
+      const list = [];
+      for (let i = 1; i <= count; i++) {
+        list.push(i + `. Sıra`);
+      }
+      return list;
+    }
+
     const SAMPLE_ROSTERS = {
-      '5-A': [`Ahmet Yılmaz`, `Zeynep Kaya`, `Ömer Demir`, `Elif Şahin`, `Yusuf Çelik`, `Meryem Aydın`, `Kerem Arslan`, `Esma Koç`, `Hamza Kurt`, `Hümeyra Özkan`, `Bilal Yıldız`, `Sümeyye Aksoy`],
-      '5-B': [`Ali Emre`, `Fatma Nur`, `Mustafa Can`, `Hatice Sude`, `Berat Eren`, `Nisa İrem`, `Furkan Efe`, `Zehra Betül`, `Taha Yasin`, `Rümeysa Gül`],
-      '5-C': [`Mehmet Akif`, `Ravza Su`, `İbrahim Halil`, `Beyza Nur`, `Enes Malik`, `Ayşe Mina`, `Salih Eymen`, `Rabia Azra`, `Osman Talha`, `Hafsa İkra`],
-      '5-D': [`Yunus Emre`, `Büşra Nur`, `Abdullah Efe`, `Erva Naz`, `Musa Kağan`, `Şevval Su`, `Emirhan Berk`, `Merve Sena`, `Kadir Tuna`, `Asya Deniz`],
-      '5-E': [`Hasan Hüseyin`, `Kübra Nur`, `Samet Arda`, `İrem Naz`, `Umut Can`, `Dilara Su`, `Furkan Mert`, `Ebrar Sude`, `Cihan Efe`, `Nursena Ay`],
-      '5-F': [`Burak Efe`, `Ceylin Naz`, `Kaan Mert`, `Yağmur Su`, `Selim Han`, `Melisa Nur`, `Arda Deniz`, `Defne İrem`, `Ege Yılmaz`, `Ece Kaya`],
-      '5-G': [`Tarik Eren`, `Azra Nur`, `Mert Ali`, `Sena Gül`, `Poyraz Efe`, `İkra Su`, `Alperen Can`, `Hiranur Ay`, `Kuzey Demir`, `Beren Şahin`],
-      '6-A': [`Ömer Faruk`, `Zeynep Sude`, `Yusuf İslam`, `Elif Berra`, `Ahmet Selim`, `Meryem Sena`, `Muhammed Efe`, `Asel Naz`, `Furkan Talha`, `Nisa Nur`, `Kerem Kaya`, `Hanne Su`],
-      '6-B': [`Enes Berk`, `Fatma Zehra`, `Burak Can`, `Rabia İrem`, `İsmail Emre`, `Beyza Gül`, `Eymen Arda`, `Sümeyye Nur`, `Taha Efe`, `Azra Betül`],
-      '7-A': [`Hamza Yiğit`, `Şeyma Nur`, `Mert Kaan`, `Hatice Kübra`, `Batuhan Efe`, `Merve Sude`, `Alper Can`, `Nehir Su`, `Orhan Veli`, `İlayda Naz`, `Furkan Deniz`, `Esra Gül`],
-      '7-B': [`Emre Kaya`, `Sinem Nur`, `Yasin Efe`, `Ebrar Su`, `Tuna Demir`, `Melike Naz`, `Serkan Can`, `Büşra Ay`, `Cemil Arda`, `Ceren Yıldız`],
-      '7-C': [`Berat Can`, `Zehra İrem`, `Kadir Efe`, `Rümeysa Su`, `Volkan Mert`, `Aylin Nur`, `Oğuzhan Alp`, `Tuana Naz`, `Halil İbrahim`, `Sıla Gül`],
-      '7-D': [`Uğur Can`, `Duru Naz`, `Sinan Efe`, `Gülşen Nur`, `Tarık Alp`, `Selin Su`, `Emir Kaan`, `Eda Yılmaz`, `Eren Demir`, `Aslı Şahin`],
-      '8-A': [`Abdülkadir Efe`, `Hümeyra Nur`, `Mehmet Salih`, `Zeynep İkra`, `Furkan Talha`, `Elif Sude`, `Yusuf Kerem`, `Meryem Betül`, `Ahmet Arda`, `Esma Gül`, `Ömer Eymen`, `Nisa Sena`],
-      '8-B': [`Mustafa Kemal`, `Ayşe Sude`, `İbrahim Efe`, `Fatma Betül`, `Ali Kaan`, `Hatice Nur`, `Enes Yılmaz`, `Beyza Kaya`, `Hasan Demir`, `Rabia Çelik`]
+      '5': makeSlotRoster(22),
+      '6': makeSlotRoster(22),
+      '7': makeSlotRoster(22),
+      '8': makeSlotRoster(22)
     };
 
     /* Soru Tipleri: 'vocab' (Kelime), 'join' (Harf Birleştirme), 'curriculum' (Müfredat/Dilbilgisi) */
@@ -2038,7 +2050,8 @@
        ======================================================================== */
     let state = {
       grade: 5,
-      branch: `5-A`,
+      branch: `5`,
+      rosterCountByGrade: { '5': 22, '6': 22, '7': 22, '8': 22 },
       questionMode: `all`,
       soundEnabled: true,
       eliminateMode: true,
@@ -2113,12 +2126,13 @@
     /* ========================================================================
        4. KALICILIK (GEMINI NOTEBOOK SHIM API)
        ======================================================================== */
-    const STORAGE_KEY = `auk_tahta_yarismasi_v1`;
+    const STORAGE_KEY = `auk_tahta_yarismasi_v3`;
 
     function buildStatePayload() {
       return {
         grade: state.grade,
         branch: state.branch,
+        rosterCountByGrade: state.rosterCountByGrade,
         questionMode: state.questionMode,
         soundEnabled: state.soundEnabled,
         eliminateMode: state.eliminateMode,
@@ -2141,7 +2155,10 @@
     function applySavedState(saved) {
       if (!saved || typeof saved !== `object`) return;
       if (saved.grade && GRADE_INFO[saved.grade]) state.grade = Number(saved.grade);
-      if (saved.branch) state.branch = String(saved.branch);
+      state.branch = String(state.grade);
+      if (saved.rosterCountByGrade && typeof saved.rosterCountByGrade === `object`) {
+        state.rosterCountByGrade = Object.assign({ '5': 22, '6': 22, '7': 22, '8': 22 }, saved.rosterCountByGrade);
+      }
       if (saved.questionMode) state.questionMode = String(saved.questionMode);
       if (typeof saved.soundEnabled === `boolean`) state.soundEnabled = saved.soundEnabled;
       if (typeof saved.eliminateMode === `boolean`) state.eliminateMode = saved.eliminateMode;
@@ -2175,7 +2192,8 @@
       if (state.customRosters[branch] && Array.isArray(state.customRosters[branch]) && state.customRosters[branch].length > 0) {
         return state.customRosters[branch];
       }
-      return SAMPLE_ROSTERS[branch] || [`Öğrenci 1`, `Öğrenci 2`, `Öğrenci 3`, `Öğrenci 4`];
+      const cnt = (state.rosterCountByGrade && state.rosterCountByGrade[branch]) ? Number(state.rosterCountByGrade[branch]) : 22;
+      return makeSlotRoster(cnt);
     }
 
     function getActiveWheelStudents() {
@@ -2355,10 +2373,10 @@
         ctx.textAlign = `right`;
         ctx.textBaseline = `middle`;
         ctx.fillStyle = onPrimary;
-        const fontSize = count > 14 ? 11 : (count > 10 ? 12.5 : 14);
+        const fontSize = count >= 20 ? 11 : (count > 14 ? 12.5 : (count > 10 ? 13.5 : 14.5));
         ctx.font = `700 ` + fontSize + `px "Plus Jakarta Sans", sans-serif`;
-        const label = students[i].length > 14 ? students[i].slice(0, 13) + `…` : students[i];
-        ctx.fillText(label, radius - 16, 0);
+        const label = students[i].length > 12 ? students[i].slice(0, 11) + `…` : students[i];
+        ctx.fillText(label, radius - 14, 0);
         ctx.restore();
       }
 
@@ -2817,15 +2835,15 @@
     function exportScoresCsv() {
       const roster = getBranchRoster(state.branch);
       const branchScores = state.scoresByBranch[state.branch] || {};
-      const lines = [`Şube,Öğrenci,Puan`];
+      const lines = [`Sınıf,Sıra / Öğrenci,Puan`];
       for (let i = 0; i < roster.length; i++) {
         const name = roster[i].replace(/,/g, ` `);
         const pts = branchScores[roster[i]] || 0;
-        lines.push(state.branch + `,` + name + `,` + pts);
+        lines.push(state.grade + `. Sınıf,` + name + `,` + pts);
       }
       const csvContent = `\uFEFF` + lines.join(`\n`);
 
-      const fileName = `tahta-yarismasi-` + state.branch.toLowerCase() + `-puanlar.csv`;
+      const fileName = `tahta-yarismasi-` + state.grade + `-sinif-puanlar.csv`;
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
         window.notebookAppApi.triggerFileDownload({
           content: csvContent,
@@ -2897,13 +2915,23 @@
     /* ========================================================================
        9. SINIF, ŞUBE VE LİSTE YÖNETİMİ
        ======================================================================== */
+    function selectRosterCount(count) {
+      const c = Number(count) === 20 ? 20 : 22;
+      if (!state.rosterCountByGrade) state.rosterCountByGrade = {};
+      state.rosterCountByGrade[state.branch] = c;
+      delete state.customRosters[state.branch];
+      state.eliminatedByBranch[state.branch] = [];
+      state.currentStudent = null;
+      saveAppState();
+      syncAllUI();
+      setRosterStatus(state.grade + `. Sınıf çarkı 1–` + c + ` sıra olarak ayarlandı.`, false);
+    }
+
     function selectGrade(grade) {
       if (!GRADE_INFO[grade]) return;
       state.grade = grade;
-      const branches = GRADE_INFO[grade].branches;
-      if (branches.indexOf(state.branch) === -1) {
-        state.branch = branches[0];
-      }
+      state.branch = String(grade);
+      state.currentStudent = null;
       state.usedQuestionIds = [];
       saveAppState();
       syncAllUI();
@@ -2952,7 +2980,7 @@
       saveAppState();
       updateWheelUI();
       drawWheel();
-      setRosterStatus(`Tüm şube öğrencileri tekrar çarka eklendi.`, false);
+      setRosterStatus(`Tüm sıralar tekrar çarka eklendi.`, false);
     }
 
     function toggleRosterDrawer() {
@@ -2993,7 +3021,15 @@
       updateWheelUI();
       drawWheel();
       renderScoreBoard();
-      setRosterStatus(state.branch + ` listesi güncellendi (` + names.length + ` öğrenci).`, false);
+      setRosterStatus(state.grade + `. Sınıf listesi güncellendi (` + names.length + ` kişi).`, false);
+    }
+
+    function applyQuickSequenceCount(count) {
+      selectRosterCount(count);
+      const textarea = document.getElementById(`roster-textarea`);
+      if (textarea) {
+        textarea.value = getBranchRoster(state.branch).join(`\n`);
+      }
     }
 
     function resetRosterToSample() {
@@ -3007,7 +3043,7 @@
       updateWheelUI();
       drawWheel();
       renderScoreBoard();
-      setRosterStatus(`Örnek şube listesi geri yüklendi.`, false);
+      setRosterStatus(`Varsayılan sınıf sıra listesi geri yüklendi.`, false);
     }
 
     function scrollToScores() {
@@ -3039,7 +3075,7 @@
       }
       if (nameEl) {
         nameEl.textContent = state.currentStudent
-          ? state.currentStudent + ` (` + state.branch + `)`
+          ? state.currentStudent + ` (` + state.grade + `. Sınıf)`
           : `Henüz öğrenci seçilmedi`;
       }
       if (banner) {
@@ -3063,7 +3099,7 @@
       const isCustom = Boolean(state.customRosters[state.branch]);
 
       if (strip && strip.firstElementChild && info) {
-        strip.firstElementChild.innerHTML = `<strong>` + info.title + `:</strong> ` + info.units + ` • ` + (isCustom ? `Özel Öğretmen Listesi` : `Örnek Şube Listesi (Düzenlenebilir)`);
+        strip.firstElementChild.innerHTML = `<strong>` + info.title + `:</strong> ` + info.units + ` • ` + (isCustom ? `Özel Öğretmen Listesi` : `1–` + getBranchRoster(state.branch).length + ` Sıra Listesi (Düzenlenebilir)`);
       }
       if (poolCountBadge) {
         poolCountBadge.textContent = `Havuzda ` + pool.length + ` Soru Hazır`;
@@ -3083,7 +3119,7 @@
 
         const title = document.createElement(`div`);
         title.className = `unit-tile-title`;
-        title.textContent = info.title + ` (` + info.branches.join(`, `) + `)`;
+        title.textContent = info.title;
 
         const desc = document.createElement(`div`);
         desc.className = `unit-tile-desc`;
@@ -3102,6 +3138,16 @@
         const g = Number(gradeBtns[i].getAttribute(`data-grade`));
         if (g === state.grade) gradeBtns[i].classList.add(`active`);
         else gradeBtns[i].classList.remove(`active`);
+      }
+
+      /* Çark Mevcudu Butonları (20 / 22) */
+      const isCustom = Boolean(state.customRosters[state.branch]);
+      const activeCount = (state.rosterCountByGrade && state.rosterCountByGrade[state.branch]) ? Number(state.rosterCountByGrade[state.branch]) : 22;
+      const countBtns = document.querySelectorAll(`.pill-btn[data-roster-count]`);
+      for (let i = 0; i < countBtns.length; i++) {
+        const c = Number(countBtns[i].getAttribute(`data-roster-count`));
+        if (!isCustom && c === activeCount) countBtns[i].classList.add(`active`);
+        else countBtns[i].classList.remove(`active`);
       }
 
       /* Şube Select */
