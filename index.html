@@ -1470,6 +1470,11 @@
       box-shadow: 0 18px 40px rgba(194, 65, 12, 0.24);
     }
 
+    .rotator-card[data-slide="4"] {
+      background: linear-gradient(125deg, #6D28D9 0%, #4C1D95 60%, #0F172A 100%);
+      box-shadow: 0 18px 40px rgba(109, 40, 217, 0.26);
+    }
+
     .rotator-top-row {
       display: flex;
       align-items: center;
@@ -2232,7 +2237,15 @@
       const card = document.getElementById("heroBannerRotator");
       if (!card) return;
 
+      const slideGradients = [
+        "linear-gradient(125deg, #1649D8 0%, #1E3A8A 60%, #0F172A 100%)",
+        "linear-gradient(125deg, #0E7490 0%, #155E75 60%, #0F172A 100%)",
+        "linear-gradient(125deg, #0F766E 0%, #115E59 60%, #0F172A 100%)",
+        "linear-gradient(125deg, #C2410C 0%, #9A3412 60%, #0F172A 100%)",
+        "linear-gradient(125deg, #6D28D9 0%, #4C1D95 60%, #0F172A 100%)"
+      ];
       card.setAttribute("data-slide", String(activeBannerIdx));
+      card.style.background = slideGradients[activeBannerIdx] || slideGradients[0];
       document.getElementById("rotatorPill").textContent = slide.pill;
       document.getElementById("rotatorTitle").textContent = slide.title;
       document.getElementById("rotatorDesc").textContent = slide.desc;
