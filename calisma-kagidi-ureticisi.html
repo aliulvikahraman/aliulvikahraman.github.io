@@ -1534,8 +1534,9 @@
 
           <div class="word-toolbar">
             <span class="field-label">Ünite Kelimeleri (tıklayarak seçin)</span>
-            <div style="display: flex; gap: 0.4rem;">
-              <button type="button" class="btn-mini" onclick="selectAllUnitWords()">Tümünü Seç</button>
+            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+              <button type="button" class="btn-mini" onclick="fillTwoPagesWords(32)">2 Sayfa Seç (32)</button>
+              <button type="button" class="btn-mini" onclick="selectAllUnitWords()">Üniteyi Seç</button>
               <button type="button" class="btn-mini" onclick="clearSelectedWords()">Temizle</button>
             </div>
           </div>
@@ -1984,6 +1985,118 @@
       { id: `8-3-6`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `مُسْتَقْبَلٌ`, tr: `Gelecek`, pron: `Müstakbelun` },
       { id: `8-3-7`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `حَيَاةٌ`, tr: `Hayat / Yaşam`, pron: `Hayatun` },
       { id: `8-3-8`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `مُجْتَهِدٌ`, tr: `Çalışkan`, pron: `Müctehidun` }
+    ,
+      // Ek Müfredat Kelimeleri (2 Sayfalık 32 Kelime Seçimi İçin)
+      { id: `5-1-9`, grade: `5`, unit: `5-1`, unitName: `1. Ünite: Merhaba & Selamlaşma`, ar: `مَعَ السَّلَامَةِ`, tr: `Güle güle / Hoşça kal`, pron: `Meas-selameh` },
+      { id: `5-1-10`, grade: `5`, unit: `5-1`, unitName: `1. Ünite: Merhaba & Selamlaşma`, ar: `كَيْفَ حَالُكَ؟`, tr: `Nasılsın?`, pron: `Keyfe halüke` },
+      { id: `5-1-11`, grade: `5`, unit: `5-1`, unitName: `1. Ünite: Merhaba & Selamlaşma`, ar: `أَنَا بِخَيْرٍ`, tr: `Ben iyiyim`, pron: `Ene bihayr` },
+      { id: `5-1-12`, grade: `5`, unit: `5-1`, unitName: `1. Ünite: Merhaba & Selamlaşma`, ar: `مَا اسْمُكَ؟`, tr: `Adın ne?`, pron: `Mesmüke` },
+      { id: `5-1-13`, grade: `5`, unit: `5-1`, unitName: `1. Ünite: Merhaba & Selamlaşma`, ar: `اسْمِي أَحْمَدُ`, tr: `Benim adım Ahmet`, pron: `İsmi Ahmed` },
+      { id: `5-1-14`, grade: `5`, unit: `5-1`, unitName: `1. Ünite: Merhaba & Selamlaşma`, ar: `مِنْ أَيْنَ أَنْتَ؟`, tr: `Nerelisin?`, pron: `Min eyne ente` },
+      { id: `5-1-15`, grade: `5`, unit: `5-1`, unitName: `1. Ünite: Merhaba & Selamlaşma`, ar: `أَنَا مِنْ تُرْكِيَا`, tr: `Ben Türkiyeliyim`, pron: `Ene min Türkiya` },
+      { id: `5-1-16`, grade: `5`, unit: `5-1`, unitName: `1. Ünite: Merhaba & Selamlaşma`, ar: `تَشَرَّفْنَا`, tr: `Memnun oldum`, pron: `Teşerrefna` },
+
+      { id: `5-2-9`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `طَاوِلَةٌ`, tr: `Masa`, pron: `Taviletun` },
+      { id: `5-2-10`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `كُرْسِيٌّ`, tr: `Sandalye`, pron: `Kürsiyyun` },
+      { id: `5-2-11`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `بَابٌ`, tr: `Kapı`, pron: `Babun` },
+      { id: `5-2-12`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `نَافِذَةٌ`, tr: `Pencere`, pron: `Nafizetun` },
+      { id: `5-2-13`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `مِسْطَرَةٌ`, tr: `Cetvel`, pron: `Mistaratun` },
+      { id: `5-2-14`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `مِقَصٌّ`, tr: `Makas`, pron: `Mikassun` },
+      { id: `5-2-15`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `خَرِيطَةٌ`, tr: `Harita`, pron: `Haritatun` },
+      { id: `5-2-16`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `سَاعَةٌ`, tr: `Saat`, pron: `Saatun` },
+      { id: `5-2-17`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `مَقْلَمَةٌ`, tr: `Kalemlik`, pron: `Maklemetun` },
+      { id: `5-2-18`, grade: `5`, unit: `5-2`, unitName: `2. Ünite: Sınıfım & Okul Eşyaları`, ar: `وَرَقَةٌ`, tr: `Kâğıt / Yaprak`, pron: `Varakatun` },
+
+      { id: `5-3-9`, grade: `5`, unit: `5-3`, unitName: `3. Ünite: Ailem`, ar: `وَلَدٌ`, tr: `Erkek çocuk`, pron: `Veledun` },
+      { id: `5-3-10`, grade: `5`, unit: `5-3`, unitName: `3. Ünite: Ailem`, ar: `بِنْتٌ`, tr: `Kız çocuk`, pron: `Bintun` },
+      { id: `5-3-11`, grade: `5`, unit: `5-3`, unitName: `3. Ünite: Ailem`, ar: `غُرْفَةٌ`, tr: `Oda`, pron: `Gurfetun` },
+      { id: `5-3-12`, grade: `5`, unit: `5-3`, unitName: `3. Ünite: Ailem`, ar: `سَرِيرٌ`, tr: `Yatak`, pron: `Serirun` },
+      { id: `5-3-13`, grade: `5`, unit: `5-3`, unitName: `3. Ünite: Ailem`, ar: `مَطْبَخٌ`, tr: `Mutfak`, pron: `Matbahun` },
+      { id: `5-3-14`, grade: `5`, unit: `5-3`, unitName: `3. Ünite: Ailem`, ar: `حَدِيقَةٌ`, tr: `Bahçe`, pron: `Hadikatun` },
+      { id: `5-3-15`, grade: `5`, unit: `5-3`, unitName: `3. Ünite: Ailem`, ar: `كَبِيرٌ`, tr: `Büyük`, pron: `Kebirun` },
+      { id: `5-3-16`, grade: `5`, unit: `5-3`, unitName: `3. Ünite: Ailem`, ar: `صَغِيرٌ`, tr: `Küçük`, pron: `Sağirun` },
+
+      { id: `6-1-9`, grade: `6`, unit: `6-1`, unitName: `1. Ünite: Akrabalarım`, ar: `اِبْنٌ`, tr: `Oğul`, pron: `İbnun` },
+      { id: `6-1-10`, grade: `6`, unit: `6-1`, unitName: `1. Ünite: Akrabalarım`, ar: `اِبْنَةٌ`, tr: `Kız evlat`, pron: `İbnetun` },
+      { id: `6-1-11`, grade: `6`, unit: `6-1`, unitName: `1. Ünite: Akrabalarım`, ar: `حَفِيدٌ`, tr: `Torun`, pron: `Hafidun` },
+      { id: `6-1-12`, grade: `6`, unit: `6-1`, unitName: `1. Ünite: Akrabalarım`, ar: `زَوْجٌ`, tr: `Eş (Erkek)`, pron: `Zevcun` },
+      { id: `6-1-13`, grade: `6`, unit: `6-1`, unitName: `1. Ünite: Akrabalarım`, ar: `زَوْجَةٌ`, tr: `Eş (Kadın)`, pron: `Zevcetun` },
+      { id: `6-1-14`, grade: `6`, unit: `6-1`, unitName: `1. Ünite: Akrabalarım`, ar: `عَائِلَةٌ`, tr: `Aile / Hane`, pron: `Ailetun` },
+      { id: `6-1-15`, grade: `6`, unit: `6-1`, unitName: `1. Ünite: Akrabalarım`, ar: `زِيَارَةٌ`, tr: `Ziyaret`, pron: `Ziyaretun` },
+      { id: `6-1-16`, grade: `6`, unit: `6-1`, unitName: `1. Ünite: Akrabalarım`, ar: `مَجْلِسٌ`, tr: `Oturma odası / Meclis`, pron: `Meclisun` },
+
+      { id: `6-2-9`, grade: `6`, unit: `6-2`, unitName: `2. Ünite: Haydi Okula & Dersler`, ar: `رِيَاضِيَّاتٌ`, tr: `Matematik`, pron: `Riyadiyyatun` },
+      { id: `6-2-10`, grade: `6`, unit: `6-2`, unitName: `2. Ünite: Haydi Okula & Dersler`, ar: `لُغَةٌ`, tr: `Dil`, pron: `Lüğatun` },
+      { id: `6-2-11`, grade: `6`, unit: `6-2`, unitName: `2. Ünite: Haydi Okula & Dersler`, ar: `مُوسِيقَى`, tr: `Müzik`, pron: `Musika` },
+      { id: `6-2-12`, grade: `6`, unit: `6-2`, unitName: `2. Ünite: Haydi Okula & Dersler`, ar: `رِيَاضَةٌ`, tr: `Beden Eğitimi / Spor`, pron: `Riyadatun` },
+      { id: `6-2-13`, grade: `6`, unit: `6-2`, unitName: `2. Ünite: Haydi Okula & Dersler`, ar: `مُخْتَبَرٌ`, tr: `Laboratuvar`, pron: `Muhtebarun` },
+      { id: `6-2-14`, grade: `6`, unit: `6-2`, unitName: `2. Ünite: Haydi Okula & Dersler`, ar: `مَلْعَبٌ`, tr: `Oyun alanı / Saha`, pron: `Melabun` },
+      { id: `6-2-15`, grade: `6`, unit: `6-2`, unitName: `2. Ünite: Haydi Okula & Dersler`, ar: `وَاجِبٌ`, tr: `Ödev`, pron: `Vacibun` },
+      { id: `6-2-16`, grade: `6`, unit: `6-2`, unitName: `2. Ünite: Haydi Okula & Dersler`, ar: `اِمْتِحَانٌ`, tr: `Sınav`, pron: `İmtihanun` },
+
+      { id: `6-3-9`, grade: `6`, unit: `6-3`, unitName: `3. Ünite: Sayılar (1–10)`, ar: `ثَمَانِيَةٌ`, tr: `Sekiz (8)`, pron: `Semanıyetun` },
+      { id: `6-3-10`, grade: `6`, unit: `6-3`, unitName: `3. Ünite: Sayılar (1–10)`, ar: `تِسْعَةٌ`, tr: `Dokuz (9)`, pron: `Tisatun` },
+      { id: `6-3-11`, grade: `6`, unit: `6-3`, unitName: `3. Ünite: Sayılar (1–10)`, ar: `عِشْرُونَ`, tr: `Yirmi (20)`, pron: `İşrune` },
+      { id: `6-3-12`, grade: `6`, unit: `6-3`, unitName: `3. Ünite: Sayılar (1–10)`, ar: `ثَلَاثُونَ`, tr: `Otuz (30)`, pron: `Selasune` },
+      { id: `6-3-13`, grade: `6`, unit: `6-3`, unitName: `3. Ünite: Sayılar (1–10)`, ar: `أَرْبَعُونَ`, tr: `Kırk (40)`, pron: `Erbaune` },
+      { id: `6-3-14`, grade: `6`, unit: `6-3`, unitName: `3. Ünite: Sayılar (1–10)`, ar: `خَمْسُونَ`, tr: `Elli (50)`, pron: `Hamsune` },
+      { id: `6-3-15`, grade: `6`, unit: `6-3`, unitName: `3. Ünite: Sayılar (1–10)`, ar: `مِائَةٌ`, tr: `Yüz (100)`, pron: `Mietun` },
+      { id: `6-3-16`, grade: `6`, unit: `6-3`, unitName: `3. Ünite: Sayılar (1–10)`, ar: `رَقْمٌ`, tr: `Rakam / Numara`, pron: `Rakmun` },
+
+      { id: `7-1-9`, grade: `7`, unit: `7-1`, unitName: `1. Ünite: Meslekler`, ar: `مُحَامٍ`, tr: `Avukat`, pron: `Muhamin` },
+      { id: `7-1-10`, grade: `7`, unit: `7-1`, unitName: `1. Ünite: Meslekler`, ar: `صَحَفِيٌّ`, tr: `Gazeteci`, pron: `Sahafiyyun` },
+      { id: `7-1-11`, grade: `7`, unit: `7-1`, unitName: `1. Ünite: Meslekler`, ar: `طَبَّاخٌ`, tr: `Aşçı`, pron: `Tabbahun` },
+      { id: `7-1-12`, grade: `7`, unit: `7-1`, unitName: `1. Ünite: Meslekler`, ar: `خَيَّاطٌ`, tr: `Terzi`, pron: `Hayyatun` },
+      { id: `7-1-13`, grade: `7`, unit: `7-1`, unitName: `1. Ünite: Meslekler`, ar: `نَجَّارٌ`, tr: `Marangoz`, pron: `Neccarun` },
+      { id: `7-1-14`, grade: `7`, unit: `7-1`, unitName: `1. Ünite: Meslekler`, ar: `سَائِقٌ`, tr: `Şoför / Sürücü`, pron: `Saikun` },
+      { id: `7-1-15`, grade: `7`, unit: `7-1`, unitName: `1. Ünite: Meslekler`, ar: `مُدِيرٌ`, tr: `Müdür`, pron: `Müdirun` },
+      { id: `7-1-16`, grade: `7`, unit: `7-1`, unitName: `1. Ünite: Meslekler`, ar: `عَامِلٌ`, tr: `İşçi / Çalışan`, pron: `Amilun` },
+
+      { id: `7-2-9`, grade: `7`, unit: `7-2`, unitName: `2. Ünite: Alışveriş & Yiyecekler`, ar: `عِنَبٌ`, tr: `Üzüm`, pron: `İnebun` },
+      { id: `7-2-10`, grade: `7`, unit: `7-2`, unitName: `2. Ünite: Alışveriş & Yiyecekler`, ar: `بِطِّيخٌ`, tr: `Karpuz`, pron: `Bittihun` },
+      { id: `7-2-11`, grade: `7`, unit: `7-2`, unitName: `2. Ünite: Alışveriş & Yiyecekler`, ar: `لَحْمٌ`, tr: `Et`, pron: `Lahmun` },
+      { id: `7-2-12`, grade: `7`, unit: `7-2`, unitName: `2. Ünite: Alışveriş & Yiyecekler`, ar: `دَجَاجٌ`, tr: `Tavuk`, pron: `Decacun` },
+      { id: `7-2-13`, grade: `7`, unit: `7-2`, unitName: `2. Ünite: Alışveriş & Yiyecekler`, ar: `أَرُزٌّ`, tr: `Pirinç / Pilav`, pron: `Eruzzun` },
+      { id: `7-2-14`, grade: `7`, unit: `7-2`, unitName: `2. Ünite: Alışveriş & Yiyecekler`, ar: `جُبْنٌ`, tr: `Peynir`, pron: `Cübnun` },
+      { id: `7-2-15`, grade: `7`, unit: `7-2`, unitName: `2. Ünite: Alışveriş & Yiyecekler`, ar: `بَيْضٌ`, tr: `Yumurta`, pron: `Beydun` },
+      { id: `7-2-16`, grade: `7`, unit: `7-2`, unitName: `2. Ünite: Alışveriş & Yiyecekler`, ar: `سِعْرٌ`, tr: `Fiyat`, pron: `Si run` },
+
+      { id: `7-3-9`, grade: `7`, unit: `7-3`, unitName: `3. Ünite: Hava Durumu & Mevsimler`, ar: `غَيْمٌ`, tr: `Bulut`, pron: `Gaymun` },
+      { id: `7-3-10`, grade: `7`, unit: `7-3`, unitName: `3. Ünite: Hava Durumu & Mevsimler`, ar: `حَارٌّ`, tr: `Sıcak`, pron: `Harrun` },
+      { id: `7-3-11`, grade: `7`, unit: `7-3`, unitName: `3. Ünite: Hava Durumu & Mevsimler`, ar: `بَارِدٌ`, tr: `Soğuk`, pron: `Baridun` },
+      { id: `7-3-12`, grade: `7`, unit: `7-3`, unitName: `3. Ünite: Hava Durumu & Mevsimler`, ar: `مُعْتَدِلٌ`, tr: `Ilık / Muteber`, pron: `Mu tedilun` },
+      { id: `7-3-13`, grade: `7`, unit: `7-3`, unitName: `3. Ünite: Hava Durumu & Mevsimler`, ar: `سَمَاءٌ`, tr: `Gökyüzü`, pron: `Semaun` },
+      { id: `7-3-14`, grade: `7`, unit: `7-3`, unitName: `3. Ünite: Hava Durumu & Mevsimler`, ar: `أَرْضٌ`, tr: `Yeryüzü / Toprak`, pron: `Erdun` },
+      { id: `7-3-15`, grade: `7`, unit: `7-3`, unitName: `3. Ünite: Hava Durumu & Mevsimler`, ar: `بَحْرٌ`, tr: `Deniz`, pron: `Bahrun` },
+      { id: `7-3-16`, grade: `7`, unit: `7-3`, unitName: `3. Ünite: Hava Durumu & Mevsimler`, ar: `جَبَلٌ`, tr: `Dağ`, pron: `Cebelun` },
+
+      { id: `8-1-9`, grade: `8`, unit: `8-1`, unitName: `1. Ünite: Metin Çözümleme`, ar: `نَصٌّ`, tr: `Metin`, pron: `Nassun` },
+      { id: `8-1-10`, grade: `8`, unit: `8-1`, unitName: `1. Ünite: Metin Çözümleme`, ar: `فِقْرَةٌ`, tr: `Paragraf`, pron: `Fikratun` },
+      { id: `8-1-11`, grade: `8`, unit: `8-1`, unitName: `1. Ünite: Metin Çözümleme`, ar: `مَعْنًى`, tr: `Anlam / Mana`, pron: `Ma na` },
+      { id: `8-1-12`, grade: `8`, unit: `8-1`, unitName: `1. Ünite: Metin Çözümleme`, ar: `مِثَالٌ`, tr: `Örnek`, pron: `Misalun` },
+      { id: `8-1-13`, grade: `8`, unit: `8-1`, unitName: `1. Ünite: Metin Çözümleme`, ar: `تَدْرِيبٌ`, tr: `Alıştırma`, pron: `Tedribun` },
+      { id: `8-1-14`, grade: `8`, unit: `8-1`, unitName: `1. Ünite: Metin Çözümleme`, ar: `حِوَارٌ`, tr: `Diyalog / Sohbet`, pron: `Hivarun` },
+      { id: `8-1-15`, grade: `8`, unit: `8-1`, unitName: `1. Ünite: Metin Çözümleme`, ar: `عُنْوَانٌ`, tr: `Başlık`, pron: `Unvanun` },
+      { id: `8-1-16`, grade: `8`, unit: `8-1`, unitName: `1. Ünite: Metin Çözümleme`, ar: `خُلَاصَةٌ`, tr: `Özet`, pron: `Hulasatun` },
+
+      { id: `8-2-9`, grade: `8`, unit: `8-2`, unitName: `2. Ünite: Dilbilgisi Kavramları`, ar: `مَاضٍ`, tr: `Geçmiş zaman (Mazi)`, pron: `Madin` },
+      { id: `8-2-10`, grade: `8`, unit: `8-2`, unitName: `2. Ünite: Dilbilgisi Kavramları`, ar: `مُضَارِعٌ`, tr: `Şimdiki/Geniş zaman (Muzari)`, pron: `Mudariun` },
+      { id: `8-2-11`, grade: `8`, unit: `8-2`, unitName: `2. Ünite: Dilbilgisi Kavramları`, ar: `أَمْرٌ`, tr: `Emir kipi`, pron: `Emrun` },
+      { id: `8-2-12`, grade: `8`, unit: `8-2`, unitName: `2. Ünite: Dilbilgisi Kavramları`, ar: `مَعْرِفَةٌ`, tr: `Belirli isim (Marife)`, pron: `Marifetun` },
+      { id: `8-2-13`, grade: `8`, unit: `8-2`, unitName: `2. Ünite: Dilbilgisi Kavramları`, ar: `نَكِرَةٌ`, tr: `Belirsiz isim (Nekra)`, pron: `Nekiratun` },
+      { id: `8-2-14`, grade: `8`, unit: `8-2`, unitName: `2. Ünite: Dilbilgisi Kavramları`, ar: `ضَمِيرٌ`, tr: `Zamir`, pron: `Damirun` },
+      { id: `8-2-15`, grade: `8`, unit: `8-2`, unitName: `2. Ünite: Dilbilgisi Kavramları`, ar: `صِفَةٌ`, tr: `Sıfat`, pron: `Sifatun` },
+      { id: `8-2-16`, grade: `8`, unit: `8-2`, unitName: `2. Ünite: Dilbilgisi Kavramları`, ar: `مُضَافٌ`, tr: `Tamlanan (Mudaf)`, pron: `Mudafun` },
+
+      { id: `8-3-9`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `أَمَلٌ`, tr: `Umut`, pron: `Emelun` },
+      { id: `8-3-10`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `سَعَادَةٌ`, tr: `Mutluluk`, pron: `Saadetun` },
+      { id: `8-3-11`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `حِكْمَةٌ`, tr: `Hikmet`, pron: `Hikmetun` },
+      { id: `8-3-12`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `أَدَبٌ`, tr: `Edep / Edebiyat`, pron: `Edebun` },
+      { id: `8-3-13`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `أَخْلَاقٌ`, tr: `Ahlak`, pron: `Ahlakun` },
+      { id: `8-3-14`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `صَبْرٌ`, tr: `Sabır`, pron: `Sabrun` },
+      { id: `8-3-15`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `شُكْرٌ`, tr: `Şükür`, pron: `Şükrun` },
+      { id: `8-3-16`, grade: `8`, unit: `8-3`, unitName: `3. Ünite: Genel Tekrar`, ar: `عَدْلٌ`, tr: `Adalet`, pron: `Adlun` }
+
     ];
 
     // Portal sozluk.js Adapter
@@ -2895,6 +3008,36 @@
       appState.activePreset = ``;
       renderWordChips();
       renderWorksheetPreview();
+      saveState();
+    }
+
+    function fillTwoPagesWords(targetCount = 32) {
+      const pool = getAllWords();
+      const ordered = [];
+      const seen = new Set();
+
+      const pushUnique = (list) => {
+        for (let i = 0; i < list.length && ordered.length < targetCount; i++) {
+          const w = list[i];
+          if (!seen.has(w.id)) {
+            seen.add(w.id);
+            ordered.push(w);
+          }
+        }
+      };
+
+      // 1. Önce aktif sınıf ve ünitedeki kelimeler
+      pushUnique(pool.filter((w) => w.grade === appState.grade && w.unit === appState.unit));
+      // 2. Az gelirse aynı sınıftaki diğer ünitelerdeki kelimeler
+      pushUnique(pool.filter((w) => w.grade === appState.grade && w.unit !== appState.unit));
+      // 3. Hâlâ 32 kelimeden azsa diğer sınıf/özel kelimelerle tamamla
+      pushUnique(pool);
+
+      appState.selectedWordIds = ordered.map((w) => w.id);
+      appState.settings.maxWordsPerSection = Math.max(appState.settings.maxWordsPerSection || 32, ordered.length);
+      appState.activePreset = ``;
+      renderAll();
+      showStatusMessage(`${ordered.length} kelime seçildi (2 sayfalık düzen için hazır).`, false);
       saveState();
     }
 
