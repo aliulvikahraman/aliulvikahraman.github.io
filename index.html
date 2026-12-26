@@ -1181,8 +1181,8 @@
 
     @media (max-width: 640px) {
       .steps-grid-5 { grid-template-columns: repeat(2, 1fr); }
-      .quick-grade-item { width: 68px; height: 72px; }
-      .quick-grade-item .qg-num { font-size: 1.3rem; }
+      .quick-grade-item { width: 100%; height: auto; min-height: 92px; }
+      .quick-grade-item .qg-num { font-size: 1.5rem; }
     }
 
   
@@ -1542,6 +1542,19 @@
       .rotator-card {
         min-height: 265px;
       }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .hero { padding: 36px 0 32px; }
+      .hero-dict-search { flex-wrap: wrap; padding: 8px; gap: 8px; }
+      .hero-dict-search button { width: 100%; }
+      .tool-input-row { flex-direction: column; }
+      .tool-input-row .btn { width: 100%; }
+      .activity-panel { padding: 18px 14px; }
+      .rotator-card { padding: 20px 18px; }
+      .rotator-watermark { font-size: 3.8rem; opacity: 0.06; }
+      .quick-grade-bar .qg-watermark { font-size: 1.75rem; opacity: 0.11; right: 10px; bottom: 6px; }
     }
   </style>
 </head>
