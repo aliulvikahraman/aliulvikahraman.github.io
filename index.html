@@ -1831,6 +1831,128 @@
       .desk-widgets-grid { display: none !important; }
     }
 
+
+    /* HARFLER & YAZI ÇALIŞMALARI MERKEZİ + 5-6-7-8 SIRALI AKIŞ */
+    .letters-hub-section {
+      padding: 40px 0 26px;
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+    .letters-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .lh-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .lh-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07);
+    }
+    .lh-card.cyan { border-top: 4px solid var(--cyan); background: linear-gradient(180deg, #ECFAFD 0%, #FFFFFF 55%); }
+    .lh-card.teal { border-top: 4px solid #0F766E; background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 55%); }
+    .lh-card.amber { border-top: 4px solid #D97706; background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 55%); }
+    .lh-card.violet { border-top: 4px solid #7C3AED; background: linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 55%); }
+    .lh-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; color: var(--text); }
+    .lh-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.45; margin: 0; }
+    .lh-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      width: fit-content; margin-bottom: 6px;
+    }
+    .lh-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 800;
+      text-decoration: none; color: #FFFFFF; transition: filter 0.15s;
+    }
+    .lh-link:hover { filter: brightness(1.08); }
+
+    .mid-banner-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: 16px;
+      background: linear-gradient(115deg, #1649D8 0%, #1E3A8A 65%, #0F172A 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 10px 24px rgba(22, 73, 216, 0.16);
+    }
+    .mid-banner-bar-left strong { font-size: 1rem; display: block; margin-bottom: 2px; }
+    .mid-banner-bar-left span { font-size: 0.86rem; color: #CBD5E1; }
+    .mid-banner-bar-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .stacked-grade-block {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 96px;
+    }
+    .stacked-grade-block[data-g="5"] { border-top: 5px solid var(--cyan); }
+    .stacked-grade-block[data-g="6"] { border-top: 5px solid var(--coral); }
+    .stacked-grade-block[data-g="7"] { border-top: 5px solid var(--blue); }
+    .stacked-grade-block[data-g="8"] { border-top: 5px solid var(--gold); }
+
+    .sg-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sg-title-group { display: flex; align-items: center; gap: 14px; }
+    .sg-badge-num {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; font-weight: 800; color: #FFFFFF; flex-shrink: 0;
+    }
+    .sg-title-group h3 { font-size: 1.35rem; font-weight: 800; margin: 0; }
+    .sg-title-group p { font-size: 0.86rem; color: var(--muted); margin: 2px 0 0; }
+    .sg-ar-label { font-family: 'Amiri', serif; font-size: 1.5rem; font-weight: 700; opacity: 0.35; }
+
+    .sg-wheels-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .sg-wheels-label { font-size: 0.82rem; font-weight: 800; color: var(--text); margin-right: 6px; }
+    .sg-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    @media (max-width: 1020px) {
+      .letters-hub-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .letters-hub-grid { grid-template-columns: 1fr; }
+      .stacked-grade-block { padding: 18px 14px; }
+    }
+    @media print {
+      .letters-hub-section, .mid-banner-bar, .sg-wheels-row, .sg-filter-row { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1890,7 +2012,11 @@
 
       <div class="sidebar-group-title">Sınıf &amp; Akıllı Tahta</div>
       <a href="tahta-yarismasi.html" class="sidebar-link"><span>🎯 Tahta Yarışması</span></a>
-      <a href="#siniflar" class="sidebar-link"><span>📚 5–8. Sınıf Üniteleri</span></a>
+      <a href="#harf-merkezi" class="sidebar-link"><span>✍️ Harf Merkezi</span></a>
+      <a href="#sinif-5" class="sidebar-link"><span>5️⃣ 5. Sınıf (5A–5G)</span></a>
+      <a href="#sinif-6" class="sidebar-link"><span>6️⃣ 6. Sınıf (6A–6B)</span></a>
+      <a href="#sinif-7" class="sidebar-link"><span>7️⃣ 7. Sınıf (7A–7D)</span></a>
+      <a href="#sinif-8" class="sidebar-link"><span>8️⃣ 8. Sınıf Arapça</span></a>
       <a href="#ogrenci-araclari" class="sidebar-link"><span>🔖 İsim &amp; Kitap Ayracı</span></a>
     </aside>
     <div class="portal-content">
@@ -2150,6 +2276,66 @@
       </div>
     </section>
 
+    
+    <!-- HARFLER & YAZI ÇALIŞMALARI MERKEZİ (BİR ARADA) -->
+    <section id="harf-merkezi" class="letters-hub-section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 24px;">
+          <h2>Harfler &amp; Yazı Çalışmaları Merkezi</h2>
+          <p>Müstakil harf yazımı, birleştirme, başta–ortada–sonda harf halleri ve A4 çalışma kağıtları tek çatı altında.</p>
+        </div>
+
+        <div class="letters-hub-grid">
+          <article class="lh-card cyan">
+            <div>
+              <span class="lh-badge" style="background:#CFFAFE; color:#0E7490;">✍️ Adım 1 • Müstakil Hal</span>
+              <h3>Müstakil Harf Yazım Stüdyosu</h3>
+              <p>28 harfin yazılışını, kalem yönünü ve harekelerini animasyonla izleyip tuvalde çalışın.</p>
+            </div>
+            <a href="harf-studyosu.html" class="lh-link" style="background: var(--cyan);">Stüdyoyu Aç →</a>
+          </article>
+
+          <article class="lh-card teal">
+            <div>
+              <span class="lh-badge" style="background:#CCFBF1; color:#0F766E;">🧩 Adım 2 • Birleştirme</span>
+              <h3>Harf Birleştirme Atölyesi</h3>
+              <p>Ayrık harfleri tahtada birleştirin, sanal klavyeyle canlı deneyin ve kontrol edin.</p>
+            </div>
+            <a href="harf-birlestirme-atolyesi.html" class="lh-link" style="background: #0F766E;">Atölyeyi Aç →</a>
+          </article>
+
+          <article class="lh-card amber">
+            <div>
+              <span class="lh-badge" style="background:#FEF3C7; color:#B45309;">📝 Yeni • A4 Filigranlı</span>
+              <h3>Harf Halleri Çalışma Kağıdı</h3>
+              <p>Başta, ortada, sonda ve müstakil hallerle baskıya hazır A4 çalışma kağıdı.</p>
+            </div>
+            <a href="harf-halleri-calisma-kagidi.html" class="lh-link" style="background: #D97706;">Kağıdı Aç →</a>
+          </article>
+
+          <article class="lh-card violet">
+            <div>
+              <span class="lh-badge" style="background:#EDE9FE; color:#6D28D9;">📄 A4 &amp; Cevap Anahtarı</span>
+              <h3>Çalışma Kağıdı Üreticisi</h3>
+              <p>5–8. sınıf ünitelerinden seçilen kelimelerle noktalı çizim ve eşleştirme A4 kağıdı.</p>
+            </div>
+            <a href="calisma-kagidi-ureticisi.html" class="lh-link" style="background: #7C3AED;">Üreticiyi Aç →</a>
+          </article>
+        </div>
+
+        <div class="mid-banner-bar">
+          <div class="mid-banner-bar-left">
+            <strong>📖 Sesli Arapça–Türkçe Sözlük &amp; 🎯 Akıllı Tahta Yarışması</strong>
+            <span>5–8. sınıf ders kitaplarındaki tüm kelimeler, sesli telaffuz ve sınıf içi yarışma tek tıkla elinizin altında.</span>
+          </div>
+          <div class="mid-banner-bar-actions">
+            <a href="sozluk.html" class="btn" style="background: var(--coral); color:#FFFFFF; padding:10px 18px; font-size:0.88rem;">📖 Sözlüğü Aç</a>
+            <a href="tahta-yarismasi.html" class="btn" style="background: rgba(255,255,255,0.16); color:#FFFFFF; border:1px solid rgba(255,255,255,0.3); padding:10px 18px; font-size:0.88rem;">🎯 Tahta Yarışması</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="siniflar">
       <div class="container">
                 <div class="desk-widgets-grid" aria-label="Öğretmen Masası Hızlı Widgetlar">
@@ -2182,67 +2368,100 @@
           </div>
         </div>
 
-        <div class="section-head">
-          <h2>Sınıf Düzeyi Seçin</h2>
-          <p>Sınıf kartına tıklayarak o sınıfın şube öğrenci seçme çarklarına ve ünite bazlı Wordwall etkinliklerine ulaşabilirsiniz.</p>
+        
+        <div class="section-head" style="margin-top: 28px; margin-bottom: 24px;">
+          <h2>5'ten 8. Sınıfa Arapça Ders Akışı</h2>
+          <p>Aşağı indikçe her sınıf düzeyi kendi şube öğrenci seçme çarkları ve ünite etkinlikleriyle sıralı olarak yer alır.</p>
         </div>
 
-        <div class="grade-grid">
-          <div class="grade-card active" data-grade="5" onclick="selectGrade('5', this)">
-            <div class="grade-num bg-cyan">5</div>
-            <h3>5. Sınıf Arapça</h3>
-            <p>Merhaba, Sınıfım, Ailem ve 5A–5G öğrenci çarkları</p>
-          </div>
-
-          <div class="grade-card" data-grade="6" onclick="selectGrade('6', this)">
-            <div class="grade-num bg-coral">6</div>
-            <h3>6. Sınıf Arapça</h3>
-            <p>Akrabalarım, Haydi Okula, Sayılar ve 6A–6B çarkları</p>
-          </div>
-
-          <div class="grade-card" data-grade="7" onclick="selectGrade('7', this)">
-            <div class="grade-num bg-blue">7</div>
-            <h3>7. Sınıf Arapça</h3>
-            <p>Meslekler, Alışveriş, Hava Durumu ve 7A–7D çarkları</p>
-          </div>
-
-          <div class="grade-card" data-grade="8" onclick="selectGrade('8', this)">
-            <div class="grade-num bg-gold">8</div>
-            <h3>8. Sınıf Arapça</h3>
-            <p>Metin çözümleme, dilbilgisi ve genel tekrar etkinlikleri</p>
-          </div>
-        </div>
-
-        <div class="wheel-panel" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
-          <div>
-            <div class="wheel-title" style="margin-bottom:4px;">🧩 Sınıf İçi Tahta Etkinliği: Harf Birleştirme Atölyesi</div>
-            <div style="font-size:0.88rem; color:var(--muted);">Sözlükteki ayrık harfleri yansıtın, öğrenciler tahtada birleştirsin, "Birleştir" ile kontrol edin ve sanal klavyeyle canlı gösterim yapın.</div>
-          </div>
-          <a href="harf-birlestirme-atolyesi.html" class="wheel-btn" style="background:#0D9488;">
-            Harf Birleştirme Atölyesini Aç ▶
-          </a>
-        </div>
-
-        <!-- ŞUBE ÖĞRENCİ SEÇME ÇARKLARI -->
-        <div id="wheelPanel" class="wheel-panel">
-          <div class="wheel-title" id="wheelTitle">🎯 5. Sınıf Şube Öğrenci Seçme Çarkları</div>
-          <div id="wheelList" class="wheel-grid"></div>
-        </div>
-
-        <!-- ETKİNLİKLER PANELİ -->
-        <div id="etkinlikler" class="activity-panel">
-          <div class="panel-top">
-            <h3 id="panelTitle">5. Sınıf Etkinlikleri ve Materyalleri</h3>
-            <div class="filter-pills">
-              <button class="pill active" onclick="filterType('all', this)">Tümü</button>
-              <button class="pill" onclick="filterType('game', this)">Wordwall Oyunları</button>
-              <button class="pill" onclick="filterType('pdf', this)">Çalışma Kağıtları</button>
-              <button class="pill" onclick="filterType('video', this)">Video / Ses</button>
+        <!-- 5. SINIF -->
+        <div id="sinif-5" class="stacked-grade-block" data-g="5">
+          <div class="sg-header">
+            <div class="sg-title-group">
+              <div class="sg-badge-num bg-cyan">5</div>
+              <div>
+                <h3>5. Sınıf Arapça</h3>
+                <p>Merhaba, Sınıfım, Ailem ve 5/A–5/G şube öğrenci çarkları</p>
+              </div>
             </div>
+            <span class="sg-ar-label" style="color:var(--cyan);">الْخَامِسُ</span>
           </div>
-
-          <div id="activityList" class="activity-list"></div>
+          <div class="sg-wheels-row" id="wheels-5"></div>
+          <div class="sg-filter-row" id="filters-5">
+            <button type="button" class="pill active" onclick="filterStackedGrade('5','all',this)">Tümü</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('5','game',this)">Wordwall Oyunları</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('5','pdf',this)">Çalışma Kağıtları</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('5','video',this)">Video / Ses</button>
+          </div>
+          <div class="activity-list" id="acts-5"></div>
         </div>
+
+        <!-- 6. SINIF -->
+        <div id="sinif-6" class="stacked-grade-block" data-g="6">
+          <div class="sg-header">
+            <div class="sg-title-group">
+              <div class="sg-badge-num bg-coral">6</div>
+              <div>
+                <h3>6. Sınıf Arapça</h3>
+                <p>Akrabalarım, Haydi Okula, Sayılar ve 6/A–6/B şube çarkları</p>
+              </div>
+            </div>
+            <span class="sg-ar-label" style="color:var(--coral);">السَّادِسُ</span>
+          </div>
+          <div class="sg-wheels-row" id="wheels-6"></div>
+          <div class="sg-filter-row" id="filters-6">
+            <button type="button" class="pill active" onclick="filterStackedGrade('6','all',this)">Tümü</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('6','game',this)">Wordwall Oyunları</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('6','pdf',this)">Çalışma Kağıtları</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('6','video',this)">Video / Ses</button>
+          </div>
+          <div class="activity-list" id="acts-6"></div>
+        </div>
+
+        <!-- 7. SINIF -->
+        <div id="sinif-7" class="stacked-grade-block" data-g="7">
+          <div class="sg-header">
+            <div class="sg-title-group">
+              <div class="sg-badge-num bg-blue">7</div>
+              <div>
+                <h3>7. Sınıf Arapça</h3>
+                <p>Meslekler, Alışveriş, Hava Durumu ve 7/A–7/D şube çarkları</p>
+              </div>
+            </div>
+            <span class="sg-ar-label" style="color:var(--blue);">السَّابِعُ</span>
+          </div>
+          <div class="sg-wheels-row" id="wheels-7"></div>
+          <div class="sg-filter-row" id="filters-7">
+            <button type="button" class="pill active" onclick="filterStackedGrade('7','all',this)">Tümü</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('7','game',this)">Wordwall Oyunları</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('7','pdf',this)">Çalışma Kağıtları</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('7','video',this)">Video / Ses</button>
+          </div>
+          <div class="activity-list" id="acts-7"></div>
+        </div>
+
+        <!-- 8. SINIF -->
+        <div id="sinif-8" class="stacked-grade-block" data-g="8">
+          <div class="sg-header">
+            <div class="sg-title-group">
+              <div class="sg-badge-num bg-gold">8</div>
+              <div>
+                <h3>8. Sınıf Arapça</h3>
+                <p>Metin çözümleme, dilbilgisi ve genel tekrar etkinlikleri</p>
+              </div>
+            </div>
+            <span class="sg-ar-label" style="color:var(--gold);">الثَّامِنُ</span>
+          </div>
+          <div class="sg-wheels-row" id="wheels-8"></div>
+          <div class="sg-filter-row" id="filters-8">
+            <button type="button" class="pill active" onclick="filterStackedGrade('8','all',this)">Tümü</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('8','game',this)">Wordwall Oyunları</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('8','pdf',this)">Çalışma Kağıtları</button>
+            <button type="button" class="pill" onclick="filterStackedGrade('8','video',this)">Video / Ses</button>
+          </div>
+          <div class="activity-list" id="acts-8"></div>
+        </div>
+
       </div>
     </section>
 
@@ -2557,8 +2776,78 @@
       }).join('');
     }
 
-    renderWheels();
-    renderActivities();
+    
+    // 5 -> 6 -> 7 -> 8 SIRALI BLOK RENDER
+    const stackedFilters = { '5': 'all', '6': 'all', '7': 'all', '8': 'all' };
+
+    function renderStackedAll() {
+      const typeMeta = {
+        game: { label: 'Wordwall Oyunu', cls: 'tag-game', btn: 'Oyunu Aç' },
+        pdf: { label: 'Çalışma Kağıdı', cls: 'tag-pdf', btn: 'Materyali İncele' },
+        video: { label: 'Video / Ses', cls: 'tag-video', btn: 'İçeriği Aç' }
+      };
+      const allData = (typeof activities !== 'undefined' && Array.isArray(activities)) ? activities : [];
+
+      ['5', '6', '7', '8'].forEach(g => {
+        // Wheels
+        const wEl = document.getElementById('wheels-' + g);
+        if (wEl) {
+          const wheels = (typeof subeCarklari !== 'undefined' && subeCarklari && subeCarklari[g]) ? subeCarklari[g] : [];
+          if (Array.isArray(wheels) && wheels.length > 0) {
+            wEl.style.display = 'flex';
+            wEl.innerHTML = `<span class="sg-wheels-label">🎯 ${g}. Sınıf Çarkları:</span>` +
+              wheels.map(w => `<a href="${w.url}" target="_blank" rel="noopener" class="wheel-btn" style="padding:7px 14px; font-size:0.86rem;">${w.sube} <span>▶</span></a>`).join('');
+          } else {
+            wEl.style.display = 'none';
+          }
+        }
+        // Activities
+        const aEl = document.getElementById('acts-' + g);
+        if (aEl) {
+          const fType = stackedFilters[g] || 'all';
+          const filtered = allData.filter(item => item.grade === g && (fType === 'all' || item.type === fType));
+          if (filtered.length === 0) {
+            aEl.innerHTML = `<p style="color:#64748B; font-size:0.9rem;">Bu sınıf ve kategori için yakında yeni içerikler eklenecektir.</p>`;
+          } else {
+            aEl.innerHTML = filtered.map(item => {
+              const meta = typeMeta[item.type] || typeMeta.game;
+              return `
+                <article class="activity-item">
+                  <div>
+                    <div class="tag-row">
+                      <span class="tag ${meta.cls}">${meta.label}</span>
+                      <span class="unit-label">${item.unit}</span>
+                    </div>
+                    <h4>${item.title}</h4>
+                    <p>${item.desc}</p>
+                  </div>
+                  <a href="${item.url}" target="_blank" rel="noopener" class="item-link">${meta.btn} →</a>
+                </article>
+              `;
+            }).join('');
+          }
+        }
+      });
+    }
+
+    function filterStackedGrade(grade, type, btn) {
+      stackedFilters[grade] = type;
+      const row = document.getElementById('filters-' + grade);
+      if (row) row.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderStackedAll();
+    }
+
+    function jumpToGrade(grade) {
+      document.querySelectorAll('.quick-grade-item').forEach(q => {
+        q.classList.toggle('active', q.getAttribute('data-qg') === grade);
+      });
+      const target = document.getElementById('sinif-' + grade);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    renderStackedAll();
+
 
     const isimSozlugu = {
       "ali": "علي", "ulvi": "علوي", "ahmet": "أحمد", "mehmet": "محمد", "muhammed": "محمد",
