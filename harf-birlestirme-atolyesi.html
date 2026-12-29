@@ -6,42 +6,297 @@
   <title>5. Sınıf Harf Birleştirme Atölyesi | AUK Arapça Portalı</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
-    :root { --primary: #1649D8; --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --radius: 16px; }
+    :root {
+      --primary: #1649D8;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    .top-ribbon { height: 5px; background: linear-gradient(90deg, #1649D8 0%, #F25C38 35%, #F59E0B 68%, #06B6D4 100%); }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; }
-    .brand-badge { background: var(--primary); color: #fff; padding: 7px 10px; border-radius: 10px; font-size: 0.9rem; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, #1649D8 0%, #F25C38 35%, #F59E0B 68%, #06B6D4 100%);
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
     .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-nav { text-decoration: none; color: var(--text); background: #fff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; }
+    .btn-nav {
+      text-decoration: none;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
     .btn-nav.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    main { max-width: 920px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-    select, button { font-family: inherit; font-size: 0.9rem; font-weight: 700; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; }
+    main {
+      max-width: 1020px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    select, button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
     button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .progress-pill { background: #eef3ff; color: var(--primary); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; }
-    .word-stage { text-align: center; padding: 28px 16px; border: 2px dashed var(--border); border-radius: 16px; margin-bottom: 20px; background: #fcfdff; }
-    .unit-tag { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
-    .ar-word { font-size: 3.6rem; font-weight: 700; direction: rtl; color: var(--primary); margin-bottom: 8px; }
-    .tr-meaning { font-size: 1.25rem; font-weight: 700; margin-bottom: 18px; }
-    .parts-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; direction: rtl; }
-    .part-box { min-width: 66px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: #fff; font-size: 1.65rem; font-weight: 700; color: var(--text); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); background: #fff; }
+    button.active { background: #eef3ff; color: var(--primary); border-color: #b6c8ff; }
+    .pill {
+      background: #eef3ff;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+    .pill.score {
+      background: #ecfdf5;
+      color: var(--ok);
+    }
+    .word-stage {
+      text-align: center;
+      padding: 22px 16px;
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      background: #fcfdff;
+    }
+    .stage-meta {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .unit-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .parts-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      direction: rtl;
+      margin-bottom: 14px;
+    }
+    .part-box {
+      min-width: 68px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .student-attempt-box {
+      max-width: 660px;
+      margin: 0 auto 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: rtl;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .student-attempt-placeholder {
+      direction: ltr;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .check-badge {
+      display: none;
+      max-width: 660px;
+      margin: 0 auto 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .check-badge.ok { display: block; background: #ecfdf5; color: var(--ok); border: 1px solid #a7f3d0; }
+    .check-badge.warn { display: block; background: #fffbeb; color: var(--warn); border: 1px solid #fde68a; }
+    .result-panel {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #f1f5ff;
+      border: 1px solid #c7d6ff;
+      display: none;
+    }
+    .result-panel.visible { display: block; }
+    .ar-word {
+      font-size: 3.1rem;
+      font-weight: 700;
+      direction: rtl;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+    .tr-meaning {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .forms-strip {
+      display: none;
+      max-width: 660px;
+      margin: 0 auto 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    .forms-strip.open { display: block; }
+    .keyboard-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 8px;
+    }
+    .keyboard-drawer.open { display: block; }
+    .kb-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: 6px;
+      direction: rtl;
+      margin-bottom: 10px;
+    }
+    .kb-key {
+      padding: 10px 4px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .kb-key:hover { background: #eef3ff; border-color: #b6c8ff; }
+    .kb-marks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      direction: rtl;
+    }
+    .kb-mark {
+      padding: 7px 11px;
+      font-size: 1.15rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
   </style>
 </head>
 <body>
   <div class="top-ribbon"></div>
   <header>
-    <a href="index.html" class="brand"><span class="brand-badge">AUK</span><span>5. Sınıf Harf Birleştirme Atölyesi</span></a>
+    <a href="index.html" class="brand">
+      <span class="brand-badge">AUK</span>
+      <span>5. Sınıf Harf Birleştirme Atölyesi</span>
+    </a>
     <div class="nav-actions">
       <a href="harf-studyosu.html" class="btn-nav">✍️ Harf Stüdyosu</a>
       <a href="sozluk.html" class="btn-nav">📖 Sözlük</a>
       <a href="index.html" class="btn-nav primary">← Ana Portal</a>
     </div>
   </header>
+
   <main>
     <div class="card">
       <div class="toolbar">
@@ -55,54 +310,260 @@
             <option value="5. Ünite">5. Ünite</option>
             <option value="6. Ünite">6. Ünite</option>
           </select>
-          <span class="progress-pill" id="progressPill">0 / 63</span>
+          <span class="pill" id="progressPill">1 / 63 (Tekrarsız Tur)</span>
+          <span class="pill score" id="scorePill">Doğru: 0</span>
         </div>
-        <button id="resetDeckBtn">Desteyi Sıfırla</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="lockResultBtn">Sonucu Kilitle: Kapalı</button>
+          <button id="resetDeckBtn">Desteyi Sıfırla</button>
+        </div>
       </div>
+
       <div class="word-stage">
-        <div class="unit-tag" id="unitTag">1. Ünite</div>
-        <div class="ar-word" id="arWord">مَرْحَبًا</div>
-        <div class="tr-meaning" id="trMeaning">Merhaba</div>
+        <div class="stage-meta">
+          <span class="unit-tag" id="unitTag">1. Ünite</span>
+          <button id="meaningHintBtn" style="padding:4px 10px;font-size:0.78rem;">Anlam İpucu</button>
+        </div>
         <div class="parts-row" id="partsRow"></div>
+
+        <div class="student-attempt-box" id="attemptBox">
+          <span class="student-attempt-placeholder">Öğrenci denemesi burada görünür (Sanal Klavye ile birleştir)</span>
+        </div>
+
+        <div class="check-badge" id="checkBadge"></div>
+
+        <div class="result-panel" id="resultPanel">
+          <div class="ar-word" id="arWord">مَرْحَبًا</div>
+          <div class="tr-meaning" id="trMeaning">Merhaba</div>
+        </div>
       </div>
+
       <div class="actions">
+        <button id="checkAttemptBtn">Kontrol Et</button>
+        <button id="toggleResultBtn">Sonucu Göster</button>
+        <button id="toggleFormsBtn">Harf İpuçları</button>
+        <button id="toggleKeyboardBtn" class="active">⌨️ Sanal Klavye</button>
         <button id="togglePartsBtn">Hece / Harfleri Gizle</button>
         <button id="nextWordBtn" class="primary">Sıradaki Kelime ▶</button>
       </div>
+
+      <div class="forms-strip" id="formsStrip">
+        Kısa ipucu: Elif/Dal/Zel/Ra/Ze/Vav (ا د ذ ر ز و) kendinden sonrakine bitişmez; <strong>ة</strong> sondadır.
+        <a href="harf-studyosu.html" style="margin-left:8px;color:var(--primary);font-weight:700;">Harf Stüdyosunda Yazımı Aç →</a>
+      </div>
+
+      <div class="keyboard-drawer open" id="keyboardDrawer">
+        <div class="kb-top">
+          <span style="font-size:0.85rem;font-weight:700;color:var(--muted);">Arapça Sanal Klavye (Tahta Denemesi)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="spaceKeyBtn">Boşluk</button>
+            <button id="backspaceBtn">⌫ Geri Al</button>
+            <button id="clearAttemptBtn">Temizle</button>
+          </div>
+        </div>
+        <div class="kb-grid" id="kbGrid"></div>
+        <div class="kb-marks" id="kbMarks"></div>
+      </div>
     </div>
   </main>
+
   <footer>© 2026 Ali Ulvi Kahraman · AUK Eğitim Portalı</footer>
+
   <script>
     const WORDS = [{"ar": "مَرْحَبًا", "tr": "Merhaba", "unit": "1. Ünite", "parts": ["مَـ", "رْ", "حَـ", "بًـ", "ا"]}, {"ar": "أَهْلًا", "tr": "Hoş geldin", "unit": "1. Ünite", "parts": ["أَ", "هْـ", "لًـ", "ا"]}, {"ar": "سَلَامٌ", "tr": "Selam", "unit": "1. Ünite", "parts": ["سَـ", "لَا", "مٌ"]}, {"ar": "اِسْمِي", "tr": "Adım", "unit": "1. Ünite", "parts": ["اِ", "سْـ", "مِـ", "ي"]}, {"ar": "مُعَلِّمٌ", "tr": "Öğretmen (erkek)", "unit": "1. Ünite", "parts": ["مُـ", "عَـ", "لِّـ", "مٌ"]}, {"ar": "مُعَلِّمَةٌ", "tr": "Öğretmen (kadın)", "unit": "1. Ünite", "parts": ["مُـ", "عَـ", "لِّـ", "مَـ", "ةٌ"]}, {"ar": "طَالِبٌ", "tr": "Öğrenci (erkek)", "unit": "1. Ünite", "parts": ["طَـ", "ا", "لِـ", "بٌ"]}, {"ar": "طَالِبَةٌ", "tr": "Öğrenci (kadın)", "unit": "1. Ünite", "parts": ["طَـ", "ا", "لِـ", "بَـ", "ةٌ"]}, {"ar": "صَدِيقٌ", "tr": "Arkadaş", "unit": "1. Ünite", "parts": ["صَـ", "دِيـ", "قٌ"]}, {"ar": "شُكْرًا", "tr": "Teşekkürler", "unit": "1. Ünite", "parts": ["شُـ", "كْـ", "رً", "ا"]}, {"ar": "مَدْرَسَةٌ", "tr": "Okul", "unit": "2. Ünite", "parts": ["مَـ", "دْ", "رَ", "سَـ", "ةٌ"]}, {"ar": "صَفٌّ", "tr": "Sınıf", "unit": "2. Ünite", "parts": ["صَـ", "فٌّ"]}, {"ar": "كِتَابٌ", "tr": "Kitap", "unit": "2. Ünite", "parts": ["كِـ", "تَـ", "ا", "بٌ"]}, {"ar": "دَفْتَرٌ", "tr": "Defter", "unit": "2. Ünite", "parts": ["دَ", "فْـ", "تَـ", "رٌ"]}, {"ar": "قَلَمٌ", "tr": "Kalem", "unit": "2. Ünite", "parts": ["قَـ", "لَـ", "مٌ"]}, {"ar": "حَقِيبَةٌ", "tr": "Çanta", "unit": "2. Ünite", "parts": ["حَـ", "قِيـ", "بَـ", "ةٌ"]}, {"ar": "مِمْحَاةٌ", "tr": "Silgi", "unit": "2. Ünite", "parts": ["مِـ", "مْـ", "حَـ", "ا", "ةٌ"]}, {"ar": "مِسْطَرَةٌ", "tr": "Cetvel", "unit": "2. Ünite", "parts": ["مِـ", "سْـ", "طَـ", "رَ", "ةٌ"]}, {"ar": "سَبُّورَةٌ", "tr": "Yazı tahtası", "unit": "2. Ünite", "parts": ["سَـ", "بُّـ", "و", "رَ", "ةٌ"]}, {"ar": "كُرْسِيٌّ", "tr": "Sandalye", "unit": "2. Ünite", "parts": ["كُـ", "رْ", "سِـ", "يٌّ"]}, {"ar": "مَكْتَبٌ", "tr": "Masa / Sıra", "unit": "2. Ünite", "parts": ["مَـ", "كْـ", "تَـ", "بٌ"]}, {"ar": "بَابٌ", "tr": "Kapı", "unit": "2. Ünite", "parts": ["بَـ", "ا", "بٌ"]}, {"ar": "نَافِذَةٌ", "tr": "Pencere", "unit": "2. Ünite", "parts": ["نَـ", "ا", "فِـ", "ذَ", "ةٌ"]}, {"ar": "مَكْتَبَةٌ", "tr": "Kütüphane", "unit": "2. Ünite", "parts": ["مَـ", "كْـ", "تَـ", "بَـ", "ةٌ"]}, {"ar": "أَبٌ", "tr": "Baba", "unit": "3. Ünite", "parts": ["أَ", "بٌ"]}, {"ar": "أُمٌّ", "tr": "Anne", "unit": "3. Ünite", "parts": ["أُ", "مٌّ"]}, {"ar": "أَخٌ", "tr": "Erkek kardeş", "unit": "3. Ünite", "parts": ["أَ", "خٌ"]}, {"ar": "أُخْتٌ", "tr": "Kız kardeş", "unit": "3. Ünite", "parts": ["أُ", "خْـ", "تٌ"]}, {"ar": "جَدٌّ", "tr": "Dede", "unit": "3. Ünite", "parts": ["جَـ", "دٌّ"]}, {"ar": "جَدَّةٌ", "tr": "Nine", "unit": "3. Ünite", "parts": ["جَـ", "دَّ", "ةٌ"]}, {"ar": "بَيْتٌ", "tr": "Ev", "unit": "3. Ünite", "parts": ["بَـ", "يْـ", "تٌ"]}, {"ar": "غُرْفَةٌ", "tr": "Oda", "unit": "3. Ünite", "parts": ["غُـ", "رْ", "فَـ", "ةٌ"]}, {"ar": "مَطْبَخٌ", "tr": "Mutfak", "unit": "3. Ünite", "parts": ["مَـ", "طْـ", "بَـ", "خٌ"]}, {"ar": "حَمَّامٌ", "tr": "Banyo", "unit": "3. Ünite", "parts": ["حَـ", "مَّـ", "ا", "مٌ"]}, {"ar": "سَرِيرٌ", "tr": "Yatak", "unit": "3. Ünite", "parts": ["سَـ", "رِيـ", "رٌ"]}, {"ar": "أَحْمَرُ", "tr": "Kırmızı", "unit": "4. Ünite", "parts": ["أَ", "حْـ", "مَـ", "رُ"]}, {"ar": "أَزْرَقُ", "tr": "Mavi", "unit": "4. Ünite", "parts": ["أَ", "زْ", "رَ", "قُ"]}, {"ar": "أَخْضَرُ", "tr": "Yeşil", "unit": "4. Ünite", "parts": ["أَ", "خْـ", "ضَـ", "رُ"]}, {"ar": "أَصْفَرُ", "tr": "Sarı", "unit": "4. Ünite", "parts": ["أَ", "صْـ", "فَـ", "رُ"]}, {"ar": "أَبْيَضُ", "tr": "Beyaz", "unit": "4. Ünite", "parts": ["أَ", "بْـ", "يَـ", "ضُ"]}, {"ar": "أَسْوَدُ", "tr": "Siyah", "unit": "4. Ünite", "parts": ["أَ", "سْـ", "و", "دُ"]}, {"ar": "وَاحِدٌ", "tr": "Bir", "unit": "4. Ünite", "parts": ["و", "ا", "حِـ", "دٌ"]}, {"ar": "اِثْنَانِ", "tr": "İki", "unit": "4. Ünite", "parts": ["اِ", "ثْـ", "نَـ", "ا", "نِ"]}, {"ar": "ثَلَاثَةٌ", "tr": "Üç", "unit": "4. Ünite", "parts": ["ثَـ", "لَا", "ثَـ", "ةٌ"]}, {"ar": "أَرْبَعَةٌ", "tr": "Dört", "unit": "4. Ünite", "parts": ["أَ", "رْ", "بَـ", "عَـ", "ةٌ"]}, {"ar": "خَمْسَةٌ", "tr": "Beş", "unit": "4. Ünite", "parts": ["خَـ", "مْـ", "سَـ", "ةٌ"]}, {"ar": "خُبْزٌ", "tr": "Ekmek", "unit": "5. Ünite", "parts": ["خُـ", "بْـ", "زٌ"]}, {"ar": "مَاءٌ", "tr": "Su", "unit": "5. Ünite", "parts": ["مَـ", "ا", "ءٌ"]}, {"ar": "حَلِيبٌ", "tr": "Süt", "unit": "5. Ünite", "parts": ["حَـ", "لِيـ", "بٌ"]}, {"ar": "شَايٌ", "tr": "Çay", "unit": "5. Ünite", "parts": ["شَـ", "ا", "يٌ"]}, {"ar": "تُفَّاحٌ", "tr": "Elma", "unit": "5. Ünite", "parts": ["تُـ", "فَّـ", "ا", "حٌ"]}, {"ar": "مَوْزٌ", "tr": "Muz", "unit": "5. Ünite", "parts": ["مَـ", "و", "زٌ"]}, {"ar": "عِنَبٌ", "tr": "Üzüm", "unit": "5. Ünite", "parts": ["عِـ", "نَـ", "بٌ"]}, {"ar": "جُبْنٌ", "tr": "Peynir", "unit": "5. Ünite", "parts": ["جُـ", "بْـ", "نٌ"]}, {"ar": "بَيْضٌ", "tr": "Yumurta", "unit": "5. Ünite", "parts": ["بَـ", "يْـ", "ضٌ"]}, {"ar": "عَسَلٌ", "tr": "Bal", "unit": "5. Ünite", "parts": ["عَـ", "سَـ", "لٌ"]}, {"ar": "شَمْسٌ", "tr": "Güneş", "unit": "6. Ünite", "parts": ["شَـ", "مْـ", "سٌ"]}, {"ar": "قَمَرٌ", "tr": "Ay", "unit": "6. Ünite", "parts": ["قَـ", "مَـ", "رٌ"]}, {"ar": "نَجْمٌ", "tr": "Yıldız", "unit": "6. Ünite", "parts": ["نَـ", "جْـ", "مٌ"]}, {"ar": "شَجَرَةٌ", "tr": "Ağaç", "unit": "6. Ünite", "parts": ["شَـ", "جَـ", "رَ", "ةٌ"]}, {"ar": "زَهْرَةٌ", "tr": "Çiçek", "unit": "6. Ünite", "parts": ["زَ", "هْـ", "رَ", "ةٌ"]}, {"ar": "يَوْمٌ", "tr": "Gün", "unit": "6. Ünite", "parts": ["يَـ", "و", "مٌ"]}, {"ar": "سَاعَةٌ", "tr": "Saat", "unit": "6. Ünite", "parts": ["سَـ", "ا", "عَـ", "ةٌ"]}];
-    let currentUnit = "ALL", deck = [], history = [], pointer = -1, showParts = true;
-    function shuffle(arr) { const c = arr.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
-    function getPool() { return currentUnit === "ALL" ? WORDS : WORDS.filter(w => w.unit === currentUnit); }
-    function buildDeck() { deck = shuffle(getPool()); history = []; pointer = -1; nextWord(); }
-    function nextWord() {
-      if (pointer < history.length - 1) { pointer++; renderWord(history[pointer]); return; }
-      if (deck.length === 0) deck = shuffle(getPool());
-      const word = deck.pop(); history.push(word); pointer = history.length - 1; renderWord(word);
+    const LETTERS = [
+      "ا","أ","إ","آ","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي","ى","ة","ء","ؤ","ئ","لا"
+    ];
+    const MARKS = [
+      { label: "Fetha (ـَ)", ch: "\u064E" },
+      { label: "Kesre (ـِ)", ch: "\u0650" },
+      { label: "Damme (ـُ)", ch: "\u064F" },
+      { label: "Sükûn (ـْ)", ch: "\u0652" },
+      { label: "Şedde (ـّ)", ch: "\u0651" },
+      { label: "Tenvin -an (ـً)", ch: "\u064B" },
+      { label: "Tenvin -un (ـٌ)", ch: "\u064C" },
+      { label: "Tenvin -in (ـٍ)", ch: "\u064D" }
+    ];
+
+    let currentUnit = "ALL", deck = [], history = [], pointer = -1;
+    let showParts = true, showResult = false, lockResult = false, showMeaningHint = false;
+    let attemptText = "", correctCount = 0, currentWord = null;
+
+    function stripDiacritics(str) {
+      return str
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .replace(/\s+/g, "")
+        .trim();
     }
+
+    function shuffle(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function getPool() {
+      return currentUnit === "ALL" ? WORDS : WORDS.filter(w => w.unit === currentUnit);
+    }
+
+    function renderAttempt() {
+      const box = document.getElementById("attemptBox");
+      if (!attemptText) {
+        box.innerHTML = '<span class="student-attempt-placeholder">Öğrenci denemesi burada görünür (Sanal Klavye ile birleştir)</span>';
+      } else {
+        box.textContent = attemptText;
+      }
+    }
+
+    function clearCheckBadge() {
+      const b = document.getElementById("checkBadge");
+      b.className = "check-badge";
+      b.textContent = "";
+    }
+
+    function syncResultVisibility() {
+      const panel = document.getElementById("resultPanel");
+      const btn = document.getElementById("toggleResultBtn");
+      panel.classList.toggle("visible", showResult);
+      btn.textContent = showResult ? "Sonucu Gizle" : "Sonucu Göster";
+      btn.classList.toggle("active", showResult);
+    }
+
+    function buildDeck() {
+      deck = shuffle(getPool());
+      history = [];
+      pointer = -1;
+      nextWord();
+    }
+
+    function nextWord() {
+      if (pointer < history.length - 1) {
+        pointer++;
+        renderWord(history[pointer]);
+        return;
+      }
+      if (deck.length === 0) deck = shuffle(getPool());
+      const word = deck.pop();
+      history.push(word);
+      pointer = history.length - 1;
+      renderWord(word);
+    }
+
     function renderWord(word) {
+      currentWord = word;
       const poolSize = getPool().length;
       const seenInCycle = ((history.length - 1) % poolSize) + 1;
-      document.getElementById("unitTag").textContent = word.unit;
+      document.getElementById("unitTag").textContent = showMeaningHint
+        ? `${word.unit} · İpucu: ${word.tr}`
+        : word.unit;
       document.getElementById("arWord").textContent = word.ar;
       document.getElementById("trMeaning").textContent = word.tr;
       document.getElementById("progressPill").textContent = `${seenInCycle} / ${poolSize} (Tekrarsız Tur)`;
+
       const partsRow = document.getElementById("partsRow");
       partsRow.innerHTML = "";
       partsRow.style.display = showParts ? "flex" : "none";
-      word.parts.forEach(p => { const d = document.createElement("div"); d.className = "part-box"; d.textContent = p; partsRow.appendChild(d); });
+      word.parts.forEach(p => {
+        const d = document.createElement("div");
+        d.className = "part-box";
+        d.textContent = p;
+        partsRow.appendChild(d);
+      });
+
+      attemptText = "";
+      renderAttempt();
+      clearCheckBadge();
+      if (!lockResult) showResult = false;
+      syncResultVisibility();
     }
+
+    function initKeyboard() {
+      const grid = document.getElementById("kbGrid");
+      LETTERS.forEach(ch => {
+        const b = document.createElement("button");
+        b.className = "kb-key";
+        b.textContent = ch;
+        b.addEventListener("click", () => { attemptText += ch; renderAttempt(); });
+        grid.appendChild(b);
+      });
+
+      const marks = document.getElementById("kbMarks");
+      MARKS.forEach(m => {
+        const b = document.createElement("button");
+        b.className = "kb-mark";
+        b.textContent = m.label;
+        b.addEventListener("click", () => { attemptText += m.ch; renderAttempt(); });
+        marks.appendChild(b);
+      });
+    }
+
+    document.getElementById("checkAttemptBtn").addEventListener("click", () => {
+      if (!currentWord) return;
+      const target = stripDiacritics(currentWord.ar);
+      const user = stripDiacritics(attemptText);
+      const badge = document.getElementById("checkBadge");
+      if (!user) {
+        badge.className = "check-badge warn";
+        badge.textContent = "Önce sanal klavyeden harfleri birleştir.";
+        return;
+      }
+      if (user === target) {
+        correctCount++;
+        document.getElementById("scorePill").textContent = `Doğru: ${correctCount}`;
+        badge.className = "check-badge ok";
+        badge.textContent = "Harika! Harf sırası doğru (hareke farkı olabilir).";
+        showResult = true;
+        syncResultVisibility();
+      } else {
+        badge.className = "check-badge warn";
+        badge.textContent = "Tekrar deneyelim; harf sırasını veya bitişmeyen harfleri kontrol et.";
+      }
+    });
+
+    document.getElementById("meaningHintBtn").addEventListener("click", (e) => {
+      showMeaningHint = !showMeaningHint;
+      e.target.classList.toggle("active", showMeaningHint);
+      if (currentWord) {
+        document.getElementById("unitTag").textContent = showMeaningHint
+          ? `${currentWord.unit} · İpucu: ${currentWord.tr}`
+          : currentWord.unit;
+      }
+    });
+
+    document.getElementById("toggleFormsBtn").addEventListener("click", (e) => {
+      const open = document.getElementById("formsStrip").classList.toggle("open");
+      e.target.classList.toggle("active", open);
+    });
+
     document.getElementById("unitFilter").addEventListener("change", (e) => { currentUnit = e.target.value; buildDeck(); });
     document.getElementById("nextWordBtn").addEventListener("click", nextWord);
-    document.getElementById("resetDeckBtn").addEventListener("click", buildDeck);
+    document.getElementById("resetDeckBtn").addEventListener("click", () => { correctCount = 0; document.getElementById("scorePill").textContent = "Doğru: 0"; buildDeck(); });
+    document.getElementById("toggleResultBtn").addEventListener("click", () => { showResult = !showResult; syncResultVisibility(); });
+    document.getElementById("lockResultBtn").addEventListener("click", (e) => {
+      lockResult = !lockResult;
+      e.target.textContent = lockResult ? "Sonucu Kilitle: Açık" : "Sonucu Kilitle: Kapalı";
+      e.target.classList.toggle("active", lockResult);
+    });
+    document.getElementById("toggleKeyboardBtn").addEventListener("click", (e) => {
+      const open = document.getElementById("keyboardDrawer").classList.toggle("open");
+      e.target.classList.toggle("active", open);
+    });
     document.getElementById("togglePartsBtn").addEventListener("click", (e) => {
       showParts = !showParts;
       e.target.textContent = showParts ? "Hece / Harfleri Gizle" : "Hece / Harfleri Göster";
       document.getElementById("partsRow").style.display = showParts ? "flex" : "none";
     });
+    document.getElementById("spaceKeyBtn").addEventListener("click", () => { attemptText += " "; renderAttempt(); });
+    document.getElementById("backspaceBtn").addEventListener("click", () => { const c = Array.from(attemptText); c.pop(); attemptText = c.join(""); renderAttempt(); });
+    document.getElementById("clearAttemptBtn").addEventListener("click", () => { attemptText = ""; renderAttempt(); clearCheckBadge(); });
+
+    initKeyboard();
     buildDeck();
   </script>
 </body>
