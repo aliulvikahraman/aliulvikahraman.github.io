@@ -199,12 +199,71 @@
       font-size: 1.35rem;
       font-weight: 700;
     }
+    .form-cell {
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+    .form-cell:hover {
+      border-color: var(--primary);
+      background: #eef3ff;
+      transform: translateY(-1px);
+    }
+    .form-cell.selected {
+      border: 2px solid var(--primary);
+      background: #dbeafe;
+      color: var(--primary);
+      box-shadow: 0 4px 10px rgba(22, 73, 216, 0.16);
+    }
+    .form-cell.selected span {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .form-card.has-selection .form-cell:not(.selected) {
+      opacity: 0.36;
+    }
     .form-cell span {
       font-size: 0.62rem;
       font-weight: 700;
       color: var(--muted);
       direction: ltr;
       line-height: 1;
+    }
+    .selected-preview-bar {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #eef3ff;
+      border: 1px solid #c7d6ff;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .selected-preview-bar.has-items {
+      display: flex;
+    }
+    .selected-preview-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .selected-chip {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      direction: rtl;
     }
     .student-attempt-box {
       max-width: 660px;
@@ -380,6 +439,11 @@
             <span style="font-size:0.78rem;color:var(--muted);line-height:1.4;">Tek kutuda tek form · ا د ذ ر ز و kendinden sonrakine bitişmez</span>
           </div>
           <div class="forms-grid" id="formsGrid"></div>
+          <div class="selected-preview-bar" id="selectedPreviewBar">
+            <span class="selected-preview-label">Seçtiğin Haller:</span>
+            <div id="selectedPreviewChips" style="display:flex;gap:8px;flex-wrap:wrap;direction:rtl;"></div>
+            <button id="clearFormSelectionsBtn" type="button" style="padding:5px 10px;font-size:0.76rem;margin-left:6px;">Seçimleri Temizle</button>
+          </div>
         </div>
       </section>
 
@@ -528,7 +592,27 @@
       btn.classList.toggle("active", showResult);
     }
 
+    let selectedForms = {};
+
+    function updateSelectedPreview(word) {
+      const bar = document.getElementById("selectedPreviewBar");
+      const chips = document.getElementById("selectedPreviewChips");
+      chips.innerHTML = "";
+      let count = 0;
+      word.parts.forEach((_, idx) => {
+        if (selectedForms[idx]) {
+          count++;
+          const c = document.createElement("span");
+          c.className = "selected-chip";
+          c.textContent = selectedForms[idx];
+          chips.appendChild(c);
+        }
+      });
+      bar.classList.toggle("has-items", count > 0);
+    }
+
     function renderForms(word) {
+      selectedForms = {};
       const grid = document.getElementById("formsGrid");
       grid.innerHTML = "";
       word.parts.forEach((ch, idx) => {
@@ -539,13 +623,29 @@
         card.innerHTML = `
           <div class="form-card-title">${idx + 1}. Harf: ${ch}</div>
           <div class="form-mini-row">
-            <div class="form-cell">${forms.init}<span>Başta</span></div>
-            <div class="form-cell">${forms.mid}<span>Ortada</span></div>
-            <div class="form-cell">${forms.fin}<span>Sonda</span></div>
+            <div class="form-cell" data-pos="init" data-val="${forms.init}">${forms.init}<span>Başta</span></div>
+            <div class="form-cell" data-pos="mid" data-val="${forms.mid}">${forms.mid}<span>Ortada</span></div>
+            <div class="form-cell" data-pos="fin" data-val="${forms.fin}">${forms.fin}<span>Sonda</span></div>
           </div>
         `;
+        card.querySelectorAll(".form-cell").forEach(cell => {
+          cell.addEventListener("click", () => {
+            const wasSelected = cell.classList.contains("selected");
+            card.querySelectorAll(".form-cell").forEach(c => c.classList.remove("selected"));
+            if (wasSelected) {
+              delete selectedForms[idx];
+              card.classList.remove("has-selection");
+            } else {
+              cell.classList.add("selected");
+              selectedForms[idx] = cell.dataset.val;
+              card.classList.add("has-selection");
+            }
+            updateSelectedPreview(word);
+          });
+        });
         grid.appendChild(card);
       });
+      updateSelectedPreview(word);
     }
 
     function buildDeck() {
@@ -679,6 +779,10 @@
     document.getElementById("spaceKeyBtn").addEventListener("click", () => { attemptText += " "; renderAttempt(); });
     document.getElementById("backspaceBtn").addEventListener("click", () => { const c = Array.from(attemptText); c.pop(); attemptText = c.join(""); renderAttempt(); });
     document.getElementById("clearAttemptBtn").addEventListener("click", () => { attemptText = ""; renderAttempt(); clearCheckBadge(); });
+
+    document.getElementById("clearFormSelectionsBtn").addEventListener("click", () => {
+      if (currentWord) renderForms(currentWord);
+    });
 
     initKeyboard();
     buildDeck();
