@@ -524,7 +524,7 @@
       "و": { init: "و", mid: "ـو", fin: "ـو" },
       "ي": { init: "يـ", mid: "ـيـ", fin: "ـي" },
       "ى": { init: "ى", mid: "ـى", fin: "ـى" },
-      "ة": { init: "ة", mid: "ـة", fin: "ـة" },
+      "ة": { init: "—", mid: "—", fin: "ة / ـة", locked: true },
       "ء": { init: "ء", mid: "ء", fin: "ء" }
     };
 
@@ -620,6 +620,40 @@
         const forms = FORM_MAP[baseCh] || FORM_MAP[ch] || { init: ch, mid: ch, fin: ch };
         const card = document.createElement("div");
         card.className = "form-card";
+        if (forms.locked) {
+          card.innerHTML = `
+            <div class="form-card-title">${idx + 1}. Harf: ${ch} (Sadece Sonda)</div>
+            <div class="form-mini-row">
+              <div class="form-cell" style="opacity:0.35;cursor:not-allowed;" title="Kapalı te başta gelmez">—<span>Başta</span></div>
+              <div class="form-cell" style="opacity:0.35;cursor:not-allowed;" title="Kapalı te ortada gelmez">—<span>Ortada</span></div>
+              <div class="form-cell" data-pos="fin" data-val="ـة">ـة<span>Bitişik Sonda</span></div>
+            </div>
+            <div style="margin-top:6px;">
+              <button type="button" class="ta-marbuta-alt" data-val="ة" style="padding:3px 9px;font-size:0.72rem;border-radius:8px;">Ayrı Sonda (ة) Seç</button>
+            </div>
+          `;
+          const finCell = card.querySelector('[data-pos="fin"]');
+          const altBtn = card.querySelector('.ta-marbuta-alt');
+          function selectTa(val, activeEl) {
+            const wasSelected = activeEl.classList.contains("selected");
+            finCell.classList.remove("selected");
+            altBtn.classList.remove("active", "selected");
+            if (wasSelected) {
+              delete selectedForms[idx];
+              card.classList.remove("has-selection");
+            } else {
+              activeEl.classList.add("selected");
+              if (activeEl === altBtn) altBtn.classList.add("active");
+              selectedForms[idx] = val;
+              card.classList.add("has-selection");
+            }
+            updateSelectedPreview(word);
+          }
+          finCell.addEventListener("click", () => selectTa("ـة", finCell));
+          altBtn.addEventListener("click", () => selectTa("ة", altBtn));
+          grid.appendChild(card);
+          return;
+        }
         card.innerHTML = `
           <div class="form-card-title">${idx + 1}. Harf: ${ch}</div>
           <div class="form-mini-row">
