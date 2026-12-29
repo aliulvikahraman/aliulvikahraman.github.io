@@ -75,6 +75,7 @@
       flex: 1;
     }
     .card {
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -373,6 +374,126 @@
       border: 1px solid var(--border);
       background: #f8fafc;
     }
+
+    .workshop-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .workshop-split.ref-closed {
+      grid-template-columns: minmax(0, 1040px);
+      justify-content: center;
+    }
+    @media (max-width: 920px) {
+      .workshop-split { grid-template-columns: 1fr; }
+    }
+    .ref-drawer {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fcfdff;
+      padding: 14px;
+      position: sticky;
+      top: 14px;
+    }
+    .ref-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ref-search {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .ref-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .ref-chip-btn {
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+    }
+    .ref-list {
+      max-height: 520px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+    .ref-row {
+      display: grid;
+      grid-template-columns: 62px repeat(3, 1fr);
+      gap: 5px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      direction: rtl;
+    }
+    .ref-row-meta {
+      text-align: center;
+      border-left: 1px solid var(--border);
+      padding-left: 4px;
+    }
+    .ref-row-name {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      direction: ltr;
+    }
+    .ref-row-iso {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ref-cell {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #f8fafc;
+      padding: 4px 2px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 1.15rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .ref-cell:hover {
+      border-color: var(--primary);
+      background: #eef3ff;
+    }
+    .ref-cell.locked {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .ref-cell span {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--muted);
+      direction: ltr;
+    }
+    .ref-note-tag {
+      font-size: 0.62rem;
+      color: var(--warn);
+      font-weight: 700;
+      direction: ltr;
+      display: block;
+    }
+
     footer {
       text-align: center;
       padding: 16px;
@@ -393,12 +514,15 @@
     <div class="nav-actions">
       <a href="harf-studyosu.html" class="btn-nav">✍️ Harf Stüdyosu</a>
       <a href="sozluk.html" class="btn-nav">📖 Sözlük</a>
+      <a href="harf-halleri-calisma-kagidi.html" class="btn-nav">📄 Çalışma Kağıdı</a>
+      <button id="toggleRefBtn" type="button" class="btn-nav">📚 Harf Halleri Listesi</button>
       <a href="index.html" class="btn-nav primary">← Ana Portal</a>
     </div>
   </header>
 
-  <main>
-    <div class="card">
+  <main style="max-width:1280px;">
+    <div class="workshop-split">
+      <div class="card">
       <div class="toolbar">
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="unitFilter" aria-label="Ünite seç">
@@ -483,6 +607,22 @@
         <div class="kb-grid" id="kbGrid"></div>
         <div class="kb-marks" id="kbMarks"></div>
       </div>
+      <aside class="ref-drawer" id="refDrawer">
+        <div class="ref-header">
+          <div>
+            <div style="font-size:0.9rem;font-weight:800;color:var(--text);">Başta · Ortada · Sonda Listesi</div>
+            <div style="font-size:0.74rem;color:var(--muted);">Tıklayınca deneme kutusuna ekler</div>
+          </div>
+          <button id="closeRefBtn" type="button" style="padding:4px 9px;font-size:0.76rem;">Gizle</button>
+        </div>
+        <input id="refSearch" class="ref-search" type="text" placeholder="Harf veya isim ara (ör: ع, Mim, ة)..." />
+        <div class="ref-filters">
+          <button type="button" class="ref-chip-btn active" data-filter="ALL">Tümü (29)</button>
+          <button type="button" class="ref-chip-btn" data-filter="NON_CONN">Bitişmeyenler (7)</button>
+          <button type="button" class="ref-chip-btn" data-filter="CONN">Bitişenler (22)</button>
+        </div>
+        <div class="ref-list" id="refList"></div>
+      </aside>
     </div>
   </main>
 
@@ -820,6 +960,90 @@
 
     initKeyboard();
     buildDeck();
+
+    const FORMS_TABLE_DATA = [{"name": "Elif", "iso": "ا", "init": "ا", "mid": "ـا", "fin": "ـا", "nonConnect": true, "note": "Sonrakine bitişmez"}, {"name": "Be", "iso": "ب", "init": "بـ", "mid": "ـبـ", "fin": "ـب", "nonConnect": false}, {"name": "Te", "iso": "ت", "init": "تـ", "mid": "ـتـ", "fin": "ـت", "nonConnect": false}, {"name": "Se", "iso": "ث", "init": "ثـ", "mid": "ـثـ", "fin": "ـث", "nonConnect": false}, {"name": "Cim", "iso": "ج", "init": "جـ", "mid": "ـجـ", "fin": "ـج", "nonConnect": false}, {"name": "Ha", "iso": "ح", "init": "حـ", "mid": "ـحـ", "fin": "ـح", "nonConnect": false}, {"name": "Hı", "iso": "خ", "init": "خـ", "mid": "ـخـ", "fin": "ـخ", "nonConnect": false}, {"name": "Dal", "iso": "د", "init": "د", "mid": "ـد", "fin": "ـد", "nonConnect": true, "note": "Sonrakine bitişmez"}, {"name": "Zel", "iso": "ذ", "init": "ذ", "mid": "ـذ", "fin": "ـذ", "nonConnect": true, "note": "Sonrakine bitişmez"}, {"name": "Ra", "iso": "ر", "init": "ر", "mid": "ـر", "fin": "ـر", "nonConnect": true, "note": "Sonrakine bitişmez"}, {"name": "Ze", "iso": "ز", "init": "ز", "mid": "ـز", "fin": "ـز", "nonConnect": true, "note": "Sonrakine bitişmez"}, {"name": "Sin", "iso": "س", "init": "سـ", "mid": "ـسـ", "fin": "ـس", "nonConnect": false}, {"name": "Şın", "iso": "ش", "init": "شـ", "mid": "ـشـ", "fin": "ـش", "nonConnect": false}, {"name": "Sad", "iso": "ص", "init": "صـ", "mid": "ـصـ", "fin": "ـص", "nonConnect": false}, {"name": "Dad", "iso": "ض", "init": "ضـ", "mid": "ـضـ", "fin": "ـض", "nonConnect": false}, {"name": "Tı", "iso": "ط", "init": "طـ", "mid": "ـطـ", "fin": "ـط", "nonConnect": false}, {"name": "Zı", "iso": "ظ", "init": "ظـ", "mid": "ـظـ", "fin": "ـظ", "nonConnect": false}, {"name": "Ayn", "iso": "ع", "init": "عـ", "mid": "ـعـ", "fin": "ـع", "nonConnect": false}, {"name": "Ğayn", "iso": "غ", "init": "غـ", "mid": "ـغـ", "fin": "ـغ", "nonConnect": false}, {"name": "Fe", "iso": "ف", "init": "فـ", "mid": "ـفـ", "fin": "ـف", "nonConnect": false}, {"name": "Kaf", "iso": "ق", "init": "قـ", "mid": "ـقـ", "fin": "ـق", "nonConnect": false}, {"name": "Kef", "iso": "ك", "init": "كـ", "mid": "ـكـ", "fin": "ـك", "nonConnect": false}, {"name": "Lam", "iso": "ل", "init": "لـ", "mid": "ـلـ", "fin": "ـل", "nonConnect": false}, {"name": "Mim", "iso": "م", "init": "مـ", "mid": "ـمـ", "fin": "ـم", "nonConnect": false}, {"name": "Nun", "iso": "ن", "init": "نـ", "mid": "ـنـ", "fin": "ـن", "nonConnect": false}, {"name": "He", "iso": "ه", "init": "هـ", "mid": "ـهـ", "fin": "ـه", "nonConnect": false}, {"name": "Vav", "iso": "و", "init": "و", "mid": "ـو", "fin": "ـو", "nonConnect": true, "note": "Sonrakine bitişmez"}, {"name": "Ye", "iso": "ي", "init": "يـ", "mid": "ـيـ", "fin": "ـي", "nonConnect": false}, {"name": "Kapalı Te", "iso": "ة", "init": "—", "mid": "—", "fin": "ة / ـة", "nonConnect": true, "note": "Sadece sonda"}];
+    let refFilter = "ALL";
+    let refQuery = "";
+
+    function renderRefList() {
+      const list = document.getElementById("refList");
+      if (!list) return;
+      list.innerHTML = "";
+      const q = refQuery.trim().toLowerCase();
+      const filtered = FORMS_TABLE_DATA.filter(item => {
+        if (refFilter === "NON_CONN" && !item.nonConnect) return false;
+        if (refFilter === "CONN" && item.nonConnect) return false;
+        if (!q) return true;
+        return item.name.toLowerCase().includes(q) || item.iso.includes(q);
+      });
+
+      filtered.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "ref-row";
+        const isTa = item.iso === "ة";
+        const initCell = isTa
+          ? `<div class="ref-cell locked">—<span>Başta</span></div>`
+          : `<div class="ref-cell" data-val="${item.init}">${item.init}<span>Başta</span></div>`;
+        const midCell = isTa
+          ? `<div class="ref-cell locked">—<span>Ortada</span></div>`
+          : `<div class="ref-cell" data-val="${item.mid}">${item.mid}<span>Ortada</span></div>`;
+        const finVal = isTa ? "ة" : item.fin;
+        const finCell = `<div class="ref-cell" data-val="${finVal}">${item.fin}<span>Sonda</span></div>`;
+
+        row.innerHTML = `
+          <div class="ref-row-meta">
+            <span class="ref-row-iso">${item.iso}</span>
+            <span class="ref-row-name">${item.name}</span>
+            ${item.note ? `<span class="ref-note-tag">${item.note}</span>` : ""}
+          </div>
+          ${initCell}
+          ${midCell}
+          ${finCell}
+        `;
+        row.querySelectorAll(".ref-cell:not(.locked)").forEach(cell => {
+          cell.addEventListener("click", () => {
+            const raw = (cell.dataset.val || "").replace(/ـ/g, "");
+            if (raw) {
+              attemptText += raw;
+              renderAttempt();
+            }
+          });
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function syncRefDrawer(open) {
+      const drawer = document.getElementById("refDrawer");
+      const btn = document.getElementById("toggleRefBtn");
+      const split = document.querySelector(".workshop-split");
+      if (!drawer || !btn) return;
+      drawer.style.display = open ? "block" : "none";
+      btn.classList.toggle("active", open);
+      if (split) split.classList.toggle("ref-closed", !open);
+    }
+
+    document.getElementById("toggleRefBtn")?.addEventListener("click", () => {
+      const drawer = document.getElementById("refDrawer");
+      const isOpen = drawer && drawer.style.display !== "none";
+      syncRefDrawer(!isOpen);
+    });
+    document.getElementById("closeRefBtn")?.addEventListener("click", () => syncRefDrawer(false));
+    document.getElementById("refSearch")?.addEventListener("input", (e) => {
+      refQuery = e.target.value;
+      renderRefList();
+    syncRefDrawer(false);
+    });
+    document.querySelectorAll(".ref-chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ref-chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        refFilter = btn.dataset.filter;
+        renderRefList();
+      });
+    });
+    renderRefList();
+
   </script>
 </body>
 </html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Başta · Ortada · Sonda Harf Halleri Çalışma Kağıdı | AUK Arapça Portalı</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --primary: #1649D8;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, #1649D8 0%, #F25C38 35%, #F59E0B 68%, #06B6D4 100%);
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-nav, button {
+      font-family: inherit;
+      text-decoration: none;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-nav.primary, button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.active {
+      background: #eef3ff;
+      color: var(--primary);
+      border-color: #b6c8ff;
+    }
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .sheet {
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .sheet > *:not(.watermark-layer) {
+      position: relative;
+      z-index: 1;
+    }
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      align-items: center;
+      justify-items: center;
+      padding: 24px;
+      user-select: none;
+    }
+    .watermark-item {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: rgba(15, 23, 42, 0.045);
+      transform: rotate(-24deg);
+      white-space: nowrap;
+    }
+    .sheet-header {
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sheet-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sheet-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .student-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      flex-wrap: wrap;
+    }
+    .meta-line {
+      display: inline-block;
+      border-bottom: 1px dashed #64748b;
+      min-width: 110px;
+      height: 16px;
+      vertical-align: bottom;
+    }
+    .meta-line.short { min-width: 55px; }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .legend .warn-dot { color: var(--warn); }
+    table.forms-table {
+      width: 100%;
+      border-collapse: collapse;
+      direction: rtl;
+    }
+    table.forms-table th,
+    table.forms-table td {
+      border: 1.5px solid #cbd5e1;
+      text-align: center;
+      vertical-align: middle;
+      padding: 6px 8px;
+    }
+    table.forms-table th {
+      background: #f1f5f9;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+      padding: 9px 8px;
+    }
+    .letter-col {
+      width: 145px;
+      background: #fcfdff;
+    }
+    .iso-char {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .iso-name {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      direction: ltr;
+      margin-top: 2px;
+    }
+    .note-badge {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--warn);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 1px 5px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+    .form-glyph {
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.2;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+    .form-glyph.shadow {
+      color: #cbd5e1;
+    }
+    .form-glyph.blank {
+      color: transparent;
+      user-select: none;
+    }
+    .form-glyph.locked {
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+    .writing-line {
+      position: relative;
+    }
+    .writing-line::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+      pointer-events: none;
+    }
+    .sheet-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .footer-brand {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .footer-side {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body { background: #fff; }
+      .top-ribbon, header, .controls-bar, footer { display: none !important; }
+      main { margin: 0; padding: 0; max-width: none; }
+      .sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .watermark-item {
+        color: rgba(15, 23, 42, 0.055);
+        font-size: 0.95rem;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.forms-table th,
+      table.forms-table td {
+        padding: 3px 6px;
+        border-color: #94a3b8;
+      }
+      .iso-char { font-size: 1.35rem; }
+      .form-glyph { font-size: 1.45rem; min-height: 28px; }
+      .iso-name { font-size: 0.65rem; }
+      .note-badge { font-size: 0.56rem; padding: 0 4px; }
+      .form-glyph.shadow { color: #d1d5db; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.forms-table tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ribbon"></div>
+  <header>
+    <a href="index.html" class="brand">
+      <span class="brand-badge">AUK</span>
+      <span>Başta · Ortada · Sonda Çalışma Kağıdı</span>
+    </a>
+    <div class="nav-actions">
+      <a href="harf-birlestirme-atolyesi.html" class="btn-nav">🧩 Birleştirme Atölyesi</a>
+      <a href="harf-studyosu.html" class="btn-nav">✍️ Harf Stüdyosu</a>
+      <a href="index.html" class="btn-nav primary">← Ana Portal</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls-bar">
+      <div class="controls-group">
+        <button type="button" class="filter-btn active" data-filter="ALL">Tümü (29)</button>
+        <button type="button" class="filter-btn" data-filter="NON_CONN">Bitişmeyenler (7)</button>
+        <button type="button" class="filter-btn" data-filter="CONN">Bitişenler (22)</button>
+      </div>
+      <div class="controls-group">
+        <button type="button" class="mode-btn active" data-mode="shadow">Gölge (Üzerinden Geç)</button>
+        <button type="button" class="mode-btn" data-mode="blank">Boş (Kendisi Yazsın)</button>
+        <button type="button" class="mode-btn" data-mode="model">Dolu (Örnek Tablo)</button>
+        <button type="button" id="printBtn" class="primary">🖨️ Yazdır / PDF</button>
+      </div>
+    </div>
+
+    <section class="sheet">
+      <div class="watermark-layer" aria-hidden="true">
+        <span class="watermark-item">aliulvikahraman.com.tr</span>
+        <span class="watermark-item">aliulvikahraman.com.tr</span>
+        <span class="watermark-item">aliulvikahraman.com.tr</span>
+        <span class="watermark-item">aliulvikahraman.com.tr</span>
+        <span class="watermark-item">aliulvikahraman.com.tr</span>
+        <span class="watermark-item">aliulvikahraman.com.tr</span>
+        <span class="watermark-item">aliulvikahraman.com.tr</span>
+        <span class="watermark-item">aliulvikahraman.com.tr</span>
+      </div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-title">Arapça Harflerin Başta, Ortada ve Sonda Yazılışı</div>
+          <div class="sheet-subtitle" id="modeHint">Gölge harflerin üzerinden geçerek harflerin birleşme şekillerini pekiştiriniz.</div>
+        </div>
+        <div class="student-meta">
+          <span>Ad Soyad: <span class="meta-line"></span></span>
+          <span>Sınıf/No: <span class="meta-line short"></span></span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><span class="warn-dot">●</span> <strong>Kendinden sonrakine bitişmeyenler:</strong> ا · د · ذ · ر · ز · و</span>
+        <span><strong>ة (Kapalı Te):</strong> Sadece kelime sonunda yazılır.</span>
+      </div>
+
+      <table class="forms-table">
+        <thead>
+          <tr>
+            <th class="letter-col">Harf (Müstakil)</th>
+            <th>Başta</th>
+            <th>Ortada</th>
+            <th>Sonda</th>
+          </tr>
+        </thead>
+        <tbody id="sheetBody"></tbody>
+      </table>
+
+      <div class="sheet-footer">
+        <span class="footer-side">Arapça Eğitim Portalı</span>
+        <span class="footer-brand">aliulvikahraman.com.tr</span>
+        <span class="footer-side">Arapça Eğitim Portalı · 2026–2027</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Ali Ulvi Kahraman · AUK Eğitim Portalı</footer>
+
+  <script>
+    const FORMS_DATA = [
+      { name: "Elif", iso: "ا", init: "ا", mid: "ـا", fin: "ـا", nonConnect: true, note: "Sonrakine bitişmez" },
+      { name: "Be", iso: "ب", init: "بـ", mid: "ـبـ", fin: "ـب", nonConnect: false },
+      { name: "Te", iso: "ت", init: "تـ", mid: "ـتـ", fin: "ـت", nonConnect: false },
+      { name: "Se", iso: "ث", init: "ثـ", mid: "ـثـ", fin: "ـث", nonConnect: false },
+      { name: "Cim", iso: "ج", init: "جـ", mid: "ـجـ", fin: "ـج", nonConnect: false },
+      { name: "Ha", iso: "ح", init: "حـ", mid: "ـحـ", fin: "ـح", nonConnect: false },
+      { name: "Hı", iso: "خ", init: "خـ", mid: "ـخـ", fin: "ـخ", nonConnect: false },
+      { name: "Dal", iso: "د", init: "د", mid: "ـد", fin: "ـد", nonConnect: true, note: "Sonrakine bitişmez" },
+      { name: "Zel", iso: "ذ", init: "ذ", mid: "ـذ", fin: "ـذ", nonConnect: true, note: "Sonrakine bitişmez" },
+      { name: "Ra", iso: "ر", init: "ر", mid: "ـر", fin: "ـر", nonConnect: true, note: "Sonrakine bitişmez" },
+      { name: "Ze", iso: "ز", init: "ز", mid: "ـز", fin: "ـز", nonConnect: true, note: "Sonrakine bitişmez" },
+      { name: "Sin", iso: "س", init: "سـ", mid: "ـسـ", fin: "ـس", nonConnect: false },
+      { name: "Şın", iso: "ش", init: "شـ", mid: "ـشـ", fin: "ـش", nonConnect: false },
+      { name: "Sad", iso: "ص", init: "صـ", mid: "ـصـ", fin: "ـص", nonConnect: false },
+      { name: "Dad", iso: "ض", init: "ضـ", mid: "ـضـ", fin: "ـض", nonConnect: false },
+      { name: "Tı", iso: "ط", init: "طـ", mid: "ـطـ", fin: "ـط", nonConnect: false },
+      { name: "Zı", iso: "ظ", init: "ظـ", mid: "ـظـ", fin: "ـظ", nonConnect: false },
+      { name: "Ayn", iso: "ع", init: "عـ", mid: "ـعـ", fin: "ـع", nonConnect: false },
+      { name: "Ğayn", iso: "غ", init: "غـ", mid: "ـغـ", fin: "ـغ", nonConnect: false },
+      { name: "Fe", iso: "ف", init: "فـ", mid: "ـفـ", fin: "ـف", nonConnect: false },
+      { name: "Kaf", iso: "ق", init: "قـ", mid: "ـقـ", fin: "ـق", nonConnect: false },
+      { name: "Kef", iso: "ك", init: "كـ", mid: "ـكـ", fin: "ـك", nonConnect: false },
+      { name: "Lam", iso: "ل", init: "لـ", mid: "ـلـ", fin: "ـل", nonConnect: false },
+      { name: "Mim", iso: "م", init: "مـ", mid: "ـمـ", fin: "ـم", nonConnect: false },
+      { name: "Nun", iso: "ن", init: "نـ", mid: "ـنـ", fin: "ـن", nonConnect: false },
+      { name: "He", iso: "ه", init: "هـ", mid: "ـهـ", fin: "ـه", nonConnect: false },
+      { name: "Vav", iso: "و", init: "و", mid: "ـو", fin: "ـو", nonConnect: true, note: "Sonrakine bitişmez" },
+      { name: "Ye", iso: "ي", init: "يـ", mid: "ـيـ", fin: "ـي", nonConnect: false },
+      { name: "Kapalı Te", iso: "ة", init: "—", mid: "—", fin: "ة / ـة", nonConnect: true, note: "Sadece sonda" }
+    ];
+
+    let activeFilter = "ALL";
+    let activeMode = "shadow";
+
+    const MODE_HINTS = {
+      shadow: "Gölge harflerin üzerinden geçerek harflerin birleşme şekillerini pekiştiriniz.",
+      blank: "Müstakil harflere bakarak başta, ortada ve sonda yazılışlarını kendiniz yazınız.",
+      model: "Arapça harflerin başta, ortada ve sonda örnek yazılış tablosu."
+    };
+
+    function renderTable() {
+      const tbody = document.getElementById("sheetBody");
+      document.getElementById("modeHint").textContent = MODE_HINTS[activeMode];
+      tbody.innerHTML = "";
+
+      const list = FORMS_DATA.filter(item => {
+        if (activeFilter === "NON_CONN") return item.nonConnect;
+        if (activeFilter === "CONN") return !item.nonConnect;
+        return true;
+      });
+
+      list.forEach(item => {
+        const tr = document.createElement("tr");
+        const isTa = item.iso === "ة";
+        const cellClass = activeMode === "shadow" ? "shadow" : activeMode === "blank" ? "blank" : "";
+
+        const initHtml = isTa
+          ? `<div class="form-glyph locked">—</div>`
+          : `<div class="form-glyph ${cellClass}">${item.init}</div>`;
+        const midHtml = isTa
+          ? `<div class="form-glyph locked">—</div>`
+          : `<div class="form-glyph ${cellClass}">${item.mid}</div>`;
+        const finHtml = `<div class="form-glyph ${cellClass}">${item.fin}</div>`;
+
+        tr.innerHTML = `
+          <td class="letter-col">
+            <span class="iso-char">${item.iso}</span>
+            <span class="iso-name">${item.name}</span>
+            ${item.note ? `<span class="note-badge">${item.note}</span>` : ""}
+          </td>
+          <td class="writing-line">${initHtml}</td>
+          <td class="writing-line">${midHtml}</td>
+          <td class="writing-line">${finHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMode = btn.dataset.mode;
+        renderTable();
+      });
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    renderTable();
+  </script>
+</body>
+</html>
